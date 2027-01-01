@@ -7793,11 +7793,17 @@ function dispatchEvent(e){
     case 'game_over': onGameOver(e); break;
   }
 }
+const cutin = { active:false, job:null, t0:0, timer:null, queue:null, count:0, lastAt:0, deferred:[] };
 function handleEvents(evs){
+  if (!evs || !evs.length) return;
   for (let i = 0; i < evs.length; i++){
     const e = evs[i];
-    // 9직업 고유 스킬(스킬 1) 발동 → 1.67~1.75초 풀스크린 스킬 컷인 재생 후, 나머지 이벤트(피격·상태·게이지·킬)를 한꺼번에 재생
-    if (e && e.type === 'action' && e.kind === 'skill' && e.job && SKILL_CUT[e.job] && !e._cut && cutinEnabled() && B && B.running && !B.ended && !cutin.active){
+    // 9직업 고유 스킬(스킬 1) 발동 → 앞 컷인이 진행 중이면 절대 바로 터뜨리지 않고 대기 큐에 넣는다!
+    if (e && e.type === 'action' && e.kind === 'skill' && e.job && SKILL_CUT[e.job] && !e._cut && cutinEnabled() && B && B.running && !B.ended){
+      if (cutin.active){
+        cutin.deferred.push(evs.slice(i));
+        return;
+      }
       e._cut = true;
       startSkillCutin(e.job, evs.slice(i));
       return;
@@ -7821,26 +7827,28 @@ const SKILL_CUT = {
   cow:      { file:'cow_skill',      ms:1749 },
 };
 const SKILL_CUT_VOL = 0.80;
-const cutin = { active:false, job:null, t0:0, timer:null, queue:null, count:0, lastAt:0 };
 function cutinEnabled(){ return state.opt.cutin !== false; }
 function startSkillCutin(job, queue){
   const info = SKILL_CUT[job];
   if (!info){ if (queue && queue.length) handleEvents(queue); return; }
   const j = JOBS[job];
   cutin.active = true; cutin.job = job; cutin.t0 = performance.now(); cutin.queue = queue || null; cutin.count++; cutin.lastAt = cutin.t0;
-  if (B){ B.cut = true; }   // v4.2: 컷인 재생 중 ATB 틱·AUTO 다음 턴 진행 금지
+  if (B){ B.cut = true; }   // 컷인 재생 중 ATB 틱·AUTO 다음 턴 진행 완전 잠금
   try { SFX.bgmDuck(true); } catch(e){}
-  const qs = `?r=${Date.now()}_${Math.round(Math.random() * 1e6)}`;
-  const img = $('#skillCutImg'); img.src = `assets/skill/${info.file}.webp${qs}`;
+  const img = $('#skillCutImg');
+  img.style.visibility = 'hidden';
+  img.onload = () => { img.style.visibility = 'visible'; };
+  img.src = `assets/skill/${info.file}.webp`;
+  setTimeout(() => { if (cutin.active && img) img.style.visibility = 'visible'; }, 120);
   setTxt($('#scJob'), j.name);
   setTxt($('#scSkillName'), j.skill);
   const ov = $('#screenSkillCut');
   ov.classList.remove('hidden'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on');
   const au = $('#skillCutAudio');
-  try { au.pause(); } catch(e){}
+  try { au.pause(); au.currentTime = 0; } catch(e){}
   if (state.opt.sound){
     try {
-      au.src = `assets/skill/${info.file}.m4a${qs}`;
+      au.src = `assets/skill/${info.file}.m4a`;
       au.volume = SKILL_CUT_VOL;
       au.load();
       const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
@@ -7854,27 +7862,33 @@ function endSkillCutin(){
   clearTimeout(cutin.timer); cutin.timer = null;
   cutin.active = false; cutin.job = null;
   try { SFX.bgmDuck(false); } catch(e){}
-  const au = $('#skillCutAudio'); try { au.pause(); } catch(e){}
+  const au = $('#skillCutAudio'); try { au.pause(); au.currentTime = 0; } catch(e){}
+  const img = $('#skillCutImg'); if (img){ img.style.visibility = 'hidden'; img.removeAttribute('src'); }
   const ov = $('#screenSkillCut'); ov.classList.add('hidden'); ov.classList.remove('on');
   const q = cutin.queue; cutin.queue = null;
-  // 영상이 끝나자마자 → 적 피격 플래시 + 히트스톱 + 화면 흔들림 + (큐) 대미지 숫자 폭발!
   if (B){
     B.cut = false;
     B.last = performance.now();
-    B.animUntil = Math.max(B.animUntil || 0, performance.now() + 920);   // 컷인 뒤 회복/피격 FX가 완전히 끝날 때까지 다음 턴 잠금!
+    B.animUntil = Math.max(B.animUntil || 0, performance.now() + 920);
     if (B.pending) B.pending.at = Math.max(B.pending.at || 0, performance.now() + 1050 / Math.max(1, B.speed || 1));
     const flash = $('#hitFlash');
     if (flash){ flash.classList.remove('show', 'red', 'gold'); void flash.offsetWidth; flash.classList.add('show', 'gold'); setTimeout(() => flash.classList.remove('show', 'gold'), 280); }
     hitstop(110); addShake(12, 300);
   }
   if (q && q.length) handleEvents(q);
+  // 대기 큐에 밀려 있던 다음 스킬이 있으면 FX 끝난 뒤 순차 실행!
+  if (cutin.deferred.length && !cutin.active){
+    const nextQ = cutin.deferred.shift();
+    setTimeout(() => { if (B && B.running && !B.ended) handleEvents(nextQ); }, 680);
+  }
 }
 function hideSkillCutin(){
   clearTimeout(cutin.timer); cutin.timer = null;
-  cutin.active = false; cutin.job = null; cutin.queue = null;
+  cutin.active = false; cutin.job = null; cutin.queue = null; cutin.deferred = [];
   if (B) B.cut = false;
   try { SFX.bgmDuck(false); } catch(e){}
-  const au = $('#skillCutAudio'); if (au){ try { au.pause(); } catch(e){} }
+  const au = $('#skillCutAudio'); if (au){ try { au.pause(); au.currentTime = 0; } catch(e){} }
+  const img = $('#skillCutImg'); if (img){ img.style.visibility = 'hidden'; img.removeAttribute('src'); }
   const ov = $('#screenSkillCut'); if (ov){ ov.classList.add('hidden'); ov.classList.remove('on'); }
 }
 
