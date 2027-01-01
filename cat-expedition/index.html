@@ -2583,34 +2583,37 @@ small{font-weight:600;}
 .lb-qbtn .lb-dot{ position:absolute; right:calc(var(--u)*-3); top:calc(var(--u)*-4); min-width:calc(var(--u)*15); height:calc(var(--u)*15); padding:0 calc(var(--u)*3); border-radius:999px;
   background:linear-gradient(180deg,#ff7a6a,#d92b2b); color:#fff; font-style:normal; font-size:calc(var(--u)*9); font-weight:900; display:flex; align-items:center; justify-content:center;
   border:1px solid #ffd0c8; box-shadow:0 0 calc(var(--u)*6) rgba(255,80,60,.85); line-height:1; }
-.lb-hero-area{ position:absolute; left:calc(var(--u)*8); top:calc(var(--u)*74); width:calc(var(--u)*280); bottom:calc(var(--u)*54); display:flex; flex-direction:column; align-items:center; z-index:4; }
-.lb-top{ position:relative; z-index:5; display:flex; align-items:center; justify-content:center; gap:calc(var(--u)*7); margin-top:calc(var(--u)*1); }
-.lb-title.title-badge{ height:calc(var(--u)*26); padding:0 calc(var(--u)*12); font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*13); }
-.lb-power{ height:calc(var(--u)*26); padding:0 calc(var(--u)*11); border-radius:999px; display:inline-flex; align-items:center; gap:calc(var(--u)*4);
-  background:rgba(10,8,26,.84); border:1px solid rgba(255,209,92,.48); font-size:calc(var(--u)*11); font-weight:800; color:#ffe9a8; white-space:nowrap;
+.lb-hero-area{ position:absolute; left:calc(var(--u)*8); top:calc(var(--u)*84); width:calc(var(--u)*284); bottom:calc(var(--u)*56); display:flex; flex-direction:column; align-items:center; z-index:4; }
+.lb-top{ position:relative; z-index:5; display:flex; align-items:center; justify-content:center; gap:calc(var(--u)*6); margin-top:0; }
+.lb-title.title-badge{ height:calc(var(--u)*24); padding:0 calc(var(--u)*10); font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*12); }
+.lb-power{ height:calc(var(--u)*24); padding:0 calc(var(--u)*10); border-radius:999px; display:inline-flex; align-items:center; gap:calc(var(--u)*4);
+  background:rgba(10,8,26,.84); border:1px solid rgba(255,209,92,.48); font-size:calc(var(--u)*10.5); font-weight:800; color:#ffe9a8; white-space:nowrap;
   box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.4); }
-.lb-power b{ font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*15); color:#fff6cf; }
-.lb-hero{ position:relative; margin-top:auto; width:calc(var(--u)*252); height:calc(var(--u)*210); display:flex; align-items:flex-end; justify-content:center; background:none; border:0; touch-action:manipulation; overflow:visible; }
-.lb-hero-glow{ position:absolute; left:50%; bottom:calc(var(--u)*2); width:calc(var(--u)*226); height:calc(var(--u)*64); transform:translateX(-50%); border-radius:50%;
-  background:radial-gradient(ellipse, rgba(255,205,110,.55) 0%, rgba(255,170,60,.22) 44%, rgba(255,170,60,0) 72%); animation:lbGlow 3.4s ease-in-out infinite; }
+.lb-power b{ font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*14); color:#fff6cf; }
+.lb-hero{ position:relative; margin-top:auto; width:calc(var(--u)*276); height:calc(var(--u)*176); display:flex; align-items:flex-end; justify-content:center; background:none; border:0; touch-action:manipulation; overflow:visible; }
+.lb-hero-glow{ position:absolute; left:50%; bottom:calc(var(--u)*2); width:calc(var(--u)*258); height:calc(var(--u)*54); transform:translateX(-50%); border-radius:50%;
+  background:radial-gradient(ellipse, rgba(255,205,110,.52) 0%, rgba(255,170,60,.18) 46%, rgba(255,170,60,0) 72%); animation:lbGlow 3.4s ease-in-out infinite; }
 @keyframes lbGlow{ 0%,100%{ opacity:.75; transform:translateX(-50%) scale(.96); } 50%{ opacity:1; transform:translateX(-50%) scale(1.05); } }
-.lb-hero::after{ content:''; position:absolute; left:50%; bottom:calc(var(--u)*9); width:calc(var(--u)*152); height:calc(var(--u)*26); transform:translateX(-50%); border-radius:50%;
+.lb-hero::after{ content:''; position:absolute; left:50%; bottom:calc(var(--u)*6); width:calc(var(--u)*244); height:calc(var(--u)*26); transform:translateX(-50%); border-radius:50%;
   background:radial-gradient(ellipse, rgba(0,0,0,.62), rgba(0,0,0,0) 70%); }
-#lobbyHeroImg{ position:relative; z-index:2; height:calc(var(--u)*268); width:auto; max-width:none; display:block; transform-origin:50% 96%;
+.lb-squad{ position:relative; width:100%; height:100%; z-index:2; pointer-events:none; }
+.lb-cat{ position:absolute; bottom:calc(var(--u)*6); transform:translateX(-50%); transform-origin:50% 96%; width:auto; max-width:none; display:block;
   animation:lbBreath 3.4s ease-in-out infinite;
-  filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*8) rgba(0,0,0,.6)) drop-shadow(0 0 calc(var(--u)*12) rgba(255,200,90,.38)); }
-@keyframes lbBreath{ 0%,100%{ transform:translateY(0) scale(1,1); } 50%{ transform:translateY(calc(var(--u)*-4)) scale(1.016,.985); } }
-.lb-hero.tap #lobbyHeroImg{ animation:lbHop .44s cubic-bezier(.2,1.5,.4,1); }
-@keyframes lbHop{ 0%{ transform:translateY(0) scale(1); } 34%{ transform:translateY(calc(var(--u)*-18)) scale(.97,1.05); } 68%{ transform:translateY(0) scale(1.04,.96); } 100%{ transform:translateY(0) scale(1); } }
+  filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.62)); }
+.lb-cat.lead{ filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*8) rgba(0,0,0,.68)) drop-shadow(0 0 calc(var(--u)*12) rgba(255,200,90,.42)); }
+#lobbyHeroImg{ display:none; }
+@keyframes lbBreath{ 0%,100%{ transform:translateX(-50%) translateY(0) scale(1,1); } 50%{ transform:translateX(-50%) translateY(calc(var(--u)*-3.5)) scale(1.015,.986); } }
+.lb-hero.tap .lb-cat{ animation:lbHop .44s cubic-bezier(.2,1.5,.4,1); }
+@keyframes lbHop{ 0%{ transform:translateX(-50%) translateY(0) scale(1); } 34%{ transform:translateX(-50%) translateY(calc(var(--u)*-14)) scale(.97,1.05); } 68%{ transform:translateX(-50%) translateY(0) scale(1.04,.96); } 100%{ transform:translateX(-50%) translateY(0) scale(1); } }
 .lb-spark{ position:absolute; left:50%; top:42%; width:0; height:0; pointer-events:none; z-index:3; }
 .lb-spark i{ position:absolute; left:0; top:0; width:calc(var(--u)*14); height:calc(var(--u)*14); margin:calc(var(--u)*-7) 0 0 calc(var(--u)*-7); font-size:calc(var(--u)*15); line-height:1; opacity:0; font-style:normal; }
 .lb-hero.tap .lb-spark i{ animation:lbSpark .66s ease-out both; }
 @keyframes lbSpark{ 0%{ transform:translate(0,0) scale(.4) rotate(0); opacity:1; } 100%{ transform:translate(var(--sx), var(--sy)) scale(1.55) rotate(110deg); opacity:0; } }
-.lb-hero-name{ position:relative; z-index:3; margin-top:calc(var(--u)*3); font-family:'Jua',sans-serif; font-size:calc(var(--u)*16.5); color:#fff; white-space:nowrap; text-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.75), 0 0 calc(var(--u)*8) rgba(0,0,0,.6); }
-.lb-hero-name em{ font-style:normal; color:var(--gold2); font-size:calc(var(--u)*13.6); margin-left:calc(var(--u)*5); }
-.lb-idle-bubble{ position:absolute; right:calc(var(--u)*1); top:calc(var(--u)*34); z-index:6; display:flex; align-items:center; gap:calc(var(--u)*5); height:calc(var(--u)*32); padding:0 calc(var(--u)*12) 0 calc(var(--u)*9); border-radius:999px;
-  background:linear-gradient(180deg,#fff0bd,#f0b545 60%,#d9952c); color:#2b1a04; font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*13); border:1.5px solid #fff3c8;
-  box-shadow:0 calc(var(--u)*2.5) 0 #8a5a17, 0 0 calc(var(--u)*16) rgba(245,196,92,.6); animation:lbBob 1.5s ease-in-out infinite; touch-action:manipulation; }
+.lb-hero-name{ position:relative; z-index:3; margin-top:calc(var(--u)*2); font-family:'Jua',sans-serif; font-size:calc(var(--u)*14.5); color:#fff; white-space:nowrap; text-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.75), 0 0 calc(var(--u)*8) rgba(0,0,0,.6); }
+.lb-hero-name em{ font-style:normal; color:var(--gold2); font-size:calc(var(--u)*12); margin-left:calc(var(--u)*5); }
+.lb-idle-bubble{ position:relative; z-index:6; margin-top:calc(var(--u)*6); display:flex; align-items:center; gap:calc(var(--u)*5); height:calc(var(--u)*28); padding:0 calc(var(--u)*12) 0 calc(var(--u)*9); border-radius:999px;
+  background:linear-gradient(180deg,#fff0bd,#f0b545 60%,#d9952c); color:#2b1a04; font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*12); border:1.5px solid #fff3c8;
+  box-shadow:0 calc(var(--u)*2.5) 0 #8a5a17, 0 0 calc(var(--u)*14) rgba(245,196,92,.55); animation:lbBob 1.5s ease-in-out infinite; touch-action:manipulation; }
 .lb-idle-bubble .ib-ic{ font-size:calc(var(--u)*15); line-height:1; }
 .lb-idle-bubble.none{ background:rgba(12,10,28,.86); color:#cfc9e6; border-color:rgba(255,255,255,.18); box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.4); animation:none; }
 .lb-idle-bubble:active{ transform:scale(.95); }
@@ -2634,7 +2637,7 @@ small{font-weight:600;}
   font-size:calc(var(--u)*28); line-height:1; flex-shrink:0; background:rgba(8,6,18,.58); border:1.5px solid rgba(255,255,255,.16); box-shadow:inset 0 0 calc(var(--u)*10) rgba(0,0,0,.5); }
 .lb-btn .lb-tx{ position:relative; z-index:1; display:flex; flex-direction:column; gap:calc(var(--u)*3); min-width:0; flex:1 1 auto; }
 .lb-btn .lb-tx b{ font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*22); color:#fff; line-height:1.02; white-space:nowrap; text-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.6); }
-.lb-btn .lb-tx small{ font-size:calc(var(--u)*10.6); font-weight:700; color:#d2cbec; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lb-btn .lb-tx small{ font-size:calc(var(--u)*10.2); font-weight:700; color:#d2cbec; white-space:normal; line-height:1.25; }
 .lb-btn.c-map{ --lb-c:rgba(255,190,80,.30); border-color:rgba(245,196,92,.55); }
 .lb-btn.c-tower{ --lb-c:rgba(120,200,255,.28); border-color:rgba(127,224,255,.45); }
 .lb-btn.c-arena{ --lb-c:rgba(255,110,110,.28); border-color:rgba(255,140,120,.45); }
@@ -3548,15 +3551,16 @@ small{font-weight:600;}
       </div>
       <button class="lb-idle-bubble none" id="lobbyIdleBubble" type="button"><span class="ib-ic">💤</span><span class="ib-tx">방치 보상</span></button>
       <div class="lb-quote hidden" id="lobbyQuote"></div>
-      <button class="lb-hero" id="lobbyHero" type="button" aria-label="대표 영웅">
+      <button class="lb-hero" id="lobbyHero" type="button" aria-label="출격 원정대">
         <span class="lb-hero-glow"></span>
+        <div class="lb-squad" id="lobbySquad"></div>
         <img id="lobbyHeroImg" alt="" draggable="false">
         <span class="lb-spark" id="lobbySpark"><i>✨</i><i>✨</i><i>💛</i><i>⭐</i><i>✨</i></span>
       </button>
       <div class="lb-hero-name" id="lobbyHeroName">치즈 전사</div>
     </div>
     <nav class="lb-menu" aria-label="핵심 메뉴">
-      <button class="lb-btn c-map" type="button" data-lbgo="map"><span class="lb-ic">⚔️</span><span class="lb-tx"><b>원정</b><small id="lbMapSub">1-1 골목 첫 수복</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-map" type="button" data-lbgo="map"><span class="lb-ic">🗺️</span><span class="lb-tx"><b>원정</b><small id="lbMapSub">1-1 골목 첫 수복</small></span><span class="lb-go">›</span></button>
       <button class="lb-btn c-tower" type="button" data-lbgo="tower"><span class="lb-ic">🗼</span><span class="lb-tx"><b>캣타워</b><small id="lbTowerSub">무한의 탑 · 최고 0층</small></span><span class="lb-go">›</span></button>
       <button class="lb-btn c-arena" type="button" data-lbgo="arena"><span class="lb-ic">⚔️</span><span class="lb-tx"><b>결투장</b><small id="lbArenaSub">비동기 5:5 · 브론즈</small></span><span class="lb-go">›</span></button>
       <button class="lb-btn c-hero" type="button" data-lbgo="roster"><span class="lb-ic">🐾</span><span class="lb-tx"><b>영웅</b><small id="lbHeroSub">도감 · 편성 · 장비</small></span><span class="lb-go">›</span></button>
@@ -11762,13 +11766,38 @@ function renderLobby(){
   if (activeScreen !== 'lobby') return;
   const lb = $('#screenLobby'); if (!lb) return;
   const rep = lobbyRep();
+  const teamJobs = teamList().filter(j => deployedOf(j));
+  const sq = $('#lobbySquad');
+  if (sq){
+    const ordered = [];
+    if (rep && teamJobs.includes(rep.job)) ordered.push(rep.job);
+    teamJobs.forEach(j => { if (!ordered.includes(j)) ordered.push(j); });
+    if (!ordered.length && rep) ordered.push(rep.job);
+    const n = ordered.length;
+    const slotsByN = {
+      1: [{x:50, b:4, h:172, z:5, lead:true}],
+      2: [{x:36, b:8, h:148, z:4, lead:true},{x:66, b:10, h:142, z:3}],
+      3: [{x:50, b:2, h:154, z:5, lead:true},{x:24, b:14, h:128, z:3},{x:76, b:14, h:128, z:3}],
+      4: [{x:50, b:2, h:148, z:5, lead:true},{x:22, b:12, h:124, z:3},{x:78, b:12, h:124, z:3},{x:36, b:28, h:112, z:2}],
+      5: [{x:50, b:0, h:142, z:6, lead:true},{x:25, b:8, h:122, z:4},{x:75, b:8, h:122, z:4},{x:14, b:28, h:106, z:2},{x:86, b:28, h:106, z:2}],
+    };
+    const lay = slotsByN[Math.min(5, Math.max(1, n))] || slotsByN[5];
+    sq.innerHTML = ordered.slice(0, 5).map((j, i) => {
+      const d = deployedOf(j); const slot = lay[i] || lay[0];
+      const src = d ? artFor(j, d.g.id) : artFor(j, 't1');
+      const delay = (i * 0.28).toFixed(2);
+      return `<img class="lb-cat${slot.lead ? ' lead' : ''}" src="${src}" alt="${JOBS[j].name}" draggable="false" style="left:${slot.x}%;bottom:calc(var(--u)*${slot.b});height:calc(var(--u)*${slot.h});z-index:${slot.z};animation-delay:${delay}s">`;
+    }).join('');
+  }
   const img = $('#lobbyHeroImg');
   if (rep){
     const src = artFor(rep.job, rep.d.g.id);
     if (img && img.getAttribute('src') !== src) img.setAttribute('src', src);
     if (img) img.alt = cardName(rep.job, rep.d.g.id);
     const nm = $('#lobbyHeroName');
-    if (nm) nm.innerHTML = `${JOBS[rep.job].name}<em>${rep.d.g.name} · Lv.${rep.d.card.lv + rep.d.g.lvBonus}</em>`;
+    if (nm) nm.innerHTML = teamJobs.length > 1
+      ? `출격 원정대 ${teamJobs.length}마리<em>리더 ${JOBS[rep.job].name}</em>`
+      : `${JOBS[rep.job].name}<em>${rep.d.g.name} · Lv.${rep.d.card.lv + rep.d.g.lvBonus}</em>`;
     const heroBtn = $('#lobbyHero'); if (heroBtn) heroBtn.dataset.job = rep.job;
   }
   const pw = $('#lobbyPower'); if (pw) pw.innerHTML = `⚔️ 전투력 <b>${myPower().toLocaleString()}</b>`;
@@ -11778,7 +11807,7 @@ function renderLobby(){
   if (bub){
     bub.classList.toggle('none', !idle.has);
     const tx = bub.querySelector('.ib-tx');
-    if (tx) tx.textContent = idle.has ? `💤 방치 보상 수령` : '💤 방치 보상 누적 중';
+    if (tx) tx.textContent = idle.has ? '방치 보상 수령' : '방치 보상 누적 중';
     bub.classList.toggle('ready', idle.has);
   }
   const iDot = $('#idleDot'); if (iDot) iDot.classList.toggle('hidden', !idle.has);
