@@ -2077,30 +2077,30 @@ small{font-weight:600;}
 #hudBot .tab{padding:0 calc(var(--u)*8); font-size:calc(var(--u)*10.4);}
 #hudBot .tabs{gap:calc(var(--u)*4);}
 
-/* ---------- 전투: 아군 머리 위 슬림 HP 바 (숫자 제거 · 행동 중 강조) ---------- */
-.hu.ally .hu-hptxt{display:none !important;}
-.hu.ally .hu-plate{top:calc(var(--vh)*-1 - var(--u)*10); gap:0; opacity:.7;}
-.hu.ally .hu-bar{width:calc(var(--u)*38); height:calc(var(--u)*4); border-radius:99px; background:rgba(4,5,14,.9); border:1px solid rgba(0,0,0,.8); box-shadow:0 0 0 1px rgba(255,255,255,.14);}
-.hu.ally .hu-apt{left:calc(var(--u)*-12); width:calc(var(--u)*11); height:calc(var(--u)*11); font-size:calc(var(--u)*7); opacity:.85;}
-.hu.ally.active .hu-plate{opacity:1; transform:translateX(-50%) scale(1.18);}
-.hu.ally.active .hu-bar{height:calc(var(--u)*6); width:calc(var(--u)*46); box-shadow:0 0 calc(var(--u)*8) rgba(255,225,130,.85), 0 0 0 1px rgba(255,235,170,.45);}
+/* ---------- 전투: 아군·적 머리 위 직관적 HP 바 (크게 · 선명하게 · 겹침 0!) ---------- */
+.hu.ally .hu-hptxt{display:flex !important; font-size:calc(var(--u)*7.8); font-weight:900; letter-spacing:-.02em; text-shadow:0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 0 3px #000; -webkit-text-stroke:calc(var(--u)*0.24) rgba(0,0,0,.85); paint-order:stroke fill;}
+.hu.ally .hu-plate{top:calc(var(--vh)*-1 - var(--u)*15); gap:calc(var(--u)*1); opacity:.96; z-index:40;}
+.hu.ally .hu-bar{width:calc(var(--u)*58); height:calc(var(--u)*10); border-radius:99px; background:rgba(4,5,14,.92); border:1.2px solid rgba(0,0,0,.9); box-shadow:0 0 0 1px rgba(130,255,170,.35), 0 2px 4px rgba(0,0,0,.55);}
+.hu.ally .hu-apt{left:calc(var(--u)*-13); width:calc(var(--u)*12); height:calc(var(--u)*12); font-size:calc(var(--u)*7.5); opacity:1;}
+.hu.ally .hu-name{font-size:calc(var(--u)*7.8); font-weight:800; color:#e6ffe9; text-shadow:0 1px 2px #000, 0 0 4px #000;}
+.hu.ally.active .hu-plate{opacity:1; transform:translateX(-50%) scale(1.1); z-index:60;}
+.hu.ally.active .hu-bar{height:calc(var(--u)*11); width:calc(var(--u)*62); box-shadow:0 0 calc(var(--u)*9) rgba(255,225,130,.92), 0 0 0 1.2px rgba(255,235,170,.65);}
 .hu.ally.active .hu-apt{opacity:1;}
-.hu.active .hu-plate{transform:translateX(-50%) translateY(var(--py, 0px)) scale(1.12);}
+.hu.active .hu-plate{transform:translateX(-50%) scale(1.1); z-index:60;}
 
-/* ---------- 전투: 적 머리 위 HP 바 (겹침 방지 · 숫자 선명) ---------- */
-.hu.enemy .hu-plate{ transform:translateX(-50%) translateY(var(--py, 0px)); }
-.hu.enemy:nth-child(even) .hu-plate{ --py: calc(var(--u)*-9); }
-.hu.enemy:not(.boss) .hu-bar{ width:calc(var(--u)*54); height:calc(var(--u)*9.2); border-radius:99px; }
-.hu.enemy:not(.boss) .hu-hptxt{ font-size:calc(var(--u)*7.4); font-weight:900; letter-spacing:-.03em; text-shadow:0 1px 1px #000, 0 0 2px #000, 0 0 3px #000; }
-.hu.enemy:not(.boss) .hu-name{ font-size:calc(var(--u)*8); max-width:calc(var(--u)*70); overflow:hidden; text-overflow:ellipsis; }
-.hu.enemy .hu-hptxt{ letter-spacing:-.03em; }
+/* ---------- 전투: 적 머리 위 HP 바 (큼직 · 선명 · 겹침 방지) ---------- */
+.hu.enemy .hu-plate{ top:calc(var(--vh)*-1 - var(--u)*16); transform:translateX(-50%); z-index:40; }
+.hu.enemy:nth-child(even) .hu-plate{ --py: 0px; }
+.hu.enemy:not(.boss) .hu-bar{ width:calc(var(--u)*60); height:calc(var(--u)*10.5); border-radius:99px; border:1.2px solid rgba(0,0,0,.9); box-shadow:0 0 0 1px rgba(255,120,120,.32), 0 2px 4px rgba(0,0,0,.55); }
+.hu.enemy:not(.boss) .hu-hptxt{ font-size:calc(var(--u)*7.8); font-weight:900; letter-spacing:-.02em; text-shadow:0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 0 3px #000; }
+.hu.enemy:not(.boss) .hu-name{ font-size:calc(var(--u)*8); max-width:calc(var(--u)*78); overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 2px #000, 0 0 4px #000; }
+.hu.enemy .hu-hptxt{ letter-spacing:-.02em; }
 .hu.enemy.arena-cat .hu-img{transform:scaleX(-1);}
 .hu.enemy.arena-cat.atk .hu-img{animation:huAtkLArena .26s cubic-bezier(.25,.9,.3,1);}
 @keyframes huAtkLArena{0%{transform:scaleX(-1) translateX(0) rotate(0) scale(1);}40%{transform:scaleX(-1) translateX(calc(var(--u)*28)) rotate(5deg) scale(1.08,.94);}100%{transform:scaleX(-1) translateX(0) rotate(0) scale(1);}}
 
-/* ---------- 전투: 고정 파티 HP 상태판 (5칸 미니 카드) ---------- */
-#partyHp{position:absolute; left:calc(var(--u)*8); top:calc(var(--u)*58); z-index:22; width:calc(var(--u)*170); display:flex; flex-direction:column; gap:calc(var(--u)*1.6); pointer-events:none;}
-#app:not([data-screen="battle"]) #partyHp{display:none;}
+/* ---------- 전투: 좌상단 고정 파티 HP 상태판은 숨김 (캐릭터 머리 위 HP 바로 통합!) ---------- */
+#partyHp{display:none !important;}
 .php-card{position:relative; display:flex; align-items:center; gap:calc(var(--u)*3); height:calc(var(--u)*17.6); padding:0 calc(var(--u)*3); border-radius:calc(var(--u)*6); background:rgba(8,6,18,.88); border:1px solid rgba(255,255,255,.12); box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(0,0,0,.45); overflow:hidden;}
 .php-card .php-port{width:calc(var(--u)*14); height:calc(var(--u)*14); border-radius:50%; overflow:hidden; flex-shrink:0; position:relative; background:#241c46;}
 .php-card .php-port img{position:absolute; left:50%; top:56%; height:180%; transform:translate(-50%,-50%);}
@@ -2769,7 +2769,7 @@ small{font-weight:600;}
 .hu.enemy .hu-hptxt{ font-weight:900; text-shadow:0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 0 3px #000, 0 0 5px rgba(0,0,0,.95); }
 .hu.enemy:not(.boss) .hu-hptxt{ font-size:calc(var(--u)*7.8); -webkit-text-stroke:calc(var(--u)*0.28) rgba(0,0,0,.85); paint-order:stroke fill; }
 .hu.enemy .hu-bar{ background:rgba(3,4,12,.94); box-shadow:0 0 0 1px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.6); }
-.hu.enemy:nth-child(even) .hu-plate{ --py: calc(var(--u)*-11); }
+.hu.enemy:nth-child(even) .hu-plate{ --py: 0px; }
 
 #hudBot .bottom-nav{ height:calc(var(--u)*44); }
 .hu.ally.active .hu-bar{ width:calc(var(--u)*42); }
@@ -5116,9 +5116,9 @@ const FORMATIONS = {
 const FORMATION_ORDER = ['balanced','shield','assault'];
 const formationOf = id => FORMATIONS[id] || FORMATIONS.balanced;
 const FORM_POS = {
-  balanced: { front:[0.200,0.274], back:[0.083,0.150,0.216] },
-  shield:   { front:[0.166,0.240,0.314], back:[0.048,0.110] },
-  assault:  { front:[0.268], back:[0.040,0.098,0.156,0.216] },
+  balanced: { front:[0.31,0.40], back:[0.075,0.165,0.255] },
+  shield:   { front:[0.275,0.345,0.415], back:[0.095,0.195] },
+  assault:  { front:[0.39], back:[0.065,0.145,0.225,0.305] },
 };
 
 /* ---------- 스킬2 UI 메타 ---------- */
@@ -7110,24 +7110,29 @@ function allyPos(job){
   const list = isFront ? fm.front : fm.back;
   const idx = Math.max(0, list.indexOf(slot));
   const x = (xs[idx] !== undefined ? xs[idx] : xs[xs.length - 1]) * SW;
-  const y = isFront ? groundY + (8 + (idx % 2) * 7) * U : groundY + (-10 + (idx % 2) * 10) * U;
-  return { x, y };
+  const fYs = list.length === 1 ? [4] : list.length === 2 ? [-26, 28] : [-42, -2, 34];
+  const bYs = list.length === 1 ? [-4] : list.length === 2 ? [-32, 26] : list.length === 3 ? [-46, 2, 36] : [-48, -14, 14, 38];
+  const yOff = (isFront ? fYs : bYs)[idx] || 0;
+  return { x, y: groundY + yOff * U };
 }
 function enemyLayout(snap){
   const front = snap.enemies.filter(e => !e.boss && e.row === 'front');
   const back = snap.enemies.filter(e => !e.boss && e.row === 'back');
   const bossE = snap.enemies.find(e => e.boss);
   const pos = {};
-  const fx = front.length === 1 ? [0.64] : front.length === 2 ? [0.572, 0.654] : [0.55, 0.615, 0.68];
-  front.forEach((e, i) => { pos[e.id] = { x: fx[i] * SW, y: groundY + (4 + (i % 2) * 12) * U }; });
-  let bx;
+  const fx = front.length === 1 ? [0.60] : front.length === 2 ? [0.575, 0.675] : [0.555, 0.645, 0.725];
+  const fYs = front.length === 1 ? [6] : front.length === 2 ? [-26, 28] : [-42, 2, 34];
+  front.forEach((e, i) => { pos[e.id] = { x: fx[i] * SW, y: groundY + fYs[i] * U }; });
+  let bx, bYs;
   if (bossE){
-    bx = back.length === 1 ? [0.72] : back.length === 2 ? [0.705, 0.775] : [0.67, 0.725, 0.785];
-    pos[bossE.id] = { x: 0.885 * SW, y: groundY - 34 * U };
+    bx = back.length === 1 ? [0.76] : back.length === 2 ? [0.735, 0.805] : [0.70, 0.765, 0.825];
+    bYs = back.length === 1 ? [-24] : back.length === 2 ? [-44, 24] : [-46, -4, 32];
+    pos[bossE.id] = { x: 0.905 * SW, y: groundY - 10 * U };
   } else {
-    bx = back.length === 1 ? [0.80] : back.length === 2 ? [0.752, 0.888] : [0.714, 0.79, 0.866];
+    bx = back.length === 1 ? [0.85] : back.length === 2 ? [0.785, 0.915] : [0.755, 0.845, 0.925];
+    bYs = back.length === 1 ? [-6] : back.length === 2 ? [-32, 26] : [-46, -4, 34];
   }
-  back.forEach((e, i) => { pos[e.id] = { x: bx[i] * SW, y: groundY + ((back.length === 3 ? -30 : -18) + (i % 2) * 11) * U }; });
+  back.forEach((e, i) => { pos[e.id] = { x: bx[i] * SW, y: groundY + bYs[i] * U }; });
   return pos;
 }
 
