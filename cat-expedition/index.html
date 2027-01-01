@@ -3142,7 +3142,8 @@ small{font-weight:600;}
       <div class="win-sub" id="winSub"></div>
       <div class="win-rewards" id="winRewards"></div>
       <div class="win-btns win-btns-main">
-        <button id="btnWinMap" class="btn-gold">🗺️ 원정 맵으로</button>
+        <button id="btnWinLobby" class="btn-gold">🏠 로비로</button>
+        <button id="btnWinMap" class="btn-gold2">🗺️ 원정 맵으로</button>
       </div>
       <div class="win-btns win-btns-sub" id="winBtnsSub">
         <button id="btnAdGold" class="btn-ad hidden">📺 광고 보고 골드 ×2</button>
@@ -10614,6 +10615,7 @@ function bind(){
   });
 
   // victory / defeat — 승리 후 자동으로 다음 스테이지로 넘어가지 않는다 · 주행동은 '🗺️ 원정 맵으로'(사용자가 핀을 직접 선택)
+  $('#btnWinLobby').addEventListener('click', () => { SFX.click(); $('#modalWin').classList.add('hidden'); setScreen('lobby'); });
   $('#btnWinMap').addEventListener('click', () => { SFX.click(); $('#modalWin').classList.add('hidden'); const md = B && B.mode; if (md === 'tower'){ setScreen('tower'); return; } if (md === 'arena'){ setScreen('arena'); return; } mapZone = 0; setScreen('map'); });
   $('#btnNextStage').addEventListener('click', () => {
     SFX.click();
