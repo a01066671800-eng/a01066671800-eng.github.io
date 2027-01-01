@@ -11771,7 +11771,7 @@ function renderLobby(){
   if (activeScreen !== 'lobby') return;
   const lb = $('#screenLobby'); if (!lb) return;
   const rep = lobbyRep();
-  const teamJobs = teamList().filter(j => deployedOf(j));
+  const teamJobs = teamList().filter(j => j && deployedFor(j));
   const sq = $('#lobbySquad');
   if (sq){
     const ordered = [];
@@ -11788,7 +11788,7 @@ function renderLobby(){
     };
     const lay = slotsByN[Math.min(5, Math.max(1, n))] || slotsByN[5];
     sq.innerHTML = ordered.slice(0, 5).map((j, i) => {
-      const d = deployedOf(j); const slot = lay[i] || lay[0];
+      const d = deployedFor(j); const slot = lay[i] || lay[0];
       const src = d ? artFor(j, d.g.id) : artFor(j, 't1');
       const delay = (i * 0.28).toFixed(2);
       return `<img class="lb-cat${slot.lead ? ' lead' : ''}" src="${src}" alt="${JOBS[j].name}" draggable="false" style="left:${slot.x}%;bottom:calc(var(--u)*${slot.b});height:calc(var(--u)*${slot.h});z-index:${slot.z};animation-delay:${delay}s">`;
