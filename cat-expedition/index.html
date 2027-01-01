@@ -10,8 +10,8 @@
 <title>길냥이 원정대: ATB</title>
 <style>
 /* ============================================================
-   〈길냥이 원정대〉 v5 — 16:9 가로 라인 밀기 수복전 미니앱
-   순수 판타지 · 밤빛 보라/골드 테마
+   〈길냥이 원정대〉 v5 — 16:9 가로 라인 밀기 원정 미니앱
+   순수 판타지 · 밤빛 보라/멸치 테마
    ============================================================ */
 :root{
   --ink:#08060f;
@@ -1273,7 +1273,7 @@ small{font-weight:600;}
 .attrtag.ougi{background:linear-gradient(180deg,#ffe29a,#ff9d2e); color:#2b1500;}
 .attrtag.heal{background:rgba(12,40,24,.95); color:#8dffc0; border:1px solid rgba(90,255,170,.7);}
 
-/* ---------- 도감·편성: 9영웅 × 4등급(36장) / 후보 교체 ---------- */
+/* ---------- 영웅·편성: 9영웅 × 4등급(36장) / 후보 교체 ---------- */
 .formation{grid-auto-rows:calc(var(--u)*44); gap:calc(var(--u)*4);}
 .fslot{padding:calc(var(--u)*3) calc(var(--u)*4); gap:calc(var(--u)*4);}
 .fslot .fport{width:calc(var(--u)*34); height:calc(var(--u)*34);}
@@ -1383,7 +1383,7 @@ small{font-weight:600;}
 }
 #modalReset .btn-danger:active{transform:scale(.96);}
 
-/* ---------- 상단 바·도감·편성 실기기 겹침/잘림 보정 ---------- */
+/* ---------- 상단 바·영웅·편성 실기기 겹침/잘림 보정 ---------- */
 #hudTop{gap:calc(var(--u)*3.5); padding:0 calc(var(--u)*7) 0 max(calc(var(--u)*7), env(safe-area-inset-left));}
 #hudTop .brand-name{font-size:calc(var(--u)*11.6);}
 #hudTop .chip{height:calc(var(--u)*21); padding:0 calc(var(--u)*6); font-size:calc(var(--u)*10);}
@@ -1408,7 +1408,7 @@ small{font-weight:600;}
 .atb-chip.enemy.sheet .atb-img{width:250%; height:250%; transform:translate(-50%,-54%) scale(1.0);}
 .atb-track{position:relative;}
 
-/* ---------- 도감·편성 미세 조정 ---------- */
+/* ---------- 영웅·편성 미세 조정 ---------- */
 .col-head{height:calc(var(--u)*25); min-height:calc(var(--u)*25); justify-content:flex-end; overflow:hidden;}
 .col-head b{white-space:normal; text-align:center; line-height:1.0; font-size:calc(var(--u)*8.8);}
 .col-head span{font-size:calc(var(--u)*7);}
@@ -1439,7 +1439,7 @@ small{font-weight:600;}
 #screenLegendVideo .lv-wrap{position:relative; z-index:2; display:flex; align-items:center; gap:calc(var(--u)*24);}
 #screenLegendVideo .lv-card{position:relative; width:calc(var(--u)*150); height:calc(var(--u)*196); border-radius:calc(var(--u)*16); overflow:hidden; flex-shrink:0; background:linear-gradient(180deg,#3a2c12 0%, #150e06 100%); border:calc(var(--u)*2.5) solid #ffd15c; box-shadow:0 0 calc(var(--u)*28) rgba(255,205,80,.75), inset 0 0 calc(var(--u)*24) rgba(255,205,80,.35); animation:lvCardIn .55s cubic-bezier(.2,1.3,.35,1) both;}
 @keyframes lvCardIn{0%{opacity:0; transform:scale(1.6) rotate(-7deg); filter:brightness(2.2);} 60%{opacity:1; transform:scale(.96) rotate(1.5deg); filter:brightness(1.1);} 100%{opacity:1; transform:scale(1) rotate(0); filter:brightness(1);}}
-#screenLegendVideo .lv-card img{position:absolute; left:50%; top:54%; height:150%; transform:translate(-50%,-50%); filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.55));}
+#screenLegendVideo .lv-card img{position:absolute; left:50%; top:50%; width:96%; height:96%; object-fit:contain; object-position:50% 50%; transform:translate(-50%,-50%); filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.55));}
 #screenLegendVideo .lv-shine{position:absolute; inset:-30%; background:linear-gradient(110deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%); animation:foilShine 2.4s ease-in-out infinite; pointer-events:none;}
 #screenLegendVideo .lv-info{display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--u)*4); max-width:calc(var(--u)*360); padding:calc(var(--u)*12) calc(var(--u)*16); border-radius:calc(var(--u)*16); background:rgba(8,6,18,.58); border:1px solid rgba(255,209,92,.38); box-shadow:0 0 calc(var(--u)*22) rgba(0,0,0,.5), inset 0 0 calc(var(--u)*18) rgba(255,205,80,.08);}
 #screenLegendVideo .lv-star{font-family:'Jua',sans-serif; font-size:calc(var(--u)*30); line-height:1.3; padding-bottom:calc(var(--u)*3); color:#fff; letter-spacing:.02em; text-shadow:0 calc(var(--u)*3) 0 #7a3d00, 0 0 calc(var(--u)*20) rgba(255,205,80,.95), 0 0 calc(var(--u)*6) #fff; animation:lvStarIn .5s cubic-bezier(.2,1.6,.4,1) both .08s;}
@@ -1703,7 +1703,7 @@ small{font-weight:600;}
 .hu.type-king_neon .hu-in::after{ background:radial-gradient(closest-side, rgba(255,110,220,.55), rgba(255,110,220,0) 76%); }
 .hu.type-king_crimson .hu-in::after{ background:radial-gradient(closest-side, rgba(255,70,50,.62), rgba(255,70,50,0) 76%); }
 
-/* ---------- v3: 도감·편성 좌하단 「🔄 처음으로 초기화」 큰 버튼이 압축되지 않도록 높이 배분 ---------- */
+/* ---------- v3: 영웅·편성 좌하단 「🔄 처음으로 초기화」 큰 버튼이 압축되지 않도록 높이 배분 ---------- */
 .roster-left .reset-big-btn{ flex:0 0 auto; }
 .roster-left .formation{ grid-auto-rows:calc(var(--u)*40); gap:calc(var(--u)*3); }
 .roster-left .bench-card .bc-port{ width:calc(var(--u)*24); height:calc(var(--u)*24); }
@@ -2640,7 +2640,7 @@ small{font-weight:600;}
   font-size:calc(var(--u)*28); line-height:1; flex-shrink:0; background:rgba(8,6,18,.58); border:1.5px solid rgba(255,255,255,.16); box-shadow:inset 0 0 calc(var(--u)*10) rgba(0,0,0,.5); }
 .lb-btn .lb-tx{ position:relative; z-index:1; display:flex; flex-direction:column; gap:calc(var(--u)*3); min-width:0; flex:1 1 auto; }
 .lb-btn .lb-tx b{ font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*22); color:#fff; line-height:1.02; white-space:nowrap; text-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.6); }
-.lb-btn .lb-tx small{ font-size:calc(var(--u)*10.2); font-weight:700; color:#d2cbec; white-space:normal; line-height:1.25; }
+.lb-btn .lb-tx small{ font-size:calc(var(--u)*10.2); font-weight:700; color:#d2cbec; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; line-height:1.25; }
 .lb-btn.c-map{ --lb-c:rgba(255,190,80,.30); border-color:rgba(245,196,92,.55); }
 .lb-btn.c-tower{ --lb-c:rgba(120,200,255,.28); border-color:rgba(127,224,255,.45); }
 .lb-btn.c-arena{ --lb-c:rgba(255,110,110,.28); border-color:rgba(255,140,120,.45); }
@@ -2730,7 +2730,7 @@ small{font-weight:600;}
 .eqp-foot{ display:flex; align-items:center; gap:calc(var(--u)*8); font-size:calc(var(--u)*9.6); color:var(--muted); font-weight:700; flex-shrink:0; }
 .eqp-foot .btn-gold2{ margin-left:auto; height:calc(var(--u)*26); font-size:calc(var(--u)*9.8); }
 
-/* ---------- 도감 36칸: 등급 글자 안 가리게 — 짧은 태그(출전) / 작은 점(벤치) ---------- */
+/* ---------- 영웅 36칸: 등급 글자 안 가리게 — 짧은 태그(출전) / 작은 점(벤치) ---------- */
 .mcard .mgrade{ font-size:calc(var(--u)*7.6); letter-spacing:-.02em; line-height:1.1; }
 .mcard .mbench-tag{ top:calc(var(--u)*2); right:calc(var(--u)*2); height:calc(var(--u)*11.5); padding:0 calc(var(--u)*3.5); line-height:calc(var(--u)*11.5); font-size:calc(var(--u)*6.6); border-radius:99px; }
 .mcard .mbench-dot{ position:absolute; right:calc(var(--u)*4); top:calc(var(--u)*4.5); width:calc(var(--u)*6.5); height:calc(var(--u)*6.5); border-radius:50%; background:#7fb8ff; box-shadow:0 0 calc(var(--u)*4) rgba(120,180,255,.8); }
@@ -2777,6 +2777,59 @@ small{font-weight:600;}
 #hudBot .bottom-nav{ height:calc(var(--u)*44); }
 .hu.ally.active .hu-bar{ width:calc(var(--u)*42); }
 .cd-eq-foot .btn-ghost.sm{ height:calc(var(--u)*24); }
+
+/* ============================================================
+   v4.4 — 판타지 전용 아이콘 16종 · 가챠 중복 자동 적립 · 영웅 상세 ◀▶ · 배치 UX · 로비 정리
+   ============================================================ */
+/* 1) 판타지 전용 아이콘 스프라이트 (assets/ui/icons_ui_sheet.webp · 640×640 RGBA · 4×4 · cell 160) */
+.fic{display:inline-block; flex-shrink:0; width:1.2em; height:1.2em; vertical-align:-.24em; font-style:normal; line-height:1; background-image:url('./assets/ui/icons_ui_sheet.webp'); background-repeat:no-repeat; background-size:400% 400%; background-position:0% 0%;}
+.fic-map{background-position:0% 0%;} .fic-tower{background-position:33.3333% 0%;} .fic-arena{background-position:66.6667% 0%;} .fic-hero{background-position:100% 0%;}
+.fic-gacha{background-position:0% 33.3333%;} .fic-shop{background-position:33.3333% 33.3333%;} .fic-quest{background-position:66.6667% 33.3333%;} .fic-mail{background-position:100% 33.3333%;}
+.fic-idle{background-position:0% 66.6667%;} .fic-anchovy{background-position:33.3333% 66.6667%;} .fic-churu_normal{background-position:66.6667% 66.6667%;} .fic-churu_caviar{background-position:100% 66.6667%;}
+.fic-catnip{background-position:0% 100%;} .fic-bell{background-position:33.3333% 100%;} .fic-paw_medal{background-position:66.6667% 100%;} .fic-power{background-position:100% 100%;}
+#hudTop .cur .fic{width:calc(var(--u)*16); height:calc(var(--u)*16);}
+#hudTop .icon-btn .fic{width:calc(var(--u)*19); height:calc(var(--u)*19);}
+#hudBot .bottom-nav .nav-btn i.fic{width:calc(var(--u)*21); height:calc(var(--u)*21);}
+.lb-quick .lb-qbtn .fic{width:calc(var(--u)*18); height:calc(var(--u)*18);}
+.lb-btn .lb-ic .fic{width:calc(var(--u)*36); height:calc(var(--u)*36);}
+.lb-power .fic{width:calc(var(--u)*15); height:calc(var(--u)*15); vertical-align:middle;}
+.lb-idle-bubble .ib-ic.fic{width:calc(var(--u)*17); height:calc(var(--u)*17); vertical-align:middle;}
+#questBanner .qb-ico.fic{width:calc(var(--u)*16); height:calc(var(--u)*16);}
+.map-top .map-title .fic{width:calc(var(--u)*15); height:calc(var(--u)*15); vertical-align:-.2em;}
+.ge-mats .fic, .gear-mats .fic, .rw-mats .fic{width:calc(var(--u)*13); height:calc(var(--u)*13); vertical-align:-.2em;}
+.rew .fic{width:calc(var(--u)*14); height:calc(var(--u)*14);}
+
+/* 2) 로비: 하단 내비 숨김(전체 화면 사용) · 방치 알약/버블 중복 해소는 버블 하나로 */
+#app[data-screen="lobby"] #hudBot, #app[data-screen="lobby"] #bottomNav{display:none !important;}
+#app[data-screen="lobby"] .lb-menu{ bottom:calc(var(--u)*16); }
+#app[data-screen="lobby"] .lb-hero-area{ bottom:calc(var(--u)*16); }
+.lb-idle-bubble .hud-dot{position:absolute; right:calc(var(--u)*-2); top:calc(var(--u)*-2);}
+
+/* 3) 가챠 중복 → 강화 재료 +1장 자동 적립 (결과 카드 크게 표시) */
+.res-dup .res-dup-auto{display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--u)*2); padding:calc(var(--u)*7) calc(var(--u)*11); border-radius:calc(var(--u)*13); background:linear-gradient(180deg, rgba(112,74,12,.62), rgba(36,24,6,.66)); border:1.5px solid rgba(255,214,110,.8); box-shadow:0 0 calc(var(--u)*14) rgba(255,200,80,.32); margin:0;}
+.res-dup .res-dup-big{margin:0; font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*20); color:#ffe07a; line-height:1.12; white-space:nowrap; text-shadow:0 0 calc(var(--u)*10) rgba(255,200,80,.55);}
+.res-dup .res-dup-big b{color:#fff6d0; font-size:calc(var(--u)*23);}
+.res-dup .res-dup-own{margin:0; font-size:calc(var(--u)*12); font-weight:800; color:#e8d8a8;}
+.res-dup .res-dup-own b{color:#fff3c8;}
+.m-card .m-dup{margin-top:calc(var(--u)*1); font-size:calc(var(--u)*8.2); font-weight:900; color:#ffe07a; background:rgba(96,64,12,.72); border:1px solid rgba(255,210,110,.6); border-radius:calc(var(--u)*6); padding:calc(var(--u)*1.5) calc(var(--u)*4); line-height:1.2; white-space:nowrap;}
+
+/* 4) 영웅 상세 ◀ 이전 / 다음 ▶ */
+.cd-nav{display:flex; align-items:center; justify-content:center; gap:calc(var(--u)*10); margin:0 0 calc(var(--u)*8); padding-right:calc(var(--u)*30);}
+.cd-nav-btn{height:calc(var(--u)*28); padding:0 calc(var(--u)*14); border-radius:999px; font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*12.5); color:#ffe9a8; background:linear-gradient(180deg, rgba(58,44,96,.95), rgba(24,18,46,.97)); border:1.5px solid rgba(245,196,92,.55); box-shadow:0 calc(var(--u)*2) 0 rgba(0,0,0,.4); touch-action:manipulation; white-space:nowrap;}
+.cd-nav-btn:active{transform:scale(.95); filter:brightness(1.15);}
+.cd-nav-pos{font-size:calc(var(--u)*11); font-weight:800; color:#c9c2e6; min-width:calc(var(--u)*52); text-align:center; white-space:nowrap;}
+
+/* 5) 배치 UX — 자동 최강 편성 + 슬롯별 앞열/뒷열 1탭 토글 */
+.roster-quick-row{display:flex; gap:calc(var(--u)*4);}
+.auto-team-btn{flex:1 1 auto; height:calc(var(--u)*25); border-radius:calc(var(--u)*10); font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*11.6); letter-spacing:.01em;}
+.punit .pu-row{position:absolute; left:calc(var(--u)*-4); top:calc(var(--u)*-19); height:calc(var(--u)*14); padding:0 calc(var(--u)*4); border-radius:999px; display:inline-flex; align-items:center; gap:1px; font-size:calc(var(--u)*6.8); font-weight:900; line-height:1; color:#1b1305; background:linear-gradient(180deg,#ffe9a8,#e0a23d); border:1px solid #fff3c8; box-shadow:0 calc(var(--u)*1) calc(var(--u)*4) rgba(0,0,0,.45); z-index:8; pointer-events:auto; white-space:nowrap; cursor:pointer;}
+.punit .pu-row.back{background:linear-gradient(180deg,#c3cff0,#7585b8); color:#0e1220; border-color:#e3e9ff;}
+.punit .pu-row:active{transform:scale(.9);}
+
+/* 6) 10연 결과 자동 적립 안내 */
+.multi-btns{flex-wrap:wrap;}
+.multi-auto-note{margin-right:auto; font-size:calc(var(--u)*10.2); font-weight:800; color:#e8d8a8;}
+.multi-auto-note b{color:#ffe07a;}
 
 </style>
 </head>
@@ -2831,21 +2884,21 @@ small{font-weight:600;}
     </button>
     <div class="hud-spacer"></div>
     <div class="wallet">
-      <span class="cur" title="일반 츄르"><i class="ic ic-normal"></i><b id="hudNormal">0</b></span>
-      <span class="cur" title="캐비어 츄르"><i class="ic ic-caviar"></i><b id="hudCaviar">0</b></span>
-      <span class="cur" title="골드"><i class="ic ic-gold"></i><b id="hudGold">0</b></span>
-      <span class="cur" title="황금 송곳니"><i class="ic ic-fang"></i><b id="hudFang">0</b></span>
+      <span class="cur" title="일반 츄르"><i class="fic fic-churu_normal"></i><b id="hudNormal">0</b></span>
+      <span class="cur" title="캐비어 츄르"><i class="fic fic-churu_caviar"></i><b id="hudCaviar">0</b></span>
+      <span class="cur" title="멸치"><i class="fic fic-anchovy"></i><b id="hudGold">0</b></span>
+      <span class="cur" title="황금 방울"><i class="fic fic-bell"></i><b id="hudFang">0</b></span>
     </div>
-    <button id="btnMail" class="icon-btn mail-btn" aria-label="우편함" title="우편함 · 쿠폰">📬<i id="mailDot" class="reward-dot hidden">0</i></button>
-    <button id="btnReward" class="icon-btn reward-btn" aria-label="보상 허브" title="보상 허브 (퀘스트·일일·업적·상점·출석·패스·세이브)">🎁<i id="rewardDot" class="reward-dot hidden">0</i></button>
+    <button id="btnMail" class="icon-btn mail-btn" aria-label="우편함" title="우편함 · 쿠폰"><span class="fic fic-mail"></span><i id="mailDot" class="reward-dot hidden">0</i></button>
+    <button id="btnReward" class="icon-btn reward-btn" aria-label="보상 허브" title="보상 허브 (퀘스트·일일·업적·상점·출석·패스·세이브)"><span class="fic fic-quest"></span><i id="rewardDot" class="reward-dot hidden">0</i></button>
     <button id="btnMenu" class="icon-btn menu-btn" aria-label="메뉴 서랍" title="☰ 메뉴 (소리·컷인·테스트·초기화)">☰</button>
   </header>
 
   <!-- ============ 퀘스트 배너 (초반 퀘스트 루프) ============ -->
   <div id="questBanner" class="quest-banner" aria-label="퀘스트 안내">
-    <span class="qb-ico">📜</span>
+    <span class="qb-ico fic fic-quest"></span>
     <span class="qb-step" id="qbStep">퀘스트 1/2</span>
-    <span class="qb-text" id="qbText">1-1 골목 첫 수복 클리어</span>
+    <span class="qb-text" id="qbText">1-1 골목 첫 원정 클리어</span>
     <span class="qb-reward" id="qbReward">보상 · 일반 츄르 1개</span>
     <button class="qb-go hidden" id="qbGo">뽑기로 →</button>
   </div>
@@ -2865,11 +2918,11 @@ small{font-weight:600;}
     </div>
     <nav id="bottomNav" class="bottom-nav" aria-label="주요 메뉴">
       <button class="tab nav-btn" data-tab="lobby"><i>🏠</i><span>로비</span></button>
-      <button class="tab nav-btn" data-tab="map"><i>🗺️</i><span>원정</span></button>
-      <button class="tab nav-btn" data-tab="tower"><i>🗼</i><span>캣타워</span></button>
-      <button class="tab nav-btn" data-tab="roster"><i>🐾</i><span>영웅</span></button>
-      <button class="tab nav-btn" data-tab="gacha"><i>🍣</i><span>뽑기</span></button>
-      <button class="tab nav-btn shop-btn" data-tab="shop"><i>💎</i><span>상점</span><em id="shopDot" class="nav-dot">!</em></button>
+      <button class="tab nav-btn" data-tab="map"><i class="fic fic-map"></i><span>원정</span></button>
+      <button class="tab nav-btn" data-tab="tower"><i class="fic fic-tower"></i><span>캣타워</span></button>
+      <button class="tab nav-btn" data-tab="roster"><i class="fic fic-hero"></i><span>영웅</span></button>
+      <button class="tab nav-btn" data-tab="gacha"><i class="fic fic-gacha"></i><span>뽑기</span></button>
+      <button class="tab nav-btn shop-btn" data-tab="shop"><i class="fic fic-shop"></i><span>상점</span><em id="shopDot" class="nav-dot">!</em></button>
     </nav>
   </footer>
 
@@ -2882,16 +2935,16 @@ small{font-weight:600;}
       <div id="mapPins"></div>
     </div>
     <div class="map-top">
-      <span class="map-title">🗺️ 원정 맵</span>
-      <span class="map-count" id="mapCount">수복 0 / 30</span>
+      <span class="map-title"><span class="fic fic-map"></span> 원정 맵</span>
+      <span class="map-count" id="mapCount">원정 0 / 30</span>
       <div class="diff-toggle map-diff" id="mapDiff" role="group" aria-label="원정 난이도">
         <button class="dt-btn active" data-diff="normal" title="노말 ×1">노말</button>
         <button class="dt-btn" data-diff="hard" title="하드 HP×1.7 · ATK×1.4">하드</button>
         <button class="dt-btn" data-diff="hell" title="지옥 HP×2.2 · ATK×1.75">지옥</button>
       </div>
       <span class="map-links">
-        <button id="btnOpenTower" class="btn-gold2 sm" type="button">🗼 무한의 캣타워</button>
-        <button id="btnOpenArena" class="btn-gold2 sm" type="button">⚔️ 결투장</button>
+        <button id="btnOpenTower" class="btn-gold2 sm" type="button"><span class="fic fic-tower"></span> 무한의 캣타워</button>
+        <button id="btnOpenArena" class="btn-gold2 sm" type="button"><span class="fic fic-arena"></span> 결투장</button>
       </span>
     </div>
     <nav class="map-tabs" id="mapTabs" role="tablist" aria-label="구역 선택"></nav>
@@ -2902,7 +2955,7 @@ small{font-weight:600;}
   <div id="repeatHud" class="hidden" aria-label="자동 반복 현황">
     <div class="rh-head"><span class="rh-ico">🔁</span><b id="rhStage">2-10 네온 까마귀 두목</b></div>
     <div class="rh-row"><span class="rh-count" id="rhCount">0 / 5회</span><span class="rh-mode" id="rhMode">AUTO · ×2</span></div>
-    <div class="rh-total" id="rhTotal">누적 <i class="ic ic-gold"></i>0</div>
+    <div class="rh-total" id="rhTotal">누적 <i class="fic fic-anchovy"></i>0</div>
     <div class="rh-cd hidden" id="rhCd">다음 출격까지 1.5초…</div>
     <button id="rhStop" class="rh-stop">⏹ 정지</button>
   </div>
@@ -2914,7 +2967,7 @@ small{font-weight:600;}
       <div class="si-head">
         <span class="si-zone" id="siZone">1구역 · 달빛 한옥 골목</span>
         <span class="si-sid" id="siSid">1-1</span>
-        <h3 class="title-jua si-name" id="siName">골목 첫 수복</h3>
+        <h3 class="title-jua si-name" id="siName">골목 첫 원정</h3>
         <span class="si-boss hidden" id="siBoss">👑 BOSS</span>
         <span class="si-status ready" id="siStatus">▶ 도전 가능</span>
       </div>
@@ -2982,13 +3035,13 @@ small{font-weight:600;}
   <section id="screenGacha" class="screen hidden">
     <div class="gacha-wrap">
       <div class="gacha-tabs" id="gachaTabs" role="tablist" aria-label="뽑기 종류">
-        <button class="gt-btn active" data-gtab="hero">🍣 영웅 뽑기</button>
+        <button class="gt-btn active" data-gtab="hero"><span class="fic fic-gacha"></span> 영웅 뽑기</button>
         <button class="gt-btn" data-gtab="equip">📦 장비 뽑기</button>
         <span class="gt-note" id="gachaTabNote">절취선을 뜯어 길냥이 영웅을 영입하세요!</span>
       </div>
       <div id="gachaHeroPane" class="gacha-pane">
       <div class="gacha-head">
-        <h2 class="title-jua">🍣 츄르 뽑기</h2>
+        <h2 class="title-jua"><span class="fic fic-gacha"></span> 츄르 뽑기</h2>
         <p class="sub">호일 스틱의 <b>절취선을 손가락으로 쭈욱</b> 뜯으면 길냥이 영웅들이 몰려듭니다!</p>
         <div class="pull-toggle" id="pullToggle">
           <button class="pt-btn active" data-cnt="1">1회</button>
@@ -3035,9 +3088,9 @@ small{font-weight:600;}
         </div>
       </div>
       <div class="gacha-foot">
-        <span class="tokinfo">방울 징표 <b id="tokTxtG">0</b></span>
-        <button class="btn-ghost sm" data-exchange="normal">징표 5 → 일반 츄르</button>
-        <button class="btn-ghost sm" data-exchange="caviar">징표 50 → 캐비어 츄르</button>
+        <span class="tokinfo">발도장 <b id="tokTxtG">0</b></span>
+        <button class="btn-ghost sm" data-exchange="normal">발도장 5 → 일반 츄르</button>
+        <button class="btn-ghost sm" data-exchange="caviar">발도장 50 → 캐비어 츄르</button>
         <button class="btn-ad" id="adChuruBtn" type="button">📺 광고 보고 일반 츄르 +1 <span id="adChuruLeft">(오늘 3/3)</span></button>
         <span class="foot-note"><b>9영웅 × 4등급</b> 전원 등장! 새 영웅 <b>젖소 격투냥</b> 합류</span>
       </div>
@@ -3053,28 +3106,28 @@ small{font-weight:600;}
             <span class="eq-box-ico spr-chest_normal"></span>
             <span class="eq-box-info">
               <b>일반 장비 상자</b>
-              <em>골드 <i id="eqNormalCost">1회 500G · 10연 4,500G</i></em>
+              <em>멸치 <i id="eqNormalCost">1회 500멸치 · 10연 4,500멸치</i></em>
               <span class="rates">골목 70 · 동네 24 · 대장 5.5 · <b class="t-legend">전설 0.5%</b></span>
-              <span class="eq-open" id="eqNormalBtn">1회 열기 · 500G</span>
+              <span class="eq-open" id="eqNormalBtn">1회 열기 · 500멸치</span>
             </span>
           </button>
           <button class="eq-box-card gold" id="boxGold" data-box="chest_gold" type="button">
             <span class="eq-box-ico spr-chest_gold"></span>
             <span class="eq-box-info">
               <b>황금 장비 상자</b>
-              <em>징표 <i id="eqGoldCost">1회 10 · 10연 90</i> <span class="pity">천장 <i id="eqPityTxt">0</i>/100</span></em>
+              <em>발도장 <i id="eqGoldCost">1회 10 · 10연 90</i> <span class="pity">천장 <i id="eqPityTxt">0</i>/100</span></em>
               <span class="rates">동네 55 · 대장 38 · <b class="t-legend">전설 7%</b> · 100뽑 천장</span>
-              <span class="eq-open gold" id="eqGoldBtn">1회 열기 · 징표 10</span>
+              <span class="eq-open gold" id="eqGoldBtn">1회 열기 · 발도장 10</span>
             </span>
           </button>
           <div class="ge-side">
-            <div class="ge-mats"><span>💎 강화석 <b id="geStone">0</b></span><span>🦷 송곳니 <b id="geFang">0</b></span><span>🎟 징표 <b id="geToken">0</b></span></div>
-            <div class="ge-tip">· 무기(9직업 전용) = ATK · 갑옷(계열 전용) = HP·DEF · 방울(전 영웅 공용) = SPD<br>· 같은 세트 2개 장착 → 세트 효과 발동!<br>· 🦷 황금 쥐킹 송곳니는 x-10 보스 드랍 + 징표 상점</div>
+            <div class="ge-mats"><span><span class="fic fic-catnip"></span> 캣닙 가루 <b id="geStone">0</b></span><span><span class="fic fic-bell"></span> 황금 방울 <b id="geFang">0</b></span><span><span class="fic fic-paw_medal"></span> 발도장 <b id="geToken">0</b></span></div>
+            <div class="ge-tip">· 무기(9직업 전용) = ATK · 갑옷(계열 전용) = HP·DEF · 방울(전 영웅 공용) = SPD<br>· 같은 세트 2개 장착 → 세트 효과 발동!<br>· 황금 방울은 x-10 보스 드랍 + 발도장 상점</div>
             <button class="btn-ad" id="adGearBtn" type="button">📺 광고 보고 일반 장비 상자 +1 <span id="adGearLeft">(오늘 3/3)</span></button>
             <button class="btn-gold2 sm" id="btnOpenGear" type="button">🎒 장비 관리 열기</button>
           </div>
         </div>
-        <div class="ge-foot"><span>⚠️ 장비 상자 즉시 개봉 · 남는 장비는 <b>분해</b>로 강화석 회수!</span><span class="foot-note">세트: 🔥맹공 ATK+20% · 💨신속 SPD+15% · 🩸흡혈 10% 회복</span></div>
+        <div class="ge-foot"><span>⚠️ 장비 상자 즉시 개봉 · 남는 장비는 <b>분해</b>로 캣닙 가루 회수!</span><span class="foot-note">세트: 🔥맹공 ATK+20% · 💨신속 SPD+15% · 🩸흡혈 10% 회복</span></div>
       </div><!-- /gachaEquipPane -->
     </div>
   </section>
@@ -3088,6 +3141,7 @@ small{font-weight:600;}
           <button id="titleBadgeL" class="title-badge" type="button" title="칭호 선택">🐾 초보 집사</button>
           <button id="btnGear" class="btn-gold2 sm gear-open-btn" type="button">🎒 장비</button>
         </div>
+        <div class="roster-quick-row"><button id="btnAutoTeam" class="btn-gold2 sm auto-team-btn" type="button" title="보유 영웅 중 전투력 상위 5명으로 자동 편성">⚡ 자동 최강 편성</button></div>
         <div class="formation-presets" id="formationPresets" role="group" aria-label="진형 프리셋"></div>
         <div class="formation-head"><span>💡 발판을 탭해 선택 → 다른 발판·후보 영웅을 탭하면 바로 교체!</span><span>1탭 편성</span></div>
         <div id="rosterGuide" class="roster-guide">👆 발판을 탭해 선택 → 다른 발판·후보 영웅을 탭하면 바로 교체!</div>
@@ -3101,7 +3155,7 @@ small{font-weight:600;}
       </div>
       <div class="roster-right">
         <div class="roster-title-row">
-          <h3 class="title-jua">길냥이 히어로즈 도감</h3>
+          <h3 class="title-jua">길냥이 히어로즈</h3>
           <button id="titleBadge" class="title-badge" type="button" title="칭호 선택">🐾 초보 집사</button>
           <span class="r-owned" id="rosterOwned"></span>
           <span class="r-codex" id="rosterCodex"></span>
@@ -3118,7 +3172,7 @@ small{font-weight:600;}
   <div id="modalStage" class="modal hidden">
     <div class="modal-box stage-box">
       <div class="modal-head">
-        <h3 class="title-jua">수복 구역</h3>
+        <h3 class="title-jua">원정 구역</h3>
         <button class="x-btn" data-close="modalStage" aria-label="닫기">✕</button>
       </div>
       <div id="stageList" class="stage-list"></div>
@@ -3130,6 +3184,11 @@ small{font-weight:600;}
   <div id="modalCard" class="modal hidden">
     <div class="modal-box card-box">
       <button class="x-btn" data-close="modalCard" aria-label="닫기">✕</button>
+      <div class="cd-nav" id="cardNav">
+        <button type="button" class="cd-nav-btn" id="cdPrev">◀ 이전</button>
+        <span class="cd-nav-pos" id="cdPos">1 / 36</span>
+        <button type="button" class="cd-nav-btn" id="cdNext">다음 ▶</button>
+      </div>
       <div id="cardDetail" class="card-detail"></div>
     </div>
   </div>
@@ -3143,15 +3202,15 @@ small{font-weight:600;}
       <div class="win-rewards" id="winRewards"></div>
       <div class="win-btns win-btns-main">
         <button id="btnWinLobby" class="btn-gold">🏠 로비로</button>
-        <button id="btnWinMap" class="btn-gold2">🗺️ 원정 맵으로</button>
+        <button id="btnWinMap" class="btn-gold2"><span class="fic fic-map"></span> 원정 맵으로</button>
       </div>
       <div class="win-btns win-btns-sub" id="winBtnsSub">
-        <button id="btnAdGold" class="btn-ad hidden">📺 광고 보고 골드 ×2</button>
+        <button id="btnAdGold" class="btn-ad hidden">📺 광고 보고 멸치 ×2</button>
         <button id="btnAdRevive" class="btn-ad hidden">📺 광고 보고 전원 부활 (1회)</button>
         <button id="btnNextStage" class="btn-ghost">▶ 다음 스테이지</button>
         <button id="btnRetry" class="btn-ghost">🔄 다시 도전</button>
-        <button id="btnWinGacha" class="btn-gold2">🍣 츄르 뽑기</button>
-        <button id="btnWinRoster" class="btn-ghost">📖 도감·편성</button>
+        <button id="btnWinGacha" class="btn-gold2"><span class="fic fic-gacha"></span> 츄르 뽑기</button>
+        <button id="btnWinRoster" class="btn-ghost"><span class="fic fic-hero"></span> 영웅·편성</button>
       </div>
     </div>
   </div>
@@ -3241,16 +3300,15 @@ small{font-weight:600;}
           <div><small>Lv</small><b id="resLv">1</b></div>
         </div>
         <div class="res-dup hidden" id="resDup">
-          <p>이미 보유 중인 카드! 어떻게 처리할까요?</p>
-          <div class="row">
-            <button id="btnKeep" class="btn-gold">📦 보관 <small>강화 재료 +1</small></button>
-            <button id="btnRelease" class="btn-ghost">♻️ 방사 <small>징표 +<span id="resTok">0</span></small></button>
+          <div class="res-dup-auto">
+            <p class="res-dup-big" id="resDupBig">중복 → 강화 재료 <b>+1장</b></p>
+            <p class="res-dup-own" id="resDupOwn">보유 <b>0장</b> · 자동 적립 완료!</p>
           </div>
         </div>
         <div class="res-actions" id="resActions">
           <button id="btnAgain" class="btn-gold">🎁 한 번 더 뜯기</button>
-          <button id="btnToRoster" class="btn-ghost">📖 도감·편성</button>
-          <button id="btnToBattle" class="btn-ghost">⚔️ 수복전으로</button>
+          <button id="btnToRoster" class="btn-ghost"><span class="fic fic-hero"></span> 영웅·편성</button>
+          <button id="btnToBattle" class="btn-ghost"><span class="fic fic-arena"></span> 원정으로</button>
         </div>
       </div>
     </div>
@@ -3265,8 +3323,7 @@ small{font-weight:600;}
       </div>
       <div id="multiGrid" class="multi-grid"></div>
       <div class="multi-btns">
-        <button id="btnMultiKeep" class="btn-gold">📦 중복 전부 보관</button>
-        <button id="btnMultiRelease" class="btn-ghost">♻️ 중복 전부 방사</button>
+        <span class="multi-auto-note">중복 카드는 <b>강화 재료 +1장</b>으로 자동 적립! 방사는 영웅 보관함에서 할 수 있어요.</span>
         <button id="btnMultiClose" class="btn-gold2">확인</button>
       </div>
     </div>
@@ -3287,13 +3344,13 @@ small{font-weight:600;}
         <path d="M14.5 33 L22 30 L29.5 33 L26 37.5 L22 35 L18 37.5 Z" fill="#e8594a" stroke="#2b1a0c" stroke-width="2" stroke-linejoin="round"/>
       </svg>
       <h1 class="title-name">길냥이 원정대</h1>
-      <div class="title-sub">ATB 수복전</div>
-      <div class="title-desc">치즈 전사 한 마리로 시작하는 16:9 행동 게이지 수복전</div>
+      <div class="title-sub">ATB 원정</div>
+      <div class="title-desc">치즈 전사 한 마리로 시작하는 16:9 행동 게이지 원정</div>
       <div class="title-btns">
         <button id="btnStart" class="title-start">▶ 모험 시작</button>
         <button id="btnReplayOpening" class="title-replay">📖 오프닝 이야기 다시 보기</button>
       </div>
-      <div class="title-foot">📜 퀘스트 → 🍣 첫 동료 영입 → ⚔️ 1-10 대왕 쥐킹 → 🌆 2구역 네온 야시장 → 🕳️ 3구역 하수구 왕국 → 👑 3-10 붉은달 대장 너구리</div>
+      <div class="title-foot"><span class="fic fic-quest"></span> 퀘스트 → <span class="fic fic-gacha"></span> 첫 동료 영입 → <span class="fic fic-arena"></span> 1-10 대왕 쥐킹 → 🌆 2구역 네온 야시장 → 🕳️ 3구역 하수구 왕국 → 👑 3-10 붉은달 대장 너구리</div>
     </div>
   </section>
 
@@ -3364,7 +3421,7 @@ small{font-weight:600;}
       <button class="x-btn" data-close="modalGear" aria-label="닫기">✕</button>
       <div class="gear-head">
         <h3 class="title-jua">🎒 장비 관리</h3>
-        <div class="gear-mats"><span>💎 강화석 <b id="gearStone">0</b></span><span>🦷 송곳니 <b id="gearFang">0</b></span><span>💠 골드 <b id="gearGold">0</b></span></div>
+        <div class="gear-mats"><span><span class="fic fic-catnip"></span> 캣닙 가루 <b id="gearStone">0</b></span><span><span class="fic fic-bell"></span> 황금 방울 <b id="gearFang">0</b></span><span><span class="fic fic-anchovy"></span> 멸치 <b id="gearGold">0</b></span></div>
       </div>
       <div class="gear-body">
         <div class="gear-left">
@@ -3426,16 +3483,16 @@ small{font-weight:600;}
     <div class="modal-box reward-box">
       <button class="x-btn" data-close="modalReward" aria-label="닫기">✕</button>
       <div class="rw-head">
-        <h3 class="title-jua">🎁 보상·상점</h3>
+        <h3 class="title-jua"><span class="fic fic-quest"></span> 보상·상점</h3>
         <div class="rw-tabs" id="rewardTabs" role="tablist" aria-label="보상 탭">
-          <button type="button" class="rw-tab active" data-rtab="quests">📜 메인</button>
+          <button type="button" class="rw-tab active" data-rtab="quests"><span class="fic fic-quest"></span> 메인</button>
           <button type="button" class="rw-tab" data-rtab="daily">🎯 일일</button>
           <button type="button" class="rw-tab" data-rtab="ach">🏆 업적</button>
           <button type="button" class="rw-tab" data-rtab="shop">🏪 상점</button>
           <button type="button" class="rw-tab" data-rtab="attend">📅 출석</button>
           <button type="button" class="rw-tab" data-rtab="pass">🎟️ 패스</button>
           <button type="button" class="rw-tab" data-rtab="save">💾 세이브</button>
-          <button type="button" class="rw-tab" data-rtab="cash">💎 패키지</button>
+          <button type="button" class="rw-tab" data-rtab="cash"><span class="fic fic-shop"></span> 패키지</button>
         </div>
         <div class="rw-mats" id="rewardMats"></div>
       </div>
@@ -3467,14 +3524,14 @@ small{font-weight:600;}
   <section id="screenTower" class="screen hidden" aria-label="무한의 캣타워">
     <div class="tw-wrap">
       <div class="tw-head">
-        <h2 class="title-jua">🗼 무한의 캣타워 <small>1층 → 100층</small></h2>
+        <h2 class="title-jua"><span class="fic fic-tower"></span> 무한의 캣타워 <small>1층 → 100층</small></h2>
         <div class="tw-tabs" id="towerTabs" role="tablist" aria-label="캣타워 탭">
-          <button type="button" class="tw-tab active" data-twt="climb">🗼 도전</button>
+          <button type="button" class="tw-tab active" data-twt="climb"><span class="fic fic-tower"></span> 도전</button>
           <button type="button" class="tw-tab" data-twt="rank">🏆 랭킹</button>
         </div>
         <span class="tw-timer" id="twTimer">다음 시즌까지 0일 0시간</span>
         <span class="tw-head-right">
-          <button type="button" class="btn-gold2 sm" id="btnTowerArena">⚔️ 결투장</button>
+          <button type="button" class="btn-gold2 sm" id="btnTowerArena"><span class="fic fic-arena"></span> 결투장</button>
         </span>
       </div>
       <div class="tw-body" id="towerClimbPane"></div>
@@ -3486,12 +3543,12 @@ small{font-weight:600;}
   <section id="screenArena" class="screen hidden" aria-label="비동기 결투장">
     <div class="tw-wrap">
       <div class="tw-head">
-        <h2 class="title-jua">⚔️ 비동기 결투장 <small>5:5 상대 덱 대결 · 일일 도전권 5</small></h2>
+        <h2 class="title-jua"><span class="fic fic-arena"></span> 비동기 결투장 <small>5:5 상대 덱 대결 · 일일 도전권 5</small></h2>
         <div class="ar-me" id="arMe"></div>
         <span class="tw-head-right">
           <button type="button" class="btn-gold2 sm" id="arRefresh">🔄 상대 새로고침</button>
           <button type="button" class="btn-ghost sm" id="arTestTickets">🧪 도전권 +5(테스트)</button>
-          <button type="button" class="btn-gold2 sm" id="btnArenaTower">🗼 캣타워</button>
+          <button type="button" class="btn-gold2 sm" id="btnArenaTower"><span class="fic fic-tower"></span> 캣타워</button>
         </span>
       </div>
       <div class="ar-body">
@@ -3514,7 +3571,7 @@ small{font-weight:600;}
     <div class="modal-box v42-box mail-box">
       <button class="x-btn" data-close="modalMail" aria-label="닫기">✕</button>
       <div class="mail-head">
-        <h3 class="title-jua">📬 우편함 <small id="mailCount"></small></h3>
+        <h3 class="title-jua"><span class="fic fic-mail"></span> 우편함 <small id="mailCount"></small></h3>
         <div class="coupon-row">
           <span class="coupon-lbl">🎫 쿠폰 입력</span>
           <input id="couponInput" type="text" maxlength="24" placeholder="쿠폰 코드 (예: WELCOME2027)" autocomplete="off" spellcheck="false">
@@ -3533,7 +3590,7 @@ small{font-weight:600;}
   <div id="modalTitle" class="modal hidden" role="dialog" aria-modal="true" aria-label="칭호">
     <div class="modal-box v42-box title-box">
       <button class="x-btn" data-close="modalTitle" aria-label="닫기">✕</button>
-      <div class="mail-head"><h3 class="title-jua">👑 칭호 <small>장착 칭호 버프는 전투 ATK/HP·골드 보상에 실제 반영!</small></h3></div>
+      <div class="mail-head"><h3 class="title-jua">👑 칭호 <small>장착 칭호 버프는 전투 ATK/HP·멸치 보상에 실제 반영!</small></h3></div>
       <div class="title-list" id="titleList"></div>
     </div>
   </div>
@@ -3544,16 +3601,15 @@ small{font-weight:600;}
     <div class="lb-vig"></div>
     <div class="lb-fx" id="lobbyFx" aria-hidden="true"></div>
     <div class="lb-quick">
-      <button id="lbReward" class="lb-qbtn" type="button" title="출석·퀘스트·업적 보상 허브"><i>🎁</i><span>보상·퀘스트</span><em id="lbRewardDot" class="lb-dot hidden">0</em></button>
-      <button id="lbMail" class="lb-qbtn" type="button" title="우편함 · 쿠폰"><i>📬</i><span>우편·쿠폰</span><em id="lbMailDot" class="lb-dot hidden">0</em></button>
-      <button id="btnIdle" class="lb-qbtn" type="button" title="방치(오프라인) 보상"><i>💤</i><span>방치</span><i id="idleDot" class="hud-dot hidden"></i></button>
+      <button id="lbReward" class="lb-qbtn" type="button" title="출석·퀘스트·업적 보상 허브"><i class="fic fic-quest"></i><span>보상·퀘스트</span><em id="lbRewardDot" class="lb-dot hidden">0</em></button>
+      <button id="lbMail" class="lb-qbtn" type="button" title="우편함 · 쿠폰"><i class="fic fic-mail"></i><span>우편·쿠폰</span><em id="lbMailDot" class="lb-dot hidden">0</em></button>
     </div>
     <div class="lb-hero-area">
       <div class="lb-top">
         <button class="lb-title title-badge" id="lobbyTitle" type="button" title="칭호 선택">🐾 초보 집사</button>
-        <span class="lb-power" id="lobbyPower">⚔️ 전투력 <b>0</b></span>
+        <span class="lb-power" id="lobbyPower"><span class="fic fic-power"></span> 전투력 <b>0</b></span>
       </div>
-      <button class="lb-idle-bubble none" id="lobbyIdleBubble" type="button"><span class="ib-ic">💤</span><span class="ib-tx">방치 보상</span></button>
+      <button class="lb-idle-bubble none" id="lobbyIdleBubble" type="button"><span class="ib-ic fic fic-idle"></span><span class="ib-tx">방치 보상</span><i id="idleDot" class="hud-dot hidden"></i></button>
       <div class="lb-quote hidden" id="lobbyQuote"></div>
       <button class="lb-hero" id="lobbyHero" type="button" aria-label="출격 원정대">
         <span class="lb-hero-glow"></span>
@@ -3564,12 +3620,12 @@ small{font-weight:600;}
       <div class="lb-hero-name" id="lobbyHeroName">치즈 전사</div>
     </div>
     <nav class="lb-menu" aria-label="핵심 메뉴">
-      <button class="lb-btn c-map" type="button" data-lbgo="map"><span class="lb-ic">🗺️</span><span class="lb-tx"><b>원정</b><small id="lbMapSub">1-1 골목 첫 수복</small></span><span class="lb-go">›</span></button>
-      <button class="lb-btn c-tower" type="button" data-lbgo="tower"><span class="lb-ic">🗼</span><span class="lb-tx"><b>캣타워</b><small id="lbTowerSub">무한의 탑 · 최고 0층</small></span><span class="lb-go">›</span></button>
-      <button class="lb-btn c-arena" type="button" data-lbgo="arena"><span class="lb-ic">⚔️</span><span class="lb-tx"><b>결투장</b><small id="lbArenaSub">비동기 5:5 · 브론즈</small></span><span class="lb-go">›</span></button>
-      <button class="lb-btn c-hero" type="button" data-lbgo="roster"><span class="lb-ic">🐾</span><span class="lb-tx"><b>영웅</b><small id="lbHeroSub">도감 · 편성 · 장비</small></span><span class="lb-go">›</span></button>
-      <button class="lb-btn c-gacha" type="button" data-lbgo="gacha"><span class="lb-ic">🍣</span><span class="lb-tx"><b>뽑기</b><small id="lbGachaSub">영웅 · 장비 뽑기</small></span><span class="lb-go">›</span></button>
-      <button class="lb-btn c-shop" type="button" id="lbShop"><span class="lb-ic">💎</span><span class="lb-tx"><b>상점</b><small id="lbShopSub">패키지 · 성장 패스</small></span><span class="lb-badge" id="lbShopBadge">HOT</span></button>
+      <button class="lb-btn c-map" type="button" data-lbgo="map"><span class="lb-ic"><i class="fic fic-map"></i></span><span class="lb-tx"><b>원정</b><small id="lbMapSub">1-1 골목 첫 원정</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-tower" type="button" data-lbgo="tower"><span class="lb-ic"><i class="fic fic-tower"></i></span><span class="lb-tx"><b>캣타워</b><small id="lbTowerSub">무한의 탑 · 최고 0층</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-arena" type="button" data-lbgo="arena"><span class="lb-ic"><i class="fic fic-arena"></i></span><span class="lb-tx"><b>결투장</b><small id="lbArenaSub">비동기 5:5 · 브론즈</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-hero" type="button" data-lbgo="roster"><span class="lb-ic"><i class="fic fic-hero"></i></span><span class="lb-tx"><b>영웅</b><small id="lbHeroSub">영웅 · 편성 · 장비</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-gacha" type="button" data-lbgo="gacha"><span class="lb-ic"><i class="fic fic-gacha"></i></span><span class="lb-tx"><b>뽑기</b><small id="lbGachaSub">영웅 · 장비 뽑기</small></span><span class="lb-go">›</span></button>
+      <button class="lb-btn c-shop" type="button" id="lbShop"><span class="lb-ic"><i class="fic fic-shop"></i></span><span class="lb-tx"><b>상점</b><small id="lbShopSub">패키지 · 성장 패스</small></span><span class="lb-badge" id="lbShopBadge">HOT</span></button>
     </nav>
   </section>
 
@@ -3577,12 +3633,12 @@ small{font-weight:600;}
   <div id="menuDrawer" class="hidden" role="dialog" aria-modal="true" aria-label="메뉴">
     <div class="drawer">
       <div class="drawer-head"><h3 class="title-jua">☰ 메뉴</h3><button class="x-btn" data-close="menuDrawer" aria-label="닫기">✕</button></div>
-      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.3</div>
+      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.4</div>
       <button id="btnSound" class="drawer-row" type="button"><span class="dr-ic" id="btnSoundIco">🔊</span><span class="dr-tx"><b>소리 · BGM</b><small id="btnSoundLbl">켜짐 · 판타지 BGM 4곡</small></span><span class="dr-sw on" id="swSound"></span></button>
       <button id="btnCutin" class="drawer-row" type="button"><span class="dr-ic">🎬</span><span class="dr-tx"><b>스킬 컷인</b><small id="btnCutinLbl">켜짐 · 스킬 연출 재생</small></span><span class="dr-sw on" id="swCutin"></span></button>
       <div class="drawer-note">난이도(노말 · 하드 · 지옥)는 <b>원정 맵</b>과 <b>전투 화면</b> 하단에서 바꿀 수 있어요.</div>
       <div class="drawer-sec">🧪 테스트 · 설정</div>
-      <button id="btnTest" class="drawer-row test" type="button"><span class="dr-ic">🧪</span><span class="dr-tx"><b>테스트 충전 +10</b><small>츄르 +10 · 골드 +1,000,000 · 강화석 +20 · 송곳니 +5</small></span></button>
+      <button id="btnTest" class="drawer-row test" type="button"><span class="dr-ic">🧪</span><span class="dr-tx"><b>테스트 충전 +10</b><small>츄르 +10 · 멸치 +1,000,000 · 캣닙 가루 +20 · 황금 방울 +5</small></span></button>
       <button id="btnReset" class="drawer-row danger" type="button"><span class="dr-ic">🔄</span><span class="dr-tx"><b>처음으로 초기화</b><small>치즈 전사 1마리부터 다시 시작</small></span></button>
     </div>
   </div>
@@ -3689,7 +3745,7 @@ const ENEMY_BASE = {
 const STAGES = {
 
   /* ---------- 1구역 · 달빛 한옥 골목 (1-1 ~ 1-10) ---------- */
-  '1-1': { id:'1-1', name:'골목 첫 수복', hpMult:0.28, atkMult:0.32, enemies:[
+  '1-1': { id:'1-1', name:'골목 첫 원정', hpMult:0.28, atkMult:0.32, enemies:[
     { type:'thief',        attr:'agi',   row:'front' },
     { type:'rat',          attr:'agi',   row:'front' },
     { type:'shaman',       attr:'wis',   row:'back'  },
@@ -3759,7 +3815,7 @@ const STAGES = {
 
 
   /* ---------- 2구역 · 네온 야시장 (2-1 ~ 2-10) · Bird Gang ---------- */
-  '2-1': { id:'2-1', name:'야시장 입구 수복', hpMult:8, atkMult:2.63, enemies:[
+  '2-1': { id:'2-1', name:'야시장 입구 원정', hpMult:8, atkMult:2.63, enemies:[
     { type:'bird_pigeon', attr:'str', row:'front' },
     { type:'bird_magpie', attr:'agi', row:'front' },
     { type:'bird_crow_mage', attr:'wis', row:'back' },
@@ -3984,6 +4040,9 @@ function createBattle(opts){
 
   const heroesIn = opts.heroes || [];
   const form = FORM_DEF[opts.formation] || FORM_DEF.balanced;
+  // v4.4: 슬롯별 앞열/뒷열 1탭 토글 오버라이드 (opts.rows[i] = 'front' | 'back' | null)
+  const frontSet = new Set(form.front);
+  (Array.isArray(opts.rows) ? opts.rows : []).forEach((r, i) => { if (r === 'front') frontSet.add(i); else if (r === 'back') frontSet.delete(i); });
   const allies = [];
   JOB_ORDER.forEach((job, jobIdx) => {
     const h = heroesIn.find(x => x.job === job);
@@ -3991,7 +4050,7 @@ function createBattle(opts){
     const def = JOBS[job];
     const slot = (typeof h.slot === 'number') ? h.slot : jobIdx;
     allies.push({
-      id: 'ally_' + job, team:'ally', job, slot, front: form.front.includes(slot), name: h.name || def.role, role: def.role, attr: def.attr, tier: h.tier || 1,
+      id: 'ally_' + job, team:'ally', job, slot, front: frontSet.has(slot), name: h.name || def.role, role: def.role, attr: def.attr, tier: h.tier || 1,
       atk: h.atk, maxHp: h.hp, hp: h.hp, shield: 0, shieldShown: 0,
       spd: (h.spd !== undefined ? h.spd : def.spd), def: h.def || 0, leech: h.leech || 0,
       gauge: 0, energy: CFG.ENERGY_START,
@@ -4836,7 +4895,7 @@ root.CatAtbEngine = API;
    - 내 차례 커맨드: 평타(기력 +1) / 스킬 1(영상 컷인 · 기력 -2) / 스킬 2(유틸 · 기력 -2 · 쿨 2턴)
    - 대상 직접 클릭 + 예상 피해·상성 툴팁 · 3속성 가위바위보(🛡️ 중갑 > 🏹 경갑 > 🔮 로브 > 🛡️ 중갑)
    - 1-10 / 2-10 / 3-10 대왕 쥐킹 강공격 충전 중 기절/게이지 밀기 → 💥 BREAK!! (차례 캔슬 · 그로기 1턴 · 받는 피해 ×1.8)
-   - v4.1: 9영웅 × 4등급 = 36장 도감·편성(5명 교체) · 9직업 전용 무기 36종 장비 · 츄르 뽑기(뜯기→집결→3단 스플래시)
+   - v4.1: 9영웅 × 4등급 = 36장 영웅·편성(5명 교체) · 9직업 전용 무기 36종 장비 · 츄르 뽑기(뜯기→집결→3단 스플래시)
    - 세로 WebView(vh > vw)에서는 #app 자동 90° 회전 + 포인터 좌표 보정
    ============================================================ */
 (() => {
@@ -4934,12 +4993,12 @@ const TIER_BBOX = {                                   // sprite_meta bbox_512 [x
 ------------------------------------------------------------ */
 const STAGE_IDS = ['1-1', '1-2', '1-3', '1-4', '1-5', '1-6', '1-7', '1-8', '1-9', '1-10', '2-1', '2-2', '2-3', '2-4', '2-5', '2-6', '2-7', '2-8', '2-9', '2-10', '3-1', '3-2', '3-3', '3-4', '3-5', '3-6', '3-7', '3-8', '3-9', '3-10'];
 const STAGE_NAME = {
-  '1-1':'골목 첫 수복', '1-2':'방패 쥐 돌파', '1-3':'쥐킹의 그림자', '1-4':'사잇길 매복', '1-5':'쥐 떼의 반격', '1-6':'뒷골목 추격전', '1-7':'담장 너머 습격', '1-8':'한옥 마당 포위망', '1-9':'달빛 골목 총공세', '1-10':'대왕 쥐킹 결전',
-  '2-1':'야시장 입구 수복', '2-2':'포장마차 골목 돌파', '2-3':'네온 불빛의 함정', '2-4':'야시장 한복판', '2-5':'포장마차 포위망', '2-6':'간판 아래 그림자', '2-7':'불빛 꺼진 골목', '2-8':'야시장 뒷길 결전', '2-9':'네온 대장의 정문', '2-10':'네온 대장 쥐킹',
+  '1-1':'골목 첫 원정', '1-2':'방패 쥐 돌파', '1-3':'쥐킹의 그림자', '1-4':'사잇길 매복', '1-5':'쥐 떼의 반격', '1-6':'뒷골목 추격전', '1-7':'담장 너머 습격', '1-8':'한옥 마당 포위망', '1-9':'달빛 골목 총공세', '1-10':'대왕 쥐킹 결전',
+  '2-1':'야시장 입구 원정', '2-2':'포장마차 골목 돌파', '2-3':'네온 불빛의 함정', '2-4':'야시장 한복판', '2-5':'포장마차 포위망', '2-6':'간판 아래 그림자', '2-7':'불빛 꺼진 골목', '2-8':'야시장 뒷길 결전', '2-9':'네온 대장의 정문', '2-10':'네온 대장 쥐킹',
   '3-1':'하수구 첫 발걸음', '3-2':'녹슨 철창 너머', '3-3':'붉은 달의 제단', '3-4':'하수구 중턱', '3-5':'쥐들의 의식장', '3-6':'지하 수로 교차로', '3-7':'왕국 외성벽 돌파', '3-8':'붉은 달 아래 성채', '3-9':'대장의 옥좌 앞', '3-10':'붉은달 대장 너구리',
 };
 const ZONES = {
-  1: { id:1, name:'달빛 한옥 골목', bg:'assets/arena.webp',              color:'#f5c45c', desc:'달빛 아래 첫 수복 구역' },
+  1: { id:1, name:'달빛 한옥 골목', bg:'assets/arena.webp',              color:'#f5c45c', desc:'달빛 아래 첫 원정 구역' },
   2: { id:2, name:'네온 야시장',   bg:'assets/arena_nightmarket.webp',   color:'#ff7ad9', desc:'포장마차와 네온이 번쩍이는 야시장' },
   3: { id:3, name:'지하 하수구 왕국', bg:'assets/arena_sewer.webp',     color:'#7fe0ff', desc:'붉은 달 아래 쥐들의 지하 요새' },
 };
@@ -4958,7 +5017,7 @@ const STAGE_REC = {
   '3-1':'전설 Lv4~ · 대장 Lv16~', '3-2':'전설 Lv5~ · 대장 Lv18~', '3-3':'전설 Lv6~ · 대장 Lv20~', '3-4':'전설 Lv7~', '3-5':'전설 Lv8~ (미니보스)', '3-6':'전설 Lv9~', '3-7':'전설 Lv10~', '3-8':'전설 Lv11~', '3-9':'전설 Lv12~', '3-10':'전설 Lv15~ (최종 보스)',
 };
 const STAGE_SUB = {
-  '1-1': '치즈 전사 1마리의 첫 수복전 — 도둑 닌자쥐(🏹경갑)·쫄쥐·주술쥐(🔮로브). 타임라인과 상성 첫 전투!', '1-2': '해머 중장쥐(🛡️중갑) 전열 — 첫 동료(궁수·사제)를 영입하고 도전! 로브 속성 광역으로 카운터!', '1-3': '방패 쥐·해머 중장쥐 전열(🛡️중갑) + 도둑 닌자쥐·주술쥐·쫄쥐 후열. 5마리 혼성 군단을 상성으로 뚫어라!', '1-4': '도둑 닌자쥐·방패 쥐·해머 중장쥐가 앞을 막고 주술쥐·쫄쥐가 뒤를 받친다. 1-3보다 한 단계 높은 체급!', '1-5': '⭐ 미니보스 — 해머·방패 전열 + 도둑·주술·쫄쥐 후열. 반복 클리어 시 10% 확률로 일반 츄르가 드랍된다!', '1-6': '방패 쥐·도둑 닌자쥐 전열, 해머 중장쥐가 뒤에서 가세. 게이지 밀기로 적 차례를 끊어라!', '1-7': '도둑·해머·방패 3인 전열(🛡️중갑) + 주술·쫄쥐 후열. 화력이 한층 무거워졌다!', '1-8': '방패+해머 이중 전열(🛡️중갑) + 도둑·주술·쫄쥐 후열. 로브 광역과 기절로 버텨라!', '1-9': '달빛 골목의 마지막 관문 — 5마리 정예 혼성 군단. 여기부터는 동네 Lv8~ 대장(t3) 각성이 필요하다!', '1-10': '👑 대왕 쥐킹(🏹 경갑) 결전 — ⚠️ 충전 중 기절/게이지 밀기 → 💥 BREAK!! (BREAK 직후의 🔥격노 충전은 BREAK 불가 — 버텨라!)',
+  '1-1': '치즈 전사 1마리의 첫 원정 — 도둑 닌자쥐(🏹경갑)·쫄쥐·주술쥐(🔮로브). 타임라인과 상성 첫 전투!', '1-2': '해머 중장쥐(🛡️중갑) 전열 — 첫 동료(궁수·사제)를 영입하고 도전! 로브 속성 광역으로 카운터!', '1-3': '방패 쥐·해머 중장쥐 전열(🛡️중갑) + 도둑 닌자쥐·주술쥐·쫄쥐 후열. 5마리 혼성 군단을 상성으로 뚫어라!', '1-4': '도둑 닌자쥐·방패 쥐·해머 중장쥐가 앞을 막고 주술쥐·쫄쥐가 뒤를 받친다. 1-3보다 한 단계 높은 체급!', '1-5': '⭐ 미니보스 — 해머·방패 전열 + 도둑·주술·쫄쥐 후열. 반복 클리어 시 10% 확률로 일반 츄르가 드랍된다!', '1-6': '방패 쥐·도둑 닌자쥐 전열, 해머 중장쥐가 뒤에서 가세. 게이지 밀기로 적 차례를 끊어라!', '1-7': '도둑·해머·방패 3인 전열(🛡️중갑) + 주술·쫄쥐 후열. 화력이 한층 무거워졌다!', '1-8': '방패+해머 이중 전열(🛡️중갑) + 도둑·주술·쫄쥐 후열. 로브 광역과 기절로 버텨라!', '1-9': '달빛 골목의 마지막 관문 — 5마리 정예 혼성 군단. 여기부터는 동네 Lv8~ 대장(t3) 각성이 필요하다!', '1-10': '👑 대왕 쥐킹(🏹 경갑) 결전 — ⚠️ 충전 중 기절/게이지 밀기 → 💥 BREAK!! (BREAK 직후의 🔥격노 충전은 BREAK 불가 — 버텨라!)',
   '2-1': '네온 야시장 입구 — 깡패 비둘기(🛡️ 중갑) 전열 + 날쌘 까치(🏹 경갑)·까마귀 술사(🔮 로브) 후열. 1-10보다 한숨 돌리지만 만만치 않다!', '2-2': '포장마차 골목 — 비둘기·까치 전열, 까마귀 술사 후열. 검은 날개 패거리가 길을 막는다!', '2-3': '네온 불빛의 함정 — 비둘기·까치 전열에 까마귀 술사 2명 후열. 로브 광역이 열쇠!', '2-4': '야시장 한복판 — 까치·비둘기 전열, 경갑 까치가 뒤에서 엄호한다. 대장(t3) Lv11 이상의 화력이 필요하다!', '2-5': '⭐ 미니보스 — 비둘기·까치 전열 + 까마귀 술사·까치·비둘기 후열. 반복 클리어 시 15% 확률로 일반 츄르가 드랍된다!', '2-6': '간판 아래 그림자 — 까치·비둘기 전열, 까마귀 술사 2명 후열. 전설 Lv2 장벽에 도전하는 구간!', '2-7': '불빛 꺼진 골목 — 비둘기 2명 전열 + 까치 2명·까마귀 술사 후열. 대장 Lv14 급 체급!', '2-8': '야시장 뒷길 결전 — 까치·비둘기 전열, 까마귀 술사·비둘기 후열. 대장 Lv15~ 전설 Lv3 장벽!', '2-9': '네온 까마귀 두목의 정문 — 비둘기·까치 전열 + 까마귀 술사·까치·비둘기 후열. 5마리 정예, 대장 Lv16 급!', '2-10': '👑 네온 까마귀 두목(🔮 로브) — 대지진 강타 충전을 💥 BREAK로 끊어라! 1차 BREAK 뒤의 🔥격노 충전은 BREAK 불가!',
   '3-1': '지하 하수구 입구 — 철갑 너구리(🛡️ 중갑) 전열 + 쌍단검 족제비(🏹 경갑)·주술 너구리(🔮 로브) 후열. 전설 t4 파티의 첫 관문!', '3-2': '녹슨 철창 너머 — 철갑 너구리·족제비 전열, 주술 너구리·족제비·너구리 후열. 전설 Lv5급 체급!', '3-3': '붉은 달의 제단 — 철갑 너구리 2명 전열(🛡️ 중갑)에 족제비·주술 너구리 후열. 전설 Lv6 장벽!', '3-4': '하수구 중턱 — 너구리·족제비 전열, 철갑 너구리 후열. 전설 Lv7~ 파티 권장!', '3-5': '⭐ 미니보스 — 철갑 너구리 2명 전열 + 족제비·주술 너구리 후열. 반복 클리어 시 20% 확률로 일반 츄르가 드랍된다!', '3-6': '지하 수로 교차로 — 철갑 너구리·족제비 전열, 주술 너구리·족제비 후열. 전설 Lv9 체급!', '3-7': '왕국 외성벽 돌파 — 철갑 너구리 2명 전열, 족제비·주술 너구리 후열. 전설 Lv10 체급!', '3-8': '붉은 달 아래 성채 — 철갑 너구리·족제비 전열, 너구리·주술 너구리·족제비 후열. 전설 Lv11~ 도전 구간!', '3-9': '대장의 옥좌 앞 — 철갑 너구리 2명 전열 + 족제비·주술 너구리 후열. 최종 보스 직전, 전설 Lv12 장벽!', '3-10': '👑 붉은달 대장 너구리(🔮 로브) 최종 보스 — 강화된 대지진 강타. 전설 t4 고강화(Lv15~) 파티로 BREAK를 걸어 격파하라!',
 };
@@ -5001,7 +5060,7 @@ const GACHA = {
 
 /* 초반 퀘스트 루프: 1-1 클리어 → 일반 츄르 1개 → 첫 뽑기 확정 동료(궁수/사제) → 일반 츄르 10개 */
 const QUESTS = [
-  { n:1, title:'1-1 골목 첫 수복 클리어', rewardTxt:'일반 츄르 1개', reward:{ normal:1 } },
+  { n:1, title:'1-1 골목 첫 원정 클리어', rewardTxt:'일반 츄르 1개', reward:{ normal:1 } },
   { n:2, title:'츄르 뽑기로 첫 동료 맞이하기!', rewardTxt:'일반 츄르 10개', reward:{ normal:10 } },
 ];
 const FIRST_PULL_JOBS = ['archer', 'priest'];
@@ -5081,7 +5140,7 @@ const ENH_RATES = [100,100,100, 70,65,60,55,50,50, 25,22,19,16,14,12, 20,16,14,1
 const ENH_DOWN_FLOOR = 10;                         // v4.1: 전설 하락 시 최소 +10 보호 (그 아래로 내려가지 않음)
 // v4.1 전설 실패 시 -1강 '하락 확률'(%) — 목표 강화 수치별. 0이면 실패 시 그대로 유지 (파괴는 없다)
 const ENH_LEGEND_DROP = { 11:1, 12:1, 13:1, 14:1, 15:2, 16:3, 17:4, 18:5, 19:6, 20:7 };
-// 전설 송곳니: +1~+10 없음 · +11~+14 1개 · +15~+20 2개 (그 외 등급은 사용하지 않음)
+// 전설 황금 방울: +1~+10 없음 · +11~+14 1개 · +15~+20 2개 (그 외 등급은 사용하지 않음)
 function enhFangFor(it, tgt){
   if (!it || it.tier !== 'legend') return 0;
   if (tgt <= 10) return 0;
@@ -5124,6 +5183,24 @@ const FORM_POS = {
   shield:   { front:[0.38,0.38,0.38], back:[0.15,0.15] },
   assault:  { front:[0.40], back:[0.11,0.11,0.25,0.25] },
 };
+/* v4.4 — 슬롯별 앞열/뒷열 오버라이드 (null = 진형 프리셋 따름) · 자동 최강 편성 */
+function slotRowsOverride(){ return (Array.isArray(state.opt.rows) && state.opt.rows.length === 5) ? state.opt.rows : [null, null, null, null, null]; }
+function effectiveRows(){
+  const fm = formationOf(state.opt.formation);
+  const front = new Set(fm.front);
+  const ov = slotRowsOverride();
+  for (let i = 0; i < 5; i++){ if (ov[i] === 'front') front.add(i); else if (ov[i] === 'back') front.delete(i); }
+  return { front: [0,1,2,3,4].filter(i => front.has(i)), back: [0,1,2,3,4].filter(i => !front.has(i)) };
+}
+function toggleSlotRow(slot){
+  slot = safeSlot(slot);
+  const rows = effectiveRows();
+  const isFront = rows.front.includes(slot);
+  const ov = slotRowsOverride().slice();
+  ov[slot] = isFront ? 'back' : 'front';
+  state.opt.rows = ov; saveOpt();
+  return ov[slot];
+}
 
 /* ---------- 스킬2 UI 메타 ---------- */
 const SKILL2 = {
@@ -5148,70 +5225,70 @@ const EQ_GACHA = {
 
 /* ---------- 메인 퀘스트 12단계 ---------- */
 const MAIN_QUESTS = [
-  { n:1, title:'1-1 골목 첫 수복 클리어', rewardTxt:'일반 츄르 1개', reward:{ normal:1 }, auto:true, goal:'1-1 클리어' },
+  { n:1, title:'1-1 골목 첫 원정 클리어', rewardTxt:'일반 츄르 1개', reward:{ normal:1 }, auto:true, goal:'1-1 클리어' },
   { n:2, title:'츄르 뽑기로 첫 동료 맞이하기!', rewardTxt:'일반 츄르 10개', reward:{ normal:10 }, auto:true, goal:'영웅 뽑기 1회' },
-  { n:3, title:'3명 출격 편성하기', rewardTxt:'골드 +1,000', reward:{ gold:1000 }, goal:'출격 영웅 3명 편성', cond:() => teamCount() >= 3 },
+  { n:3, title:'3명 출격 편성하기', rewardTxt:'멸치 +1,000', reward:{ gold:1000 }, goal:'출격 영웅 3명 편성', cond:() => teamCount() >= 3 },
   { n:4, title:'1-3 클리어', rewardTxt:'일반 츄르 +5', reward:{ normal:5 }, goal:'1-3 클리어', cond:() => !!state.prog.cleared['1-3'] },
-  { n:5, title:'장비 상자 1회 뽑기', rewardTxt:'강화석 +5', reward:{ stone:5 }, goal:'장비 뽑기 1회', cond:() => state.stat.gearPulls >= 1 },
-  { n:6, title:'영웅에게 장비 장착하기', rewardTxt:'골드 +1,500', reward:{ gold:1500 }, goal:'장비 1개 장착', cond:() => state.gear.inv.some(it => it.by) },
+  { n:5, title:'장비 상자 1회 뽑기', rewardTxt:'캣닙 가루 +5', reward:{ stone:5 }, goal:'장비 뽑기 1회', cond:() => state.stat.gearPulls >= 1 },
+  { n:6, title:'영웅에게 장비 장착하기', rewardTxt:'멸치 +1,500', reward:{ gold:1500 }, goal:'장비 1개 장착', cond:() => state.gear.inv.some(it => it.by) },
   { n:7, title:'1-5 클리어', rewardTxt:'일반 츄르 +5', reward:{ normal:5 }, goal:'1-5 클리어', cond:() => !!state.prog.cleared['1-5'] },
-  { n:8, title:'장비 +5강 달성', rewardTxt:'강화석 +10', reward:{ stone:10 }, goal:'장비 +5강 달성', cond:() => state.stat.maxEnh >= 5 },
-  { n:9, title:'1-10 대왕 쥐킹 격파', rewardTxt:'황금 쥐킹 송곳니 +1 · 골드 +5,000', reward:{ fang:1, gold:5000 }, goal:'1-10 클리어', cond:() => !!state.prog.cleared['1-10'] },
+  { n:8, title:'장비 +5강 달성', rewardTxt:'캣닙 가루 +10', reward:{ stone:10 }, goal:'장비 +5강 달성', cond:() => state.stat.maxEnh >= 5 },
+  { n:9, title:'1-10 대왕 쥐킹 격파', rewardTxt:'황금 방울 +1 · 멸치 +5,000', reward:{ fang:1, gold:5000 }, goal:'1-10 클리어', cond:() => !!state.prog.cleared['1-10'] },
   { n:10, title:'2-5 클리어', rewardTxt:'캐비어 츄르 +3', reward:{ caviar:3 }, goal:'2-5 클리어', cond:() => !!state.prog.cleared['2-5'] },
-  { n:11, title:'2-10 보스 격파', rewardTxt:'황금 쥐킹 송곳니 +2 · 캐비어 츄르 +5', reward:{ fang:2, caviar:5 }, goal:'2-10 클리어', cond:() => !!state.prog.cleared['2-10'] },
-  { n:12, title:'장비 +10강 달성', rewardTxt:'캐비어 츄르 +5 · 골드 +10,000', reward:{ caviar:5, gold:10000 }, goal:'장비 +10강 달성', cond:() => state.stat.maxEnh >= 10 },
+  { n:11, title:'2-10 보스 격파', rewardTxt:'황금 방울 +2 · 캐비어 츄르 +5', reward:{ fang:2, caviar:5 }, goal:'2-10 클리어', cond:() => !!state.prog.cleared['2-10'] },
+  { n:12, title:'장비 +10강 달성', rewardTxt:'캐비어 츄르 +5 · 멸치 +10,000', reward:{ caviar:5, gold:10000 }, goal:'장비 +10강 달성', cond:() => state.stat.maxEnh >= 10 },
 ];
 
 /* ---------- 일일 미션 6종 ---------- */
 const DAILY_MISSIONS = [
-  { id:'battles', icon:'⚔️', name:'전투 3회 승리', target:3, rewardTxt:'골드 +800', reward:{ gold:800 } },
-  { id:'raids', icon:'⚡', name:'소탕 1회', target:1, rewardTxt:'골드 +600', reward:{ gold:600 } },
-  { id:'heroPulls', icon:'🍣', name:'영웅 뽑기 1회', target:1, rewardTxt:'일반 츄르 +1', reward:{ normal:1 } },
-  { id:'gearPulls', icon:'📦', name:'장비 뽑기 1회', target:1, rewardTxt:'강화석 +2', reward:{ stone:2 } },
-  { id:'enhances', icon:'🐾', name:'장비 강화 1회', target:1, rewardTxt:'골드 +500', reward:{ gold:500 } },
+  { id:'battles', icon:'fic:fic-arena', name:'전투 3회 승리', target:3, rewardTxt:'멸치 +800', reward:{ gold:800 } },
+  { id:'raids', icon:'⚡', name:'소탕 1회', target:1, rewardTxt:'멸치 +600', reward:{ gold:600 } },
+  { id:'heroPulls', icon:'fic:fic-gacha', name:'영웅 뽑기 1회', target:1, rewardTxt:'일반 츄르 +1', reward:{ normal:1 } },
+  { id:'gearPulls', icon:'📦', name:'장비 뽑기 1회', target:1, rewardTxt:'캣닙 가루 +2', reward:{ stone:2 } },
+  { id:'enhances', icon:'🐾', name:'장비 강화 1회', target:1, rewardTxt:'멸치 +500', reward:{ gold:500 } },
   { id:'all', icon:'🏅', name:'일일 올클리어 보너스 (위 5개 완료)', target:5, rewardTxt:'일반 츄르 +3', reward:{ normal:3 }, bonus:true },
 ];
 
 /* ---------- 업적 8종 ---------- */
 const ACHIEVEMENTS = [
-  { id:'first_break', icon:'💥', name:'첫 BREAK 성공', desc:'충전 중인 보스의 강공격을 BREAK로 끊어내기', target:1, val:() => state.stat.breaks, rewardTxt:'강화석 +10 · 골드 +1,500', reward:{ stone:10, gold:1500 } },
-  { id:'clears10', icon:'🏁', name:'스테이지 누적 클리어 10회', desc:'모든 스테이지 승리 누적 10회', target:10, val:() => state.stat.clears, rewardTxt:'골드 +3,000', reward:{ gold:3000 } },
-  { id:'clears30', icon:'🗺️', name:'스테이지 누적 클리어 30회', desc:'모든 스테이지 승리 누적 30회', target:30, val:() => state.stat.clears, rewardTxt:'캐비어 츄르 +3', reward:{ caviar:3 } },
-  { id:'pulls10', icon:'🍣', name:'누적 뽑기 10회', desc:'영웅 츄르 뽑기 누적 10회', target:10, val:() => state.stat.heroPulls, rewardTxt:'일반 츄르 +5', reward:{ normal:5 } },
+  { id:'first_break', icon:'💥', name:'첫 BREAK 성공', desc:'충전 중인 보스의 강공격을 BREAK로 끊어내기', target:1, val:() => state.stat.breaks, rewardTxt:'캣닙 가루 +10 · 멸치 +1,500', reward:{ stone:10, gold:1500 } },
+  { id:'clears10', icon:'🏁', name:'스테이지 누적 클리어 10회', desc:'모든 스테이지 승리 누적 10회', target:10, val:() => state.stat.clears, rewardTxt:'멸치 +3,000', reward:{ gold:3000 } },
+  { id:'clears30', icon:'fic:fic-map', name:'스테이지 누적 클리어 30회', desc:'모든 스테이지 승리 누적 30회', target:30, val:() => state.stat.clears, rewardTxt:'캐비어 츄르 +3', reward:{ caviar:3 } },
+  { id:'pulls10', icon:'fic:fic-gacha', name:'누적 뽑기 10회', desc:'영웅 츄르 뽑기 누적 10회', target:10, val:() => state.stat.heroPulls, rewardTxt:'일반 츄르 +5', reward:{ normal:5 } },
   { id:'pulls50', icon:'🍱', name:'누적 뽑기 50회', desc:'영웅 츄르 뽑기 누적 50회', target:50, val:() => state.stat.heroPulls, rewardTxt:'캐비어 츄르 +3', reward:{ caviar:3 } },
-  { id:'pulls100', icon:'👑', name:'누적 뽑기 100회', desc:'영웅 츄르 뽑기 누적 100회', target:100, val:() => state.stat.heroPulls, rewardTxt:'캐비어 츄르 +5 · 징표 +20', reward:{ caviar:5, tokens:20 } },
-  { id:'codex5', icon:'📖', name:'영웅 도감 5종 이상', desc:'서로 다른 영웅 카드 5장 이상 보유', target:5, val:() => Object.keys(state.cards).filter(k => state.cards[k]).length, rewardTxt:'골드 +5,000 · 강화석 +15', reward:{ gold:5000, stone:15 } },
-  { id:'enh15', icon:'🐾', name:'장비 +15강 달성', desc:'장비 하나를 +15강까지 제련', target:15, val:() => state.stat.maxEnh, rewardTxt:'징표 +30 · 강화석 +30', reward:{ tokens:30, stone:30 } },
+  { id:'pulls100', icon:'👑', name:'누적 뽑기 100회', desc:'영웅 츄르 뽑기 누적 100회', target:100, val:() => state.stat.heroPulls, rewardTxt:'캐비어 츄르 +5 · 발도장 +20', reward:{ caviar:5, tokens:20 } },
+  { id:'codex5', icon:'fic:fic-hero', name:'영웅 5종 이상', desc:'서로 다른 영웅 카드 5장 이상 보유', target:5, val:() => Object.keys(state.cards).filter(k => state.cards[k]).length, rewardTxt:'멸치 +5,000 · 캣닙 가루 +15', reward:{ gold:5000, stone:15 } },
+  { id:'enh15', icon:'🐾', name:'장비 +15강 달성', desc:'장비 하나를 +15강까지 제련', target:15, val:() => state.stat.maxEnh, rewardTxt:'발도장 +30 · 캣닙 가루 +30', reward:{ tokens:30, stone:30 } },
 ];
 
-/* ---------- 징표 상점 ---------- */
+/* ---------- 발도장 상점 ---------- */
 const SHOP_ITEMS = [
-  { id:'normal', icon:'🍣', name:'일반 츄르 +1', cost:5, reward:{ normal:1 }, desc:'영웅 뽑기 1회' },
+  { id:'normal', icon:'fic:fic-churu_normal', name:'일반 츄르 +1', cost:5, reward:{ normal:1 }, desc:'영웅 뽑기 1회' },
   { id:'caviar', icon:'🍱', name:'캐비어 츄르 +1', cost:25, reward:{ caviar:1 }, desc:'동네~전설 + 100뽑 천장' },
-  { id:'stone', icon:'💎', name:'강화석 +5', cost:8, reward:{ stone:5 }, desc:'꾹꾹이 제련 재료' },
-  { id:'fang', icon:'🦷', name:'황금 쥐킹 송곳니 +1', cost:40, reward:{ fang:1 }, desc:'+10강 이상 제련 재료' },
-  { id:'gold', icon:'💠', name:'골드 +2,000', cost:6, reward:{ gold:2000 }, desc:'장비 상자·제련 비용' },
+  { id:'stone', icon:'fic:fic-catnip', name:'캣닙 가루 +5', cost:8, reward:{ stone:5 }, desc:'꾹꾹이 제련 재료' },
+  { id:'fang', icon:'fic:fic-bell', name:'황금 방울 +1', cost:40, reward:{ fang:1 }, desc:'+10강 이상 제련 재료' },
+  { id:'gold', icon:'fic:fic-anchovy', name:'멸치 +2,000', cost:6, reward:{ gold:2000 }, desc:'장비 상자·제련 비용' },
 ];
 
 /* ---------- 7일 출석체크 ---------- */
 const ATTEND_REWARDS = [
-  { day:1, icon:'🍣', rewardTxt:'일반 츄르 +3', reward:{ normal:3 } },
-  { day:2, icon:'💠', rewardTxt:'골드 +2,000', reward:{ gold:2000 } },
-  { day:3, icon:'💎', rewardTxt:'강화석 +5', reward:{ stone:5 } },
-  { day:4, icon:'🍣', rewardTxt:'일반 츄르 +5', reward:{ normal:5 } },
+  { day:1, icon:'fic:fic-churu_normal', rewardTxt:'일반 츄르 +3', reward:{ normal:3 } },
+  { day:2, icon:'fic:fic-anchovy', rewardTxt:'멸치 +2,000', reward:{ gold:2000 } },
+  { day:3, icon:'fic:fic-catnip', rewardTxt:'캣닙 가루 +5', reward:{ stone:5 } },
+  { day:4, icon:'fic:fic-churu_normal', rewardTxt:'일반 츄르 +5', reward:{ normal:5 } },
   { day:5, icon:'🍱', rewardTxt:'캐비어 츄르 +3', reward:{ caviar:3 } },
-  { day:6, icon:'💠', rewardTxt:'골드 +5,000', reward:{ gold:5000 } },
-  { day:7, icon:'🦷', rewardTxt:'황금 쥐킹 송곳니 +2 · 캐비어 츄르 +5', reward:{ fang:2, caviar:5 } },
+  { day:6, icon:'fic:fic-anchovy', rewardTxt:'멸치 +5,000', reward:{ gold:5000 } },
+  { day:7, icon:'fic:fic-bell', rewardTxt:'황금 방울 +2 · 캐비어 츄르 +5', reward:{ fang:2, caviar:5 } },
 ];
 
 /* ---------- 데모 패키지 상점 (테스트 · 실제 결제 없음) ---------- */
 const CASH_SHOP = [
-  { id:'starter', icon:'🎁', name:'초보자 스타터팩', price:'₩4,900', badge:'1회 한정', desc:'대장(t3) 영웅 1명 선택권 · 일반 츄르 +20 · 강화석 +15 · 골드 +10,000', reward:{ normal:20, stone:15, gold:10000 }, once:true, ticket:true },
-  { id:'pass30', icon:'🍱', name:'월정액 츄르 패스', price:'₩5,900', badge:'30일', desc:'즉시 캐비어 츄르 +5 · 매일 캐비어 +1 + 골드 +2,000 수령', reward:{ caviar:5 }, pass:true },
-  { id:'noads', icon:'🚫', name:'광고 제거 패스', price:'₩9,900', badge:'영구', desc:'전투·반복·소탕 골드 +20% 영구 보너스', reward:{}, noads:true },
-  { id:'cav10', icon:'🍣', name:'캐비어 츄르 10개', price:'₩3,900', desc:'캐비어 츄르 +10', reward:{ caviar:10 } },
+  { id:'starter', icon:'🎁', name:'초보자 스타터팩', price:'₩4,900', badge:'1회 한정', desc:'대장(t3) 영웅 1명 선택권 · 일반 츄르 +20 · 캣닙 가루 +15 · 멸치 +10,000', reward:{ normal:20, stone:15, gold:10000 }, once:true, ticket:true },
+  { id:'pass30', icon:'🍱', name:'월정액 츄르 패스', price:'₩5,900', badge:'30일', desc:'즉시 캐비어 츄르 +5 · 매일 캐비어 +1 + 멸치 +2,000 수령', reward:{ caviar:5 }, pass:true },
+  { id:'noads', icon:'🚫', name:'광고 제거 패스', price:'₩9,900', badge:'영구', desc:'전투·반복·소탕 멸치 +20% 영구 보너스', reward:{}, noads:true },
+  { id:'cav10', icon:'fic:fic-churu_caviar', name:'캐비어 츄르 10개', price:'₩3,900', desc:'캐비어 츄르 +10', reward:{ caviar:10 } },
   { id:'cav100', icon:'👑', name:'캐비어 츄르 100개', price:'₩33,000', badge:'천장 1방 · 15% 할인', desc:'캐비어 츄르 +100 (100뽑 천장 확정 1회)', reward:{ caviar:100 } },
-  { id:'fangpack', icon:'🦷', name:'황금 송곳니 돌파팩', price:'₩19,000', desc:'황금 쥐킹 송곳니 +25 · 강화석 +30 · 골드 +30,000', reward:{ fang:25, stone:30, gold:30000 } },
+  { id:'fangpack', icon:'fic:fic-bell', name:'황금 방울 돌파팩', price:'₩19,000', desc:'황금 방울 +25 · 캣닙 가루 +30 · 멸치 +30,000', reward:{ fang:25, stone:30, gold:30000 } },
 ];
 
 /* ---------- 공통 보상 지급/표기 ---------- */
@@ -5223,12 +5300,12 @@ function grantReward(rw){
 function rewardTxtOf(rw){
   if (!rw) return '';
   const out = [];
-  if (rw.gold) out.push('골드 +' + rw.gold);
+  if (rw.gold) out.push('멸치 +' + rw.gold);
   if (rw.normal) out.push('일반 츄르 +' + rw.normal);
   if (rw.caviar) out.push('캐비어 츄르 +' + rw.caviar);
-  if (rw.tokens) out.push('징표 +' + rw.tokens);
-  if (rw.stone) out.push('강화석 +' + rw.stone);
-  if (rw.fang) out.push('황금 송곳니 +' + rw.fang);
+  if (rw.tokens) out.push('발도장 +' + rw.tokens);
+  if (rw.stone) out.push('캣닙 가루 +' + rw.stone);
+  if (rw.fang) out.push('황금 방울 +' + rw.fang);
   return out.join(' · ');
 }
 
@@ -5359,9 +5436,9 @@ function enhanceBlockReason(it){
   if (cap <= 0) return `${(EQUIP_TIERS[it.tier] || EQUIP_TIERS.common).name} 등급은 강화 불가 (분해·장착 전용)`;
   const c = enhanceCostFor(it);
   if (!c) return cap >= ENH_MAX ? '이미 +20 최고 강화!' : `${(EQUIP_TIERS[it.tier] || EQUIP_TIERS.common).name} 등급 최대 +${cap}강`;
-  if ((state.cur.stone || 0) < c.stone) return `강화석 부족 (${c.stone}개 필요)`;
-  if ((state.cur.fang || 0) < c.fang) return `황금 쥐킹 송곳니 부족 (${c.fang}개 필요)`;
-  if (state.cur.gold < c.gold) return `골드 부족 (${c.gold}G 필요)`;
+  if ((state.cur.stone || 0) < c.stone) return `캣닙 가루 부족 (${c.stone}개 필요)`;
+  if ((state.cur.fang || 0) < c.fang) return `황금 방울 부족 (${c.fang}개 필요)`;
+  if (state.cur.gold < c.gold) return `멸치 부족 (${c.gold}멸치 필요)`;
   return '';
 }
 function addGearItem(d){
@@ -5575,7 +5652,7 @@ function buyShop(id){
   const s = SHOP_ITEMS.find(x => x.id === id); if (!s) return { ok:false };
   if ((state.cur.tokens || 0) < s.cost) return { ok:false, reason:'tokens' };
   state.cur.tokens -= s.cost; grantReward(s.reward);
-  saveCur(); SFX.coin(); toast(`🏪 ${s.name} 구매 완료! (징표 -${s.cost})`, 1800);
+  saveCur(); SFX.coin(); toast(`🏪 ${s.name} 구매 완료! (발도장 -${s.cost})`, 1800);
   renderHUD(); renderGachaCounts(); renderRewardBody(); updateRewardBadge();
   return { ok:true };
 }
@@ -5601,7 +5678,7 @@ function updateFormBadge(){
 }
 function setFormation(id){
   const fm = formationOf(id); if (state.opt.formation === fm.id) return state.opt.formation;
-  state.opt.formation = fm.id; saveOpt();
+  state.opt.formation = fm.id; state.opt.rows = [null, null, null, null, null]; saveOpt();   // v4.4: 진형 변경 시 슬롯별 앞/뒷열 수동 배치 초기화
   SFX.click(); toast(`🧭 진형 변경: ${fm.name} — ${fm.badge}`, 2200);
   renderHUD(); renderRoster(); updateFormBadge();
   if (activeScreen === 'battle' && B) startStage(state.opt.stage);
@@ -5651,7 +5728,7 @@ function pickStarterHero(job){
   state.shop.starterChoice = job; saveShop(); saveCards();
   $('#modalStarterPick').classList.add('hidden');
   SFX.coin(); SFX.reveal('epic');
-  toast(dup ? `🎁 ${cardName(job, 'epic')} 중복 → 강화 재료 +1 지급! (자동 출전 없음)` : `🎁 대장 ${JOBS[job].name} 선택 완료! 도감·편성에서 직접 출전시키세요.`, 2600);
+  toast(dup ? `🎁 ${cardName(job, 'epic')} 중복 → 강화 재료 +1 지급! (자동 출전 없음)` : `🎁 대장 ${JOBS[job].name} 선택 완료! 영웅·편성에서 직접 출전시키세요.`, 2600);
   renderRoster(); renderHUD(); renderRewardBody(); updateQuestBanner(); updateRewardBadge();
   return { ok:true, job, dup };
 }
@@ -5659,7 +5736,7 @@ function claimPassDaily(){
   if (!passDailyReady()) return { ok:false };
   grantReward({ caviar:1, gold:2000 });
   state.shop.passLastClaim = kstDate(); saveShop();
-  SFX.coin(); toast('📅 월정액 패스 오늘의 보상! 캐비어 츄르 +1 · 골드 +2,000', 2000);
+  SFX.coin(); toast('📅 월정액 패스 오늘의 보상! 캐비어 츄르 +1 · 멸치 +2,000', 2000);
   renderHUD(); renderGachaCounts(); renderRewardBody(); updateRewardBadge();
   return { ok:true };
 }
@@ -5707,7 +5784,7 @@ const DEF_V42 = () => ({
   season: { settledKey: '', lastRank: 0 },
   titles: { equipped: 'novice', owned: {} },
   idle: { lastClaimAt: Date.now() },
-  mail: [ { id:'m1', title:'원정대 출항 기념 선물!', from:'📮 원정대 우체국', icon:'🎁', body:'길냥이 원정대의 첫 출항을 축하해요!', rewards:{ normal:5, stone:5, gold:5000 }, at: Date.now(), exp: Date.now() + 30 * 86400000, claimed:false } ],
+  mail: [ { id:'m1', title:'원정대 출항 기념 선물!', from:'📮 원정대 우체국', icon:'fic:fic-quest', body:'길냥이 원정대의 첫 출항을 축하해요!', rewards:{ normal:5, stone:5, gold:5000 }, at: Date.now(), exp: Date.now() + 30 * 86400000, claimed:false } ],
   mailSeq: 2,
   usedCoupons: {},
   pass: { bought:false, claimed:{ free:{}, paid:{} } },
@@ -5718,7 +5795,7 @@ const DEF_CUR = () => ({ normal:0, caviar:0, tokens:0, gold:0, stone:0, fang:0 }
 const DEF_CARDS = () => ({ cheese_common:{ lv:1, mat:0 } });
 const DEF_PROG = () => ({ cleared:{}, max:'1-1' });
 const DEF_PITY = () => ({ n:0 });
-const DEF_OPT = () => ({ sound:true, speed:1, stage:'1-1', deck:{}, difficulty:'normal', auto:false, team:['cheese', null, null, null, null], cutin:true, openingSeen:false, formation:'balanced' });
+const DEF_OPT = () => ({ sound:true, speed:1, stage:'1-1', deck:{}, difficulty:'normal', auto:false, team:['cheese', null, null, null, null], cutin:true, openingSeen:false, formation:'balanced', rows:[null, null, null, null, null] });
 const DEF_QUEST = () => ({ step:0, firstPull:false });
 const DEF_GEAR = () => ({ inv:[], next:1 });
 const DEF_EQPITY = () => ({ n:0 });
@@ -5788,6 +5865,11 @@ function sanitizeSavedState(){
   if (state.shop.starterChoice === undefined) state.shop.starterChoice = '';
   if (!state.eqpity || typeof state.eqpity !== 'object') state.eqpity = DEF_EQPITY();
   if (!state.opt.storySeen || typeof state.opt.storySeen !== 'object') state.opt.storySeen = {};
+  // v4.4: 슬롯별 앞열/뒷열 오버라이드 배열 정상화 + 가챠 중복 카드 NaN/누락 강화 재료 자동 복구
+  if (!Array.isArray(state.opt.rows) || state.opt.rows.length !== 5 || state.opt.rows.some(r => r !== null && r !== 'front' && r !== 'back')){
+    state.opt.rows = [null, null, null, null, null]; saveOpt();
+  }
+  repairCardsNaN();
   migrateGearV41();
   ensureV42();
 }
@@ -6111,6 +6193,12 @@ const SFX = (() => {
       ctxState: ctx ? ctx.state : 'none', sound: !!state.opt.sound,
     };
   }
+  // v4.4: 전설 .m4a 재생 실패(파일 오류 · 자동재생 차단 · 무반응) 시 자동 폴백 — 합성 황금 팡파르(tier 4)
+  function legendFanfare(job){
+    const info = fanfare(job || 'legend', 4);
+    try { info.fallback = 'legendFanfare'; } catch(e){}
+    return info;
+  }
   return {
     unlock(){ ensure(); try { if (state.opt.sound && bgm.want){ if (!bgm.cur || bgm.mode !== bgm.want) { const m = bgm.want; if (bgm.mode === m) bgm.mode = null; bgmSet(m); } else if (bgm.cur.paused) bgmTryPlay(bgm.cur); } } catch(e){} },
     bgmSet, bgmDuck, bgmState, bgmPreload, bgmRefresh(){ const m = bgm.mode || bgm.want; bgm.mode = null; return bgmSet(m || 'cozy'); },
@@ -6145,7 +6233,7 @@ const SFX = (() => {
     ougiCast(){ tone({ f:110, f2:880, type:'sawtooth', dur:.42, gain:.16 }); noise({ dur:.42, f:300, f2:5200, q:.6, gain:.18 }); [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone({ f, type:'triangle', dur:.5, gain:.1, delay:.06 * i })); },
     ougiBurst(){ noise({ dur:.75, f:2800, f2:160, type:'lowpass', gain:.5 }); tone({ f:66, f2:28, type:'sine', dur:.85, gain:.55 }); tone({ f:48, f2:24, type:'triangle', dur:.6, gain:.35 }); tone({ f:1568, f2:2093, type:'triangle', dur:.45, gain:.14 }); tone({ f:784, type:'triangle', dur:.55, gain:.12, delay:.05 }); noise({ dur:.5, f:5200, f2:1400, q:.9, gain:.16, delay:.02 }); },
     ougiHit(){ tone({ f:1320, f2:1760, type:'triangle', dur:.1, gain:.12 }); },
-    fanfare,
+    fanfare, legendFanfare,
     bossAlarm(){ tone({ f:196, f2:98, type:'sawtooth', dur:.5, gain:.22 }); tone({ f:155.6, f2:77.8, type:'sawtooth', dur:.6, gain:.2, delay:.28 }); noise({ dur:.6, f:300, type:'lowpass', gain:.25 }); },
     baseHit(){ noise({ dur:.22, f:700, f2:120, type:'lowpass', gain:.32 }); tone({ f:90, f2:45, type:'sine', dur:.24, gain:.3 }); },
     baseBreak(){ noise({ dur:.8, f:1800, f2:80, type:'lowpass', gain:.45 }); tone({ f:70, f2:28, type:'sine', dur:.9, gain:.45 }); tone({ f:392, f2:130, type:'sawtooth', dur:.5, gain:.14 }); },
@@ -6258,7 +6346,7 @@ function vibe(p){
 }
 const HAPTIC = { tap: 8, hit: 12, crit: 25, legend: [30, 40, 60], enhOk: [20, 30, 40], enhFail: 50 };
 /* v4.3 상단 바 현재 화면 이름 (전투 중에는 populateHUD가 스테이지/층 이름으로 직접 갱신) */
-const TOP_TITLE = { lobby:'메인 로비', map:'원정 맵', tower:'무한의 캣타워', arena:'결투장', roster:'영웅 도감', gacha:'뽑기', battle:'전투' };
+const TOP_TITLE = { lobby:'메인 로비', map:'원정 맵', tower:'무한의 캣타워', arena:'결투장', roster:'영웅', gacha:'뽑기', battle:'전투' };
 function updateTopTitle(){
   const el = $('#stageChipTxt'); if (!el) return;
   if (activeScreen === 'battle' && B) return;
@@ -6319,10 +6407,10 @@ function renderGachaCounts(){
   // 장비 상자 버튼 문구(1회/10연)
   const nEq = (typeof eqPullCount !== 'undefined' ? eqPullCount : 1) >= 10 ? 10 : 1;
   const bn = $('#eqNormalBtn'), bg = $('#eqGoldBtn');
-  if (bn) bn.textContent = nEq === 10 ? '10연 열기 · 4,500G' : '1회 열기 · 500G';
-  if (bg) bg.textContent = nEq === 10 ? '10연 열기 · 징표 90' : '1회 열기 · 징표 10';
+  if (bn) bn.textContent = nEq === 10 ? '10연 열기 · 4,500G' : '1회 열기 · 500멸치';
+  if (bg) bg.textContent = nEq === 10 ? '10연 열기 · 발도장 90' : '1회 열기 · 발도장 10';
   const nEl = $('#eqNormalCost'), gEl = $('#eqGoldCost');
-  if (nEl) nEl.textContent = nEq === 10 ? '10연 4,500G' : '1회 500G';
+  if (nEl) nEl.textContent = nEq === 10 ? '10연 4,500멸치' : '1회 500멸치';
   if (gEl) gEl.textContent = nEq === 10 ? '10연 90' : '1회 10';
 }
 
@@ -6405,7 +6493,7 @@ function teamList(){
 }
 function teamCount(){ return teamList().filter(Boolean).length; }
 function autoPlaceJob(){
-  // 사용자 지시: 뽑기 시 자동 출전 금지 — 도감·편성에서 직접 선택해 출격한다.
+  // 사용자 지시: 뽑기 시 자동 출전 금지 — 영웅·편성에서 직접 선택해 출격한다.
   return -1;
 }
 function deployedList(){
@@ -6554,12 +6642,45 @@ function swapSlots(i, j){
   return true;
 }
 
+/* v4.4 — 자동 최강 편성 · 영웅 상세 ◀▶ 순회 (영웅 그리드 순서: 직업별 전설→골목) */
+const AUTO_TEAM_FRONT_JOBS = ['cheese', 'paladin', 'lancer', 'ninja', 'cow'];
+function detailOrder(){
+  const out = [];
+  for (const j of JOB_ORDER){ for (let k = GRADE_LIST.length - 1; k >= 0; k--) out.push({ job: j, gid: GRADE_LIST[k].id }); }
+  return out;
+}
+function detailStep(dir){
+  if (!detailCtx) return null;
+  const order = detailOrder();
+  let i = order.findIndex(x => x.job === detailCtx.job && x.gid === detailCtx.gid);
+  if (i < 0) i = 0;
+  const n = (i + (dir < 0 ? -1 : 1) + order.length) % order.length;
+  const nx = order[n];
+  openCardDetail(nx.job, nx.gid);
+  return { job: nx.job, gid: nx.gid, index: n, total: order.length };
+}
+function autoBestTeam(){
+  const cands = JOB_ORDER.filter(j => !!deployedFor(j)).map(j => ({ job: j, power: heroPowerNow(j), frontRole: AUTO_TEAM_FRONT_JOBS.includes(j) }));
+  if (!cands.length) return { ok: false, reason: 'no_heroes', team: teamList().slice() };
+  cands.sort((a, b) => (b.power - a.power) || (JOB_ORDER.indexOf(a.job) - JOB_ORDER.indexOf(b.job)));
+  const chosen = cands.slice(0, 5);
+  const rows = effectiveRows();
+  const team = [null, null, null, null, null];
+  // 앞열 슬롯: 근접(frontRole) 우선 → 남으면 뒤로 보내고, 뒷열은 전투력 순
+  const pool = chosen.filter(c => c.frontRole).concat(chosen.filter(c => !c.frontRole));
+  rows.front.forEach(s => { if (pool.length) team[s] = pool.shift().job; });
+  rows.back.forEach(s => { if (pool.length) team[s] = pool.shift().job; });
+  for (let i = 0; i < 5 && pool.length; i++){ if (!team[i]) team[i] = pool.shift().job; }
+  state.opt.team = team; slotPick = -1; selSlot = Math.max(0, team.findIndex(Boolean)); saveOpt();
+  return { ok: true, team: team.slice(), power: chosen.reduce((s, c) => s + c.power, 0) };
+}
+
 function renderRoster(){
   const team = teamList();
   const ownedCount = codexCount();
   const totalCards = JOB_ORDER.length * GRADE_LIST.length;   // v4.1: 9영웅 × 4등급 = 36장
   $('#rosterOwned').textContent = `보유 ${ownedCount} / ${totalCards}`;
-  const cx = $('#rosterCodex'); if (cx) cx.textContent = `📖 도감 보너스 +${codexBonusPct().toFixed(1)}% ATK·HP`;
+  const cx = $('#rosterCodex'); if (cx) cx.innerHTML = `<span class="fic fic-hero"></span> 영웅 보너스 +${codexBonusPct().toFixed(1)}% ATK·HP`;
   const depN = team.filter(Boolean).length;
   $('#rosterCount').textContent = `${depN}명 출격 · 빈 슬롯 ${5 - depN}개`;
   const fm = formationOf(state.opt.formation);
@@ -6582,7 +6703,8 @@ function renderRoster(){
   form.innerHTML = '';
   const arena = document.createElement('div');
   arena.className = 'pf-arena fm-' + fm.id;
-  arena.innerHTML = `<span class="pf-lbl back">뒷열 ${fm.back.length}</span><span class="pf-lbl front">앞열 ${fm.front.length}</span><span class="pf-fm-badge">${fm.mini}</span>`;
+  const rowsEff = effectiveRows();
+  arena.innerHTML = `<span class="pf-lbl back">뒷열 ${rowsEff.back.length}</span><span class="pf-lbl front">앞열 ${rowsEff.front.length}</span><span class="pf-fm-badge">${fm.mini}</span>`;
   const guide = $('#rosterGuide');
   if (guide){
     const picking = slotPick >= 0 && slotPick < 5;
@@ -6597,11 +6719,17 @@ function renderRoster(){
     shield:   { front:[54, 71, 88], back:[17, 43] },
     assault:  { front:[84], back:[8, 25.2, 42.4, 59.6] },
   };
-  const rowXs = isFront => (DIOR_X[fm.id] || DIOR_X.balanced)[isFront ? 'front' : 'back'];
-  const makeSlot = (i, isFront, idxInRow) => {
+  const rowXs = (isFront, n) => {
+    const base = (DIOR_X[fm.id] || DIOR_X.balanced)[isFront ? 'front' : 'back'];
+    if (n <= base.length) return base;
+    // v4.4: 슬롯별 앞열/뒷열 토글로 한 줄 인원이 늘어나면 같은 구간에 고르게 재배치
+    const lo = isFront ? 48 : 6, hi = isFront ? 90 : 60;
+    return Array.from({ length: n }, (_, k) => lo + (hi - lo) * (n === 1 ? 0.5 : k / (n - 1)));
+  };
+  const makeSlot = (i, isFront, idxInRow, rowCount) => {
     const j = team[i];
     const d = j ? deployedFor(j) : null;
-    const dxs = rowXs(isFront);
+    const dxs = rowXs(isFront, rowCount);
     const x = dxs[idxInRow] !== undefined ? dxs[idxInRow] : dxs[dxs.length - 1];
     const y = isFront ? (85 - (idxInRow % 2) * 3) : (58 - (idxInRow % 2) * 5);
     const slot = document.createElement('div');
@@ -6611,19 +6739,30 @@ function renderRoster(){
     slot.dataset.slot = String(i); slot.dataset.job = j || '';
     slot.dataset.row = isFront ? 'front' : 'back';
     slot.style.left = x + '%'; slot.style.top = y + '%';
+    const rowBtn = `<span class="pu-row ${isFront ? 'front' : 'back'}" data-row-toggle="${i}" title="탭하면 ${isFront ? '뒷열' : '앞열'}로 이동">${isFront ? '▲ 앞열' : '▼ 뒷열'}</span>`;
     if (!j){
-      slot.innerHTML = `<span class="pu-pad"></span><span class="pu-empty-txt">＋ 빈 발판</span>` + (slotPick === i ? `<span class="pu-ring"></span>` : '');
+      slot.innerHTML = `<span class="pu-pad"></span><span class="pu-empty-txt">＋ 빈 발판</span>` + (slotPick === i ? `<span class="pu-ring"></span>` : '') + rowBtn;
     } else if (d){
       slot.innerHTML = `<span class="pu-shadow"></span><span class="pu-pad"></span>${slotPick === i ? '<span class="pu-ring"></span>' : ''}
         <img class="pu-img" src="${artFor(j, d.g.id)}" alt="" draggable="false">
         <span class="pu-tag" title="${JOBS[j].name} ${ATTR[JOBS[j].attr].name} · Lv.${d.card.lv + d.g.lvBonus}">${JOB_SHORT2[j] || JOBS[j].name}<b>Lv.${d.card.lv + d.g.lvBonus}</b></span>
-        <span class="pu-x" title="출전에서 빼기">×</span>`;
+        <span class="pu-x" title="출전에서 빼기">×</span>${rowBtn}`;
     } else {
-      slot.innerHTML = `<span class="pu-pad"></span><span class="pu-empty-txt">${JOBS[j].name}<br>미보유</span>`;
+      slot.innerHTML = `<span class="pu-pad"></span><span class="pu-empty-txt">${JOBS[j].name}<br>미보유</span>${rowBtn}`;
     }
-    slot.addEventListener('pointerdown', ev => { if (ev.target && ev.target.closest && ev.target.closest('.pu-x')) return; pfPointerDown(ev, { kind:'slot', slot:i, job:(j && d) ? j : null, el: slot }); });
+    slot.addEventListener('pointerdown', ev => { if (ev.target && ev.target.closest && (ev.target.closest('.pu-x') || ev.target.closest('.pu-row'))) return; pfPointerDown(ev, { kind:'slot', slot:i, job:(j && d) ? j : null, el: slot }); });
     slot.addEventListener('click', ev => {
       if (pfDrag.suppressClick) return;
+      const rt = ev.target && ev.target.closest ? ev.target.closest('.pu-row') : null;
+      if (rt){
+        ev.stopPropagation();
+        const r = toggleSlotRow(i);
+        SFX.click();
+        toast(`🔼 ${i + 1}번 발판 → ${r === 'front' ? '앞열' : '뒷열'}로 이동!`, 1300);
+        renderRoster();
+        if (activeScreen === 'battle') startStage(state.opt.stage);
+        return;
+      }
       const xt = ev.target && ev.target.closest ? ev.target.closest('.pu-x') : null;
       if (xt){
         ev.stopPropagation();
@@ -6635,8 +6774,8 @@ function renderRoster(){
     return slot;
   };
   let backIdx = 0, frontIdx = 0;
-  [...fm.back].forEach(i => arena.appendChild(makeSlot(i, false, backIdx++)));
-  [...fm.front].forEach(i => arena.appendChild(makeSlot(i, true, frontIdx++)));
+  rowsEff.back.forEach(i => arena.appendChild(makeSlot(i, false, backIdx++, rowsEff.back.length)));
+  rowsEff.front.forEach(i => arena.appendChild(makeSlot(i, true, frontIdx++, rowsEff.front.length)));
   form.appendChild(arena);
   // 후보 영웅(벤치) — 드래그로 슬롯에 바로 배치 가능
   const bench = JOB_ORDER.filter(j => !team.includes(j));
@@ -6859,7 +6998,11 @@ function openEquipPicker(job, gid, slot){
 function openCardDetail(job, gid){
   SFX.click();
   detailCtx = { job, gid };
+  const order = detailOrder();
+  let oi = order.findIndex(x => x.job === job && x.gid === gid); if (oi < 0) oi = 0;
+  const posEl = $('#cdPos'); if (posEl) posEl.textContent = `${oi + 1} / ${order.length}`;
   const g = gradeOf(gid), j = JOBS[job], c = ownedCard(job, gid);
+  const matN = c ? sanitizeCardMat(c.mat) : 0;
   const lv = c ? c.lv : 1;
   const st = heroCombat(job, g, lv);
   const el = $('#cardDetail');
@@ -6888,22 +7031,24 @@ function openCardDetail(job, gid){
         <div><small>방어</small><b>${st.def}</b></div>
         <div><small>전투 Lv</small><b>${c ? 'Lv.' + (c.lv + g.lvBonus) : '—'}</b></div>
       </div>
-      ${c ? `<div class="cd-own">⚔️ 전투력 <b>${Math.round(combatPowerOf(st)).toLocaleString()}</b> · 📖 도감 보너스 +${st.codex.toFixed(1)}%</div>
-             <div class="cd-own">보관 중인 강화 재료 <b>${c.mat || 0}장</b> · 강화 비용 <b>${g.upGold}G</b> (최대 Lv.${MAX_LV} · 만랩 배율 ×${g.maxMult.toFixed(2)})</div>
+      ${c ? `<div class="cd-own"><span class="fic fic-power"></span> 전투력 <b>${Math.round(combatPowerOf(st)).toLocaleString()}</b> · <span class="fic fic-hero"></span> 영웅 보너스 +${st.codex.toFixed(1)}%</div>
+             <div class="cd-own">보관 중인 강화 재료 <b>${matN}장</b> · 강화 비용 <b>${g.upGold}멸치</b> (최대 Lv.${MAX_LV} · 만랩 배율 ×${g.maxMult.toFixed(2)})</div>
              <div class="cd-own" id="cdUpNote"></div>
              <div class="cd-btns">
-               <button class="btn-gold" id="btnUpgrade">🔨 강화하기 <small>재료 1 + ${g.upGold}G</small></button>
+               <button class="btn-gold" id="btnUpgrade">🔨 강화하기 <small>재료 1 + ${g.upGold}멸치</small></button>
                ${previewBtn}
+               ${matN > 0 ? `<button class="btn-ghost" id="btnReleaseMat" title="보관 중인 중복 카드 1장을 발도장으로 방사">♻️ 방사 <small>1장 → +${g.token}</small></button>` : ''}
+               ${matN > 1 ? `<button class="btn-ghost" id="btnReleaseAll" title="보관 중인 중복 카드 전부를 발도장으로 방사">♻️ 전부 방사 <small>+${matN * g.token}</small></button>` : ''}
              </div>
              <div class="cd-btns cd-deck-row">
                ${isDep ? `<button class="btn-gold2 cd-act" id="btnDeck" disabled>✓ 출격 중${picked ? ' (장착)' : ' (자동)'}</button>` : (inTeam ? `<button class="btn-gold2 cd-act" id="btnDeck">🔁 이 등급으로 교체</button>` : `<button class="btn-gold2 cd-act" id="btnDeck">⚔️ ${emptySlot >= 0 ? `${emptySlot + 1}번 빈 발판에 출격` : `${tgtSlot + 1}번 발판과 교체 출격`}</button>`)}
                ${inTeam && teamList().filter(Boolean).length > 1 ? `<button class="btn-ghost cd-act" id="btnDeckRemove">↩️ 빼기</button>` : ''}
                ${picked && inTeam ? `<button class="btn-ghost cd-act" id="btnDeckAuto">🔄 최고 등급</button>` : ''}
              </div>`
-          : `<div class="cd-own">아직 보유하지 못한 카드예요. 🍣 츄르 뽑기에서 만날 수 있어요!</div>
+          : `<div class="cd-own">아직 보유하지 못한 카드예요. <span class="fic fic-gacha"></span> 츄르 뽑기에서 만날 수 있어요!</div>
              <div class="cd-own">영웅을 영입하면 이 창에서 <b>무기 · 갑옷 · 방울</b>을 1탭으로 장착할 수 있어요.</div>
              <div class="cd-btns">
-               <button class="btn-ghost" id="btnGoGacha">🍣 츄르 뽑기로</button>
+               <button class="btn-ghost" id="btnGoGacha"><span class="fic fic-gacha"></span> 츄르 뽑기로</button>
                ${previewBtn}
                <button class="btn-gold2 sm" id="btnCardGear">🎒 장비 관리</button>
              </div>`}
@@ -6916,6 +7061,21 @@ function openCardDetail(job, gid){
   if (fm) fm.addEventListener('click', () => { SFX.click(); $('#modalCard').classList.add('hidden'); showLegendFilmSingle(job); });
   const cg = $('#btnCardGear');
   if (cg) cg.addEventListener('click', () => { SFX.click(); $('#modalCard').classList.add('hidden'); openGearModal(job); });
+  // v4.4: 보관함에서 원할 때만 중복 카드(강화 재료) 방사 → 발도장
+  const relOne = $('#btnReleaseMat');
+  if (relOne) relOne.addEventListener('click', () => {
+    SFX.unlock(); const r = releaseCardMat(job, gid, 1);
+    if (!r.ok){ SFX.tick(); toast('방사할 강화 재료가 없어요!', 1400); return; }
+    SFX.coin(); toast(`♻️ ${cardName(job, gid)} 강화 재료 1장 방사! 발도장 +${r.gain} (보유 ${r.mat}장)`, 2000);
+    renderHUD(); renderGachaCounts(); renderRoster(); openCardDetail(job, gid);
+  });
+  const relAll = $('#btnReleaseAll');
+  if (relAll) relAll.addEventListener('click', () => {
+    SFX.unlock(); const c0 = ownedCard(job, gid); const n0 = c0 ? sanitizeCardMat(c0.mat) : 0; const r = releaseCardMat(job, gid, n0);
+    if (!r.ok){ SFX.tick(); toast('방사할 강화 재료가 없어요!', 1400); return; }
+    SFX.coin(); toast(`♻️ ${cardName(job, gid)} 강화 재료 ${r.released}장 전부 방사! 발도장 +${r.gain}`, 2200);
+    renderHUD(); renderGachaCounts(); renderRoster(); openCardDetail(job, gid);
+  });
   // v4.3: 무기·갑옷·방울 슬롯 1탭 + ⚡ 추천 자동 장착 + 🔨 제련 바로가기
   const eqWrap = $('#cdEquip');
   if (eqWrap) eqWrap.addEventListener('click', ev => {
@@ -6969,7 +7129,7 @@ function openCardDetail(job, gid){
       let reason = '';
       if (c.lv >= MAX_LV) reason = '최대 레벨이에요!';
       else if ((c.mat || 0) < 1) reason = '강화 재료가 없어요 — 중복 카드를 보관하세요';
-      else if (state.cur.gold < g.upGold) reason = '골드가 부족해요';
+      else if (state.cur.gold < g.upGold) reason = '멸치가 부족해요';
       up.disabled = !!reason;
       const curM = gradeMultAt(g, c.lv), nxtM = gradeMultAt(g, c.lv + 1);
       note.innerHTML = reason || `Lv.${c.lv} → Lv.${c.lv + 1} (배율 ×${curM.toFixed(2)} → ×${nxtM.toFixed(2)})`;
@@ -7109,9 +7269,10 @@ function allyPos(job){
   let slot = team.indexOf(job);
   if (slot < 0) slot = 0;
   const fm = formationOf(state.opt.formation);
-  const isFront = fm.front.includes(slot);
+  const rowsEff = effectiveRows();   // v4.4: 슬롯별 앞열/뒷열 토글 반영
+  const isFront = rowsEff.front.includes(slot);
   const xs = FORM_POS[fm.id][isFront ? 'front' : 'back'];
-  const list = isFront ? fm.front : fm.back;
+  const list = isFront ? rowsEff.front : rowsEff.back;
   const idx = Math.max(0, list.indexOf(slot));
   const x = (xs[idx] !== undefined ? xs[idx] : xs[xs.length - 1]) * SW;
   const fYs = list.length === 1 ? [2] : list.length === 2 ? [-28, 34] : [-46, 0, 44];
@@ -7285,7 +7446,7 @@ function startStage(stageId){
       slot: Math.max(0, tm.indexOf(d.job)) };
   });
   const seed = ((Date.now() ^ ((id.charCodeAt(0) * 7919 + id.charCodeAt(2) * 104729) * 2654435761)) >>> 0) || 1;
-  const game = AE.createBattle({ stageId: id, difficulty: state.opt.difficulty, heroes, seed, auto: !!state.opt.auto, formation: formationOf(state.opt.formation).id });
+  const game = AE.createBattle({ stageId: id, difficulty: state.opt.difficulty, heroes, seed, auto: !!state.opt.auto, formation: formationOf(state.opt.formation).id, rows: slotRowsOverride() });
   B = {
     mode: 'stage', cut: false, animUntil: 0,
     game, stageId: id, stageName: STAGE_NAME[id], running: true, ended: false, modalShown: false,
@@ -8278,8 +8439,8 @@ function populateHUD(snap){
     return;
   }
   setTxt($('#turnChip'), '턴 ' + snap.stats.turns);
-  if (B && B.mode === 'tower') setTxt($('#stageChipTxt'), '🗼 ' + B.floor + '층' + (B.floor % 10 === 0 ? ' 보스층' : ''));
-  else if (B && B.mode === 'arena') setTxt($('#stageChipTxt'), '⚔️ 결투장 · ' + (B.arenaNick || ''));
+  if (B && B.mode === 'tower'){ const ce = $('#stageChipTxt'); if (ce){ ce.innerHTML = `<span class="fic fic-tower"></span> ${B.floor}층` + (B.floor % 10 === 0 ? ' 보스층' : ''); _txtCache.delete(ce); } }
+  else if (B && B.mode === 'arena'){ const ce = $('#stageChipTxt'); if (ce){ ce.innerHTML = `<span class="fic fic-arena"></span> 결투장 · ${escHtml(B.arenaNick || '')}`; _txtCache.delete(ce); } }
   else setTxt($('#stageChipTxt'), snap.stageId + ' ' + snap.stageName);
 }
 
@@ -8457,28 +8618,32 @@ function applyRewards(rw){
   ['gold','normal','caviar','tokens','stone','fang'].forEach(k => { if (rw[k]) state.cur[k] = (state.cur[k] || 0) + rw[k]; });
   saveCur();
 }
+function iconHtml(icon){
+  if (typeof icon === 'string' && icon.indexOf('fic:') === 0) return `<span class="fic ${icon.slice(4)}"></span>`;
+  return icon == null ? '' : icon;
+}
 function rewardHtml(rw){
   const out = [];
-  if (rw.gold) out.push(`<span class="rew"><i class="ic ic-gold"></i>+${rw.gold}</span>`);
-  if (rw.normal) out.push(`<span class="rew"><i class="ic ic-normal"></i>일반 츄르 +${rw.normal}</span>`);
-  if (rw.caviar) out.push(`<span class="rew"><i class="ic ic-caviar"></i>캐비어 츄르 +${rw.caviar}</span>`);
-  if (rw.tokens) out.push(`<span class="rew"><i class="ic ic-token"></i>징표 +${rw.tokens}</span>`);
-  if (rw.stone) out.push(`<span class="rew">💎 강화석 +${rw.stone}</span>`);
-  if (rw.fang) out.push(`<span class="rew">🦷 송곳니 +${rw.fang}</span>`);
+  if (rw.gold) out.push(`<span class="rew"><i class="fic fic-anchovy"></i>멸치 +${rw.gold}</span>`);
+  if (rw.normal) out.push(`<span class="rew"><i class="fic fic-churu_normal"></i>일반 츄르 +${rw.normal}</span>`);
+  if (rw.caviar) out.push(`<span class="rew"><i class="fic fic-churu_caviar"></i>캐비어 츄르 +${rw.caviar}</span>`);
+  if (rw.tokens) out.push(`<span class="rew"><i class="fic fic-paw_medal"></i>발도장 +${rw.tokens}</span>`);
+  if (rw.stone) out.push(`<span class="rew"><i class="fic fic-catnip"></i>캣닙 가루 +${rw.stone}</span>`);
+  if (rw.fang) out.push(`<span class="rew"><i class="fic fic-bell"></i>황금 방울 +${rw.fang}</span>`);
   return out.join('');
 }
 function rewardText(rw){
   const out = [];
-  if (rw.gold) out.push('골드 +' + rw.gold);
+  if (rw.gold) out.push('멸치 +' + rw.gold);
   if (rw.normal) out.push('일반 츄르 +' + rw.normal);
   if (rw.caviar) out.push('캐비어 츄르 +' + rw.caviar);
-  if (rw.tokens) out.push('징표 +' + rw.tokens);
-  if (rw.stone) out.push('강화석 +' + rw.stone);
-  if (rw.fang) out.push('황금 송곳니 +' + rw.fang);
+  if (rw.tokens) out.push('발도장 +' + rw.tokens);
+  if (rw.stone) out.push('캣닙 가루 +' + rw.stone);
+  if (rw.fang) out.push('황금 방울 +' + rw.fang);
   return out.join(' · ');
 }
 
-/* ---------- 보상 굴림 (v4: x-10 보스 황금 쥐킹 송곳니 드랍 + 광고제거 패스 골드 +20%) ---------- */
+/* ---------- 보상 굴림 (v4: x-10 보스 황금 방울 드랍 + 광고제거 패스 멸치 +20%) ---------- */
 function rollRewards(id, first){
   const def = STAGE_REWARDS[id] || STAGE_REWARDS['1-1'];
   const rw = Object.assign({}, def[first ? 'first' : 'repeat'] || {});
@@ -8489,7 +8654,7 @@ function rollRewards(id, first){
   const fc = FANG_DROP[id];
   if (fc && Math.random() < fc){ rw.fang = (rw.fang || 0) + 1; drops.push('fang'); }
   if (state.shop && state.shop.noads && rw.gold) rw.gold = Math.round(rw.gold * 1.2);
-  if (rw.gold) rw.gold = applyGoldPct(rw.gold);      // v4.2 장착 칭호 골드 버프
+  if (rw.gold) rw.gold = applyGoldPct(rw.gold);      // v4.2 장착 칭호 멸치 버프
   return { rw, drops };
 }
 const dropText = drop => !drop ? '' : Object.keys(drop).map(k => `${k === 'normal' ? '일반 츄르' : k === 'caviar' ? '캐비어 츄르' : k} ${Math.round(drop[k] * 100)}%`).join(' · ');
@@ -8502,7 +8667,7 @@ function updateRepeatHud(){
   setTxt($('#rhStage'), `${id} ${STAGE_NAME[id]}`);
   setTxt($('#rhCount'), repeatState.limit ? `${repeatState.done} / ${repeatState.limit}회` : `${repeatState.done}회 · 무한`);
   const tot = $('#rhTotal');
-  if (tot) tot.innerHTML = `누적 <i class="ic ic-gold"></i>${fmtCur(t.gold || 0)}` + (t.normal ? ` · <i class="ic ic-normal"></i>${t.normal}` : '') + (t.caviar ? ` · <i class="ic ic-caviar"></i>${t.caviar}` : '') + (repeatState.drops ? ` · 🎲${repeatState.drops}` : '');
+  if (tot) tot.innerHTML = `누적 <i class="fic fic-anchovy"></i>${fmtCur(t.gold || 0)}` + (t.normal ? ` · <i class="fic fic-churu_normal"></i>${t.normal}` : '') + (t.caviar ? ` · <i class="fic fic-churu_caviar"></i>${t.caviar}` : '') + (repeatState.drops ? ` · 🎲${repeatState.drops}` : '');
   setTxt($('#rhMode'), `AUTO · ×${state.opt.speed}`);
 }
 function repeatAccumulate(rw, drops){
@@ -8517,7 +8682,7 @@ function stopRepeat(silent){
   const hud = $('#repeatHud'); if (hud){ hud.classList.add('hidden'); hud.classList.remove('show'); }
   if (!silent){
     const t = repeatState.total || {};
-    toast(`⏹ 자동 반복 정지! ${repeatState.done}회 클리어 · 골드 +${t.gold || 0}` + (t.normal ? ` · 일반 츄르 +${t.normal}` : '') + (t.caviar ? ` · 캐비어 츄르 +${t.caviar}` : ''), 2600);
+    toast(`⏹ 자동 반복 정지! ${repeatState.done}회 클리어 · 멸치 +${t.gold || 0}` + (t.normal ? ` · 일반 츄르 +${t.normal}` : '') + (t.caviar ? ` · 캐비어 츄르 +${t.caviar}` : ''), 2600);
   }
 }
 function startRepeat(stageId, limit){
@@ -8595,7 +8760,7 @@ function winBattle(){
   if (B.mode === 'tower'){ towerWinBattle(); return; }
   if (B.mode === 'arena'){ arenaWinBattle(); return; }
   B.modalShown = true; B.running = false;
-  $('#btnWinMap').textContent = '🗺️ 원정 맵으로';
+  $('#btnWinMap').innerHTML = '<span class="fic fic-map"></span> 원정 맵으로';
   $('#btnRetry').classList.remove('hidden');
   $('#btnWinRoster').classList.remove('hidden');
   const id = B.stageId;
@@ -8636,14 +8801,14 @@ function winBattle(){
     const box = $('#winBox');
     box.classList.remove('defeat');
     $('#winTitle').textContent = '승리!';
-    $('#winSub').textContent = `${id} ${B.stageName} — 수복 성공!` + (first ? ' (첫 클리어 보너스)' : '') + ` · ${st.turns}턴 · 최고 피해 ${st.maxHit} · 브레이크 ${st.breaks}회` + (questDone ? ' · 📜 퀘스트 1/2 완료!' : '');
-    $('#winRewards').innerHTML = rewardHtml(rw) + (drops.length ? `<span class="rew qrew">🎲 확률 드랍 성공!</span>` : '') + (questDone ? `<span class="rew qrew">📜 퀘스트 보상 · <i class="ic ic-normal"></i>일반 츄르 +${QUESTS[0].reward.normal}</span>` : '');
+    $('#winSub').textContent = `${id} ${B.stageName} — 원정 성공!` + (first ? ' (첫 클리어 보너스)' : '') + ` · ${st.turns}턴 · 최고 피해 ${st.maxHit} · 브레이크 ${st.breaks}회` + (questDone ? ' · 📜 퀘스트 1/2 완료!' : '');
+    $('#winRewards').innerHTML = rewardHtml(rw) + (drops.length ? `<span class="rew qrew">🎲 확률 드랍 성공!</span>` : '') + (questDone ? `<span class="rew qrew"><span class="fic fic-quest"></span> 퀘스트 보상 · <i class="fic fic-churu_normal"></i>일반 츄르 +${QUESTS[0].reward.normal}</span>` : '');
     const nxt = $('#btnNextStage');
     nxt.classList.toggle('hidden', !nextId);
     nxt.textContent = nextId ? `▶ 다음 스테이지 ${nextId} ${STAGE_NAME[nextId]}` : '';
     $('#btnWinMap').classList.remove('hidden');
     $('#btnWinGacha').classList.toggle('hidden', !first);
-    const ag = $('#btnAdGold'); if (ag){ ag.classList.toggle('hidden', !(rw.gold > 0)); ag.disabled = false; ag.textContent = `📺 광고 보고 골드 ×2 (+${rw.gold || 0}G)`; }
+    const ag = $('#btnAdGold'); if (ag){ ag.classList.toggle('hidden', !(rw.gold > 0)); ag.disabled = false; ag.textContent = `📺 광고 보고 멸치 ×2 (+${rw.gold || 0}멸치)`; }
     const ar = $('#btnAdRevive'); if (ar) ar.classList.add('hidden');
     $('#modalWin').classList.remove('hidden');
     // v4.1: x-10 첫 클리어 스토리 카드 (승리 모달 위에 겹쳐 표시)
@@ -8661,7 +8826,7 @@ function defeatBattle(){
   if (B.mode === 'tower'){ towerDefeatBattle(); return; }
   if (B.mode === 'arena'){ arenaDefeatBattle(); return; }
   B.modalShown = true; B.running = false;
-  $('#btnWinMap').textContent = '🗺️ 원정 맵으로';
+  $('#btnWinMap').innerHTML = '<span class="fic fic-map"></span> 원정 맵으로';
   $('#btnRetry').classList.remove('hidden');
   $('#btnWinRoster').classList.remove('hidden');
   SFX.defeat();
@@ -8675,7 +8840,7 @@ function defeatBattle(){
     const box = $('#winBox');
     box.classList.add('defeat');
     $('#winTitle').textContent = '패배…';
-    $('#winSub').textContent = '길냥이들이 모두 쓰러졌다. 도감에서 강화하거나 편성을 바꿔 다시 도전!';
+    $('#winSub').textContent = '길냥이들이 모두 쓰러졌다. 영웅에서 강화하거나 편성을 바꿔 다시 도전!';
     $('#winRewards').innerHTML = '';
     $('#btnNextStage').classList.add('hidden');
     $('#btnWinMap').classList.remove('hidden');
@@ -8766,7 +8931,7 @@ function renderMap(){
   if (!ZONES[mapZone]) mapZone = 1;
   const maxIdx = unlockedMax();
   const clearedN = STAGE_IDS.filter(id => state.prog.cleared[id]).length;
-  const ct = $('#mapCount'); if (ct) ct.textContent = `수복 ${clearedN} / ${STAGE_IDS.length}`;
+  const ct = $('#mapCount'); if (ct) ct.textContent = `원정 ${clearedN} / ${STAGE_IDS.length}`;
   $$('#mapTabs .mzt').forEach(t => {
     const z = Number(t.dataset.zone); const zs = zoneStageIds(z);
     const done = zs.filter(id => state.prog.cleared[id]).length;
@@ -8776,7 +8941,7 @@ function renderMap(){
     t.classList.toggle('done', done === zs.length);
     t.setAttribute('aria-selected', z === mapZone ? 'true' : 'false');
     const n = t.querySelector('.mzt-n'); if (n) n.textContent = `${done}/${zs.length}`;
-    t.setAttribute('aria-label', `${z}구역 ${ZONES[z].name} ${locked ? '잠김 — 이전 구역 보스 클리어 후 해금' : '수복 ' + done + '/' + zs.length}`);
+    t.setAttribute('aria-label', `${z}구역 ${ZONES[z].name} ${locked ? '잠김 — 이전 구역 보스 클리어 후 해금' : '원정 ' + done + '/' + zs.length}`);
   });
   const zs = zoneStageIds(mapZone);
   const d = mapSmoothPath(zs.map(id => STAGE_POS[id]));
@@ -8830,7 +8995,7 @@ function openStageInfo(id){
   setTxt($('#siFirst'), rewardText(rw.first));
   setTxt($('#siRepeat'), rewardText(rw.repeat));
   const dt = dropText(rw.drop);
-  const ftxt = FANG_DROP[id] ? `👑 황금 쥐킹 송곳니 ${Math.round(FANG_DROP[id] * 100)}%` : '';
+  const ftxt = FANG_DROP[id] ? `👑 황금 방울 ${Math.round(FANG_DROP[id] * 100)}%` : '';
   const dpTxt = [dt ? `🎲 확률 드랍 · ${dt}` : '', ftxt ? `🎲 보스 드랍 · ${ftxt}` : ''].filter(Boolean).join('  ·  ');
   const dp = $('#siDrop'); dp.textContent = dpTxt; dp.classList.toggle('hidden', !dpTxt);
   $$('#siDiff .si-dbtn').forEach(b => b.classList.toggle('active', b.dataset.diff === state.opt.difficulty));
@@ -8843,7 +9008,7 @@ function openStageInfo(id){
   const msg = locked ? '🔒 이전 스테이지 클리어 후 해금' : '🔒 첫 클리어 후 해금';
   setTxt($('#siRepeatLock'), msg); setTxt($('#siRaidLock'), msg);
   $('#siRepeatLock').classList.toggle('hidden', !lock); $('#siRaidLock').classList.toggle('hidden', !lock);
-  $('#siStatus').textContent = locked ? '🔒 잠긴 스테이지' : (cleared ? '✓ 수복 완료' : '▶ 도전 가능');
+  $('#siStatus').textContent = locked ? '🔒 잠긴 스테이지' : (cleared ? '✓ 원정 완료' : '▶ 도전 가능');
   $('#siStatus').className = 'si-status ' + (locked ? 'locked' : cleared ? 'cleared' : 'ready');
   $('#modalStageInfo').classList.remove('hidden');
 }
@@ -8856,6 +9021,50 @@ function sortieFromInfo(){
   if (activeScreen !== 'battle') setScreen('battle'); else startStage(id);
 }
 
+
+/* ============================================================
+   v4.4 — 가챠 중복 자동 적립 · NaN 세이브 자동 복구 · 보관함 방사
+   ============================================================ */
+function sanitizeCardMat(v){
+  // 저장된 mat가 null · undefined · NaN · 문자열 · 음수여도 항상 0 이상의 정수로 복구
+  const n = Number(v);
+  if (!isFinite(n)) return 0;
+  return n > 0 ? Math.floor(n) : 0;
+}
+function repairCardsNaN(){
+  if (!state.cards || typeof state.cards !== 'object' || Array.isArray(state.cards)){ state.cards = DEF_CARDS(); saveCards(); return 1; }
+  let fixed = 0;
+  Object.keys(state.cards).forEach(id => {
+    const c = state.cards[id];
+    if (!c || typeof c !== 'object'){ delete state.cards[id]; fixed++; return; }
+    const lvN = Math.floor(Number(c.lv));
+    if (!isFinite(lvN) || lvN < 1){ c.lv = 1; fixed++; }
+    else if (c.lv !== Math.min(MAX_LV, lvN)){ c.lv = Math.min(MAX_LV, lvN); fixed++; }
+    const m = sanitizeCardMat(c.mat);
+    if (c.mat !== m){ c.mat = m; fixed++; }   // null · undefined · NaN · 문자열 전부 숫자로 복구
+  });
+  if (fixed) saveCards();
+  return fixed;
+}
+function addCardMat(id, add){
+  const c = state.cards[id]; if (!c) return 0;
+  const inc = Number(add === undefined ? 1 : add);
+  const prev = sanitizeCardMat(c.mat);
+  c.mat = prev + (isFinite(inc) ? inc : 0);
+  return c.mat;
+}
+function releaseCardMat(job, gid, n){
+  const g = gradeOf(gid); const c = ownedCard(job, gid);
+  if (!c) return { ok:false, reason:'not_owned' };
+  const have = sanitizeCardMat(c.mat);
+  if (have < 1) return { ok:false, reason:'no_mat', mat:0 };
+  const k = Math.max(1, Math.min(have, Math.floor(Number(n) || 1)));
+  c.mat = have - k;
+  const gain = k * g.token;
+  state.cur.tokens = (Number(state.cur.tokens) || 0) + gain;
+  saveCards(); saveCur();
+  return { ok:true, released:k, gain, mat:c.mat, tokens:state.cur.tokens };
+}
 
 /* ------------------------------------------------------------
    9. GACHA (tear + gather + splash + result)
@@ -9665,7 +9874,7 @@ const legendVideoMs = job => LEGEND_MS_BY_JOB[job] || LEGEND_VIDEO_MS;
 const LEGEND_REVEAL_MS = 2400;
 const LEGEND_VOL = 0.78;
 const isLegendFilm = (job, grade) => grade === 'legend' && LEGEND_FILM_JOBS.includes(job);
-const legendFilm = { open:false, job:null, phase:null, t0:0, timer:null, src:null, audioSrc:null, audioVol:null, standalone:false, revealCount:0 };
+const legendFilm = { open:false, job:null, phase:null, t0:0, timer:null, src:null, audioSrc:null, audioVol:null, standalone:false, revealCount:0, sfxFallback:false, fallbackReason:null, audioStarted:false, audioTimer:null, sfxInfo:null };
 
 function openLegendFilm(job, opts){
   opts = opts || {};
@@ -9682,25 +9891,41 @@ function openLegendFilm(job, opts){
   const img = $('#legendVideoImg');
   img.src = `assets/legend/legend_${job}.webp${qs}`;
   const au = $('#legendAudio');
-  try { au.pause(); au.onended = null; } catch(e){}
+  try { au.pause(); au.onended = null; au.onerror = null; au.onplaying = null; } catch(e){}
+  clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null;
   legendFilm.open = true; legendFilm.job = job; legendFilm.phase = 'video';
   legendFilm.t0 = performance.now(); legendFilm.revealCount = 0;
   legendFilm.src = img.getAttribute('src');
   legendFilm.audioSrc = null; legendFilm.audioVol = state.opt.sound ? LEGEND_VOL : 0;
   legendFilm.standalone = !!opts.standalone;
+  legendFilm.sfxFallback = false; legendFilm.fallbackReason = null; legendFilm.audioStarted = false; legendFilm.sfxInfo = null;
   splash.open = true; splash.job = job; splash.grade = 'legend'; splash.tier = 4;
   el.classList.remove('hidden', 'phase-reveal');
   el.classList.add('phase-video');
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  // v4.4: 전설 오디오(.m4a) 재생 실패 시 SFX.legendFanfare() 자동 폴백
+  const audioFallback = (reason) => {
+    if (!legendFilm.open || legendFilm.job !== job || legendFilm.phase !== 'video') return;
+    if (legendFilm.sfxFallback) return;
+    legendFilm.sfxFallback = true; legendFilm.fallbackReason = reason || 'error';
+    clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null;
+    try { au.pause(); } catch(e){}
+    try { const info = SFX.legendFanfare(job); legendFilm.sfxInfo = info ? { state: info.state, notes: info.notes, tier: info.tier, fallback: info.fallback || null } : null; } catch(e){}
+  };
   if (state.opt.sound){
     try {
       au.src = `assets/legend/legend_${job}.m4a${qs}`;
       au.volume = LEGEND_VOL;
+      au.onplaying = () => { legendFilm.audioStarted = true; clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null; };
+      au.onerror = () => audioFallback('audio_error');
       au.load();
       legendFilm.audioSrc = au.getAttribute('src');
       const pr = au.play();
-      if (pr && pr.catch) pr.catch(() => {});
-    } catch(e){}
+      if (pr && pr.then) pr.then(() => { legendFilm.audioStarted = true; clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null; })
+        .catch((err) => audioFallback('play_rejected:' + ((err && err.name) || 'Error')));
+      // 파일 누락 · 무반응도 400ms 안에 시작하지 않으면 합성 팡파르로 폴백
+      legendFilm.audioTimer = setTimeout(() => { if (!legendFilm.audioStarted && legendFilm.phase === 'video') audioFallback('no_audio'); }, 400);
+    } catch(e){ audioFallback('throw'); }
   } else {
     try { au.removeAttribute('src'); au.load(); } catch(e){}
   }
@@ -9711,7 +9936,8 @@ function openLegendFilm(job, opts){
 function enterLegendReveal(){
   if (!legendFilm.open || legendFilm.phase !== 'video') return;
   clearTimeout(legendFilm.timer); legendFilm.timer = null;
-  const au = $('#legendAudio'); try { au.pause(); } catch(e){}
+  clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null;
+  const au = $('#legendAudio'); try { au.pause(); au.onerror = null; au.onplaying = null; } catch(e){}
   const el = $('#screenLegendVideo');
   el.classList.remove('phase-video');
   el.classList.add('phase-reveal');
@@ -9724,7 +9950,8 @@ function enterLegendReveal(){
 
 function hideLegendFilm(){
   clearTimeout(legendFilm.timer); legendFilm.timer = null;
-  const au = $('#legendAudio'); try { au.pause(); } catch(e){}
+  clearTimeout(legendFilm.audioTimer); legendFilm.audioTimer = null;
+  const au = $('#legendAudio'); try { au.pause(); au.onerror = null; au.onplaying = null; } catch(e){}
   const el = $('#screenLegendVideo');
   if (el){ el.classList.add('hidden'); el.classList.remove('on', 'phase-video', 'phase-reveal'); }
   legendFilm.open = false; legendFilm.phase = null; legendFilm.standalone = false; legendFilm.job = null;
@@ -9749,7 +9976,7 @@ function showMultiResult(list){
   const grid = $('#multiGrid');
   grid.innerHTML = '';
   pendingDups = [];
-  let newCnt = 0, tokSum = 0;
+  let newCnt = 0, tokSum = 0, matGain = 0;
   let bestGrade = 'common';
   const rank = { common:0, rare:1, epic:2, legend:3 };
   const placedNames = [];
@@ -9759,28 +9986,28 @@ function showMultiResult(list){
     if (rank[grade] > rank[bestGrade]) bestGrade = grade;
     let c = state.cards[id];
     const isNew = !c;
+    let matNow = 0;
     if (isNew){
       c = { lv:1, mat:0 }; state.cards[id] = c; newCnt++;
     } else {
-      pendingDups.push({ id, grade, tok: g.token });
-      tokSum += g.token;
+      // v4.4: 전 등급 중복은 즉시 자동 적립 (NaN/null 방어) — 방사는 영웅 보관함에서 원할 때만
+      matNow = addCardMat(id, 1);
+      pendingDups.push({ id, grade, tok: g.token, mat: matNow });
+      tokSum += g.token; matGain += 1;
     }
     const el = document.createElement('div');
     el.className = `m-card g-${grade}`;
     el.innerHTML = `<span class="m-tag${isNew ? '' : ' dup'}">${isNew ? 'NEW' : '중복'}</span>` +
       `<div class="m-art tier-${tierOfG(grade)}"><img src="${artFor(job, grade)}" alt=""></div>` +
-      `<b>${g.name} ${j.name}</b><small>${j.role}</small>`;
+      `<b>${g.name} ${j.name}</b><small>${j.role}</small>` +
+      (isNew ? '' : `<span class="m-dup">중복 → 강화 재료 +1장 (보유 ${matNow}장)</span>`);
     grid.appendChild(el);
   });
   saveCards();
-  $('#multiSummary').textContent = `신규 ${newCnt} · 중복 ${pendingDups.length}`;
-  $('#btnMultiKeep').classList.toggle('hidden', pendingDups.length === 0);
-  $('#btnMultiKeep').textContent = `📦 중복 보관 (+${pendingDups.length})`;
-  $('#btnMultiRelease').classList.toggle('hidden', pendingDups.length === 0);
-  $('#btnMultiRelease').textContent = `♻️ 중복 방사 (+${tokSum} 징표)`;
+  $('#multiSummary').innerHTML = `신규 <b>${newCnt}</b> · 중복 <b>${pendingDups.length}</b>` + (matGain ? ` → 강화 재료 <b>+${matGain}장</b> 자동 적립` : '');
   $('#screenMulti').classList.remove('hidden');
   SFX.reveal(bestGrade);
-  renderHUD(); renderGachaCounts(); renderRoster();   if (newCnt > 0) toast(`🎉 신규 동료 ${newCnt}명 영입! 도감·편성에서 직접 출전시켜 주세요.`, 2600);
+  renderHUD(); renderGachaCounts(); renderRoster();   if (newCnt > 0) toast(`🎉 신규 동료 ${newCnt}명 영입! 영웅·편성에서 직접 출전시켜 주세요.`, 2600);
   if (questToastPending){ questToastPending = false; setTimeout(() => toast('📜 퀘스트 2/2 완료! 일반 츄르 +10개 지급!!', 3000), 60); }
 }
 function closeMulti(){
@@ -9796,8 +10023,9 @@ function showResult(rolled){
   const g = gradeOf(grade), j = JOBS[job], id = cardId(job, grade);
   let c = state.cards[id];
   const isNew = !c;
-  let placedSlot = -1;
+  let placedSlot = -1, matNow = 0;
   if (isNew){ c = { lv:1, mat:0 }; state.cards[id] = c; saveCards(); placedSlot = autoPlaceJob(job); }
+  else { matNow = addCardMat(id, 1); saveCards(); }   // v4.4: Lv.20 포함 전 등급 중복 즉시 자동 적립
   const st = statsFor(job, g, c.lv);
 
   const cardEl = $('#resCard');
@@ -9806,7 +10034,7 @@ function showResult(rolled){
   cardEl.classList.add('reveal');
   $('#resArt').src = artFor(job, grade);
   $('#resArt').className = 'tier-' + tierOfG(grade);
-  $('#resBadge').textContent = isNew ? 'NEW!' : '중복';
+  $('#resBadge').textContent = isNew ? 'NEW!' : '중복 → 재료 +1';
   $('#resBadge').className = 'res-badge' + (isNew ? '' : ' dup');
   $('#resGrade').textContent = g.name;
   $('#resName').textContent = `${g.name} ${j.name}`;
@@ -9818,20 +10046,19 @@ function showResult(rolled){
   $('#resHp').textContent = st.hp;
   $('#resSpd').textContent = JOBS[job].spd;
   $('#resLv').textContent = 'Lv.' + c.lv;
-  $('#resTok').textContent = g.token;
   $('#resRays').style.setProperty('--rayA', grade === 'legend' ? 'rgba(255,207,95,.55)' : grade === 'epic' ? 'rgba(170,110,255,.5)' : grade === 'rare' ? 'rgba(98,207,255,.45)' : 'rgba(159,192,216,.35)');
 
   $('#resDup').classList.toggle('hidden', isNew);
-  $('#resActions').classList.toggle('hidden', !isNew);
+  $('#resActions').classList.toggle('hidden', false);
   if (!isNew){
-    const keep = $('#btnKeep');
-    keep.disabled = false;
-    keep.innerHTML = `📦 보관 <small>강화 재료 +1</small>`;
+    const big = $('#resDupBig'), own = $('#resDupOwn');
+    if (big) big.innerHTML = `중복 → 강화 재료 <b>+1장</b>`;
+    if (own) own.innerHTML = `보유 <b>${matNow}장</b> · 자동 적립 완료!`;
   }
-  resultState = { rolled, isNew, placedSlot };
+  resultState = { rolled, isNew, placedSlot, matNow };
   $('#screenResult').classList.remove('hidden');
   SFX.reveal(grade);
-  renderHUD(); renderGachaCounts(); renderRoster();   if (isNew) toast(`🎉 ${j.name} 영입! 도감·편성에서 직접 출전시켜 주세요.`, 2400);
+  renderHUD(); renderGachaCounts(); renderRoster();   if (isNew) toast(`🎉 ${j.name} 영입! 영웅·편성에서 직접 출전시켜 주세요.`, 2400);
   if (questToastPending){ questToastPending = false; setTimeout(() => toast('📜 퀘스트 2/2 완료! 일반 츄르 +10개 지급!!', 3000), 60); }
 }
 
@@ -9843,17 +10070,17 @@ function closeResult(){
 
 function exchange(which){
   const need = which === 'normal' ? 5 : 50;
-  if (state.cur.tokens < need){ SFX.tick(); toast('징표가 부족해요'); return; }
+  if (state.cur.tokens < need){ SFX.tick(); toast('발도장이 부족해요'); return; }
   state.cur.tokens -= need;
   state.cur[which] += 1;
   saveCur(); renderHUD(); renderGacha(); SFX.coin();
-  toast(`징표 ${need} → ${GACHA[which].name} 1개 교환 완료!`);
+  toast(`발도장 ${need} → ${GACHA[which].name} 1개 교환 완료!`);
 }
 
 /* ------------------------------------------------------------
    9-b2. v4.1 보상형 광고 4종 (데모 시뮬레이션 · 2.4초 안내 오버레이)
    - 츄르 뽑기: 일반 츄르 +1 (일일 3회) / 장비 뽑기: 일반 장비 상자 +1 (일일 3회)
-   - 전투 승리 모달: 골드 ×2 / 전투 패배 모달: 전원 부활 (1회)
+   - 전투 승리 모달: 멸치 ×2 / 전투 패배 모달: 전원 부활 (1회)
    - 광고 제거 패스(state.shop.noads) 보유 시 즉시 수령 + "광고 제거 패스 적용!"
 ------------------------------------------------------------ */
 const AD_MS = 2400;
@@ -9861,7 +10088,7 @@ const AD_DAILY_LIMIT = 3;
 const AD_TITLES = {
   churu: '📺 광고 보고 일반 츄르 +1',
   gear: '📺 광고 보고 일반 장비 상자 +1',
-  winGold: '📺 광고 보고 골드 ×2',
+  winGold: '📺 광고 보고 멸치 ×2',
   revive: '📺 광고 보고 전원 부활 (1회)',
   idle2x: '📺 광고 보고 방치 보상 2배',
 };
@@ -9934,9 +10161,9 @@ function adClaimWinGold(){
     const g = B.lastWin.gold || 0;
     state.cur.gold = (state.cur.gold || 0) + g; saveCur();
     renderHUD();
-    const btn = $('#btnAdGold'); if (btn){ btn.disabled = true; btn.textContent = `✅ 골드 ×2 적용! (+${g}G)`; }
-    const rw = $('#winRewards'); if (rw) rw.insertAdjacentHTML('beforeend', `<span class="rew qrew">📺 광고 보상 · <i class="ic ic-gold"></i>+${g} (골드 ×2)</span>`);
-    SFX.coin(); toast(`📺 광고 보상! 💠 골드 ×2 (+${g}G)`, 1900);
+    const btn = $('#btnAdGold'); if (btn){ btn.disabled = true; btn.textContent = `✅ 멸치 ×2 적용! (+${g}멸치)`; }
+    const rw = $('#winRewards'); if (rw) rw.insertAdjacentHTML('beforeend', `<span class="rew qrew">📺 광고 보상 · <i class="ic ic-gold"></i>+${g} (멸치 ×2)</span>`);
+    SFX.coin(); toast(`📺 광고 보상! 멸치 ×2 (+${g}멸치)`, 1900);
   });
 }
 function adClaimRevive(){
@@ -10169,7 +10396,7 @@ function testMode(){
   state.cur.stone = (state.cur.stone || 0) + 20; state.cur.fang = (state.cur.fang || 0) + 5;
   saveCur();
   SFX.coin();
-  toast('🧪 테스트 충전! 츄르 +10 · 징표 +10 · 골드 +1,000,000 · 강화석 +20 · 송곳니 +5', 2400);
+  toast('🧪 테스트 충전! 츄르 +10 · 발도장 +10 · 멸치 +1,000,000 · 캣닙 가루 +20 · 황금 방울 +5', 2400);
   renderHUD(); renderGachaCounts(); renderRoster(); updateQuestBanner();
   if (!$('#modalGear').classList.contains('hidden')) renderGear();
   if (!$('#modalReward').classList.contains('hidden')) renderRewardBody();
@@ -10349,7 +10576,7 @@ function renderGearDetail(){
   } else if (!c){
     line2 = cap >= ENH_MAX ? `<span class="ok">✨ +20 최고 강화 달성! (+${lvNow} / +${cap})</span>` : `<span class="ok">✨ ${t.name} 등급 최대 +${cap}강 달성! (+${lvNow} / +${cap} · 파괴 없음)</span>`;
   } else {
-    line2 = `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}+${lvNow} → +${c.level} / +${cap} (성공 ${c.rate}%)</span> · 재료 💠${c.gold}G · 💎${c.stone}${c.fang ? ' · 🦷' + c.fang : ''}` + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% 확률로 -1강 (최소 +${ENH_DOWN_FLOOR} 보호 · 파괴 없음)</span>` : '') + (block ? ` · <span class="warn">${block}</span>` : '');
+    line2 = `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}+${lvNow} → +${c.level} / +${cap} (성공 ${c.rate}%)</span> · 재료 <span class="fic fic-anchovy"></span>${c.gold}멸치 · <span class="fic fic-catnip"></span>${c.stone}${c.fang ? ' · <span class="fic fic-bell"></span>' + c.fang : ''}` + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% 확률로 -1강 (최소 +${ENH_DOWN_FLOOR} 보호 · 파괴 없음)</span>` : '') + (block ? ` · <span class="warn">${block}</span>` : '');
   }
   const enhBtnTxt = cap <= 0 ? `🚫 강화 불가 (${t.name})` : (c ? `🐾 꾹꾹이 제련 +${c.level}${c.dropPct ? ` ⚠️ 하락 ${c.dropPct}%` : ''}` : `✨ 최대 강화 완료 (+${lvNow}/${cap})`);
   el.innerHTML = `
@@ -10380,7 +10607,7 @@ function onGearAction(act){
   } else if (act === 'dis'){
     const r = disassembleItem(it.uid);
     if (!r.ok){ SFX.tick(); toast(r.reason === 'equipped' ? '장착 중인 장비는 분해할 수 없어요!' : '분해할 수 없어요.', 1700); return; }
-    SFX.coin(); toast(`♻️ 분해 완료! 💎 강화석 +${r.refund.stone} · 💠 골드 +${r.refund.gold}`, 2000); renderGear();
+    SFX.coin(); toast(`♻️ 분해 완료! 💎 캣닙 가루 +${r.refund.stone} · 💠 멸치 +${r.refund.gold}`, 2000); renderGear();
   }
 }
 
@@ -10393,7 +10620,7 @@ function openRewardModal(tab){
   renderRewardModal();
 }
 function rewardMatsHtml(){
-  return `💎<b>${state.cur.stone || 0}</b> · 🦷<b>${state.cur.fang || 0}</b> · 🎟<b>${state.cur.tokens}</b> · 💠<b>${fmtCur(state.cur.gold)}</b>`;
+  return `<span class="fic fic-catnip"></span><b>${state.cur.stone || 0}</b> · <span class="fic fic-bell"></span><b>${state.cur.fang || 0}</b> · <span class="fic fic-paw_medal"></span><b>${state.cur.tokens}</b> · <span class="fic fic-anchovy"></span><b>${fmtCur(state.cur.gold)}</b>`;
 }
 function renderRewardModal(){
   const step = mainQuestStep(); const dq = ensureDaily();
@@ -10429,7 +10656,7 @@ function renderRewardBody(){
 }
 function rewardQuestsHtml(){
   const step = mainQuestStep(); const cur = mainQuestCur(); const ready = mainQuestReady(cur);
-  let h = `<div class="rw-sec-title">📜 메인 퀘스트 <small>12단계 체인 · ${Math.min(step, 12)}/12 완료${cur ? ' · 현재: ' + cur.n + '단계' : ' · 올클리어!'}</small></div><div class="rw-list">`;
+  let h = `<div class="rw-sec-title"><span class="fic fic-quest"></span> 메인 퀘스트 <small>12단계 체인 · ${Math.min(step, 12)}/12 완료${cur ? ' · 현재: ' + cur.n + '단계' : ' · 올클리어!'}</small></div><div class="rw-list">`;
   MAIN_QUESTS.forEach((q, i) => {
     const done = i < step; const isCur = i === step;
     const can = isCur && ready;
@@ -10451,7 +10678,7 @@ function rewardDailyHtml(){
   DAILY_MISSIONS.forEach(m => {
     const done = !!d.claimed[m.id]; const prog = dailyProgress(m); const ready = dailyReady(m);
     const cls = done ? 'rw-done' : ready ? 'rw-ready' : '';
-    h += `<div class="rw-row ${cls}" data-daily="${m.id}"><span class="rw-ico">${m.icon}</span><span class="rw-info"><b>${m.name}</b><small>보상 · ${m.rewardTxt}</small></span><span class="rw-prog">${prog}/${m.target}</span>` +
+    h += `<div class="rw-row ${cls}" data-daily="${m.id}"><span class="rw-ico">${iconHtml(m.icon)}</span><span class="rw-info"><b>${m.name}</b><small>보상 · ${m.rewardTxt}</small></span><span class="rw-prog">${prog}/${m.target}</span>` +
       (done ? `<span class="rw-prog">완료 ✓</span>` : ready ? `<button type="button" class="rw-btn claim" data-rw-act="claim-daily" data-id="${m.id}">수령!</button>` : `<span class="rw-prog" style="color:#8a90a8">진행 중</span>`) + `</div>`;
   });
   h += `</div>`;
@@ -10463,17 +10690,17 @@ function rewardAchHtml(){
   ACHIEVEMENTS.forEach(a => {
     const v = achVal(a); const done = !!claimed[a.id]; const ready = achReady(a);
     const cls = done ? 'rw-done' : ready ? 'rw-ready' : '';
-    h += `<div class="rw-row ${cls}" data-ach="${a.id}"><span class="rw-ico">${a.icon}</span><span class="rw-info"><b>${a.name}</b><small>${a.desc}</small><small>보상 · ${a.rewardTxt}</small></span><span class="rw-prog">${Math.min(v, a.target)}/${a.target}</span>` +
+    h += `<div class="rw-row ${cls}" data-ach="${a.id}"><span class="rw-ico">${iconHtml(a.icon)}</span><span class="rw-info"><b>${a.name}</b><small>${a.desc}</small><small>보상 · ${a.rewardTxt}</small></span><span class="rw-prog">${Math.min(v, a.target)}/${a.target}</span>` +
       (done ? `<span class="rw-prog">완료 ✓</span>` : ready ? `<button type="button" class="rw-btn claim" data-rw-act="claim-ach" data-id="${a.id}">수령!</button>` : `<span class="rw-prog" style="color:#8a90a8">진행 중</span>`) + `</div>`;
   });
   h += `</div>`;
   return h;
 }
 function rewardShopHtml(){
-  let h = `<div class="rw-sec-title">🏪 징표 상점 <small>방사 징표(🎟 ${state.cur.tokens})로 교환 · 즉시 지급</small></div><div class="rw-shop-grid">`;
+  let h = `<div class="rw-sec-title">🏪 발도장 상점 <small>방사 발도장(🎟 ${state.cur.tokens})로 교환 · 즉시 지급</small></div><div class="rw-shop-grid">`;
   SHOP_ITEMS.forEach(s => {
     const can = state.cur.tokens >= s.cost;
-    h += `<div class="rw-shop-card" data-shop="${s.id}"><span class="rw-ico">${s.icon}</span><span class="rw-info"><b>${s.name}</b><small>${s.desc}</small></span><button type="button" class="rw-btn ${can ? 'claim' : 'dis'}" data-rw-act="buy" data-id="${s.id}" ${can ? '' : 'disabled'}>🎟 ${s.cost}</button></div>`;
+    h += `<div class="rw-shop-card" data-shop="${s.id}"><span class="rw-ico">${iconHtml(s.icon)}</span><span class="rw-info"><b>${s.name}</b><small>${s.desc}</small></span><button type="button" class="rw-btn ${can ? 'claim' : 'dis'}" data-rw-act="buy" data-id="${s.id}" ${can ? '' : 'disabled'}>🎟 ${s.cost}</button></div>`;
   });
   h += `</div>`;
   return h;
@@ -10484,7 +10711,7 @@ function rewardAttendHtml(){
   ATTEND_REWARDS.forEach(r => {
     const claimed = r.day <= st.claimedCount;
     const isToday = st.canClaim && r.day === st.nextDay;
-    h += `<div class="rw-day ${claimed ? 'claimed' : ''} ${isToday ? 'today' : ''}" data-day="${r.day}"><span class="rd-n">Day ${r.day}</span><span class="rd-ico">${r.icon}</span><span class="rd-tx">${r.rewardTxt}</span></div>`;
+    h += `<div class="rw-day ${claimed ? 'claimed' : ''} ${isToday ? 'today' : ''}" data-day="${r.day}"><span class="rd-n">Day ${r.day}</span><span class="rd-ico">${iconHtml(r.icon)}</span><span class="rd-tx">${r.rewardTxt}</span></div>`;
   });
   h += `</div>`;
   h += `<div class="rw-row ${st.canClaim ? 'rw-ready' : 'rw-done'}"><span class="rw-ico">📅</span><span class="rw-info"><b>${st.canClaim ? `Day ${st.nextDay} 출석 보상 받기!` : '오늘 출석 완료! 내일 또 만나요'}</b><small>${st.canClaim ? '보상 · ' + ATTEND_REWARDS[st.nextDay - 1].rewardTxt : '연속 출석 ' + st.streak + '일차'}</small></span>` +
@@ -10522,7 +10749,7 @@ function rewardCashHtml(){
     } else {
       btn = `<button type="button" class="rw-btn claim" data-rw-act="cash-buy" data-id="${c.id}">구매 ${c.price}</button>`;
     }
-    h += `<div class="rw-shop-card" data-cash="${c.id}" style="align-items:flex-start"><span class="rw-ico">${c.icon}</span><span class="rw-info"><b>${c.name} <em style="font-style:normal;color:var(--gold2)">${c.price}</em> ${c.badge ? `<i style="font-style:normal;font-size:calc(var(--u)*8);color:#ffd15c;border:1px solid rgba(255,209,92,.5);border-radius:999px;padding:0 calc(var(--u)*4);margin-left:calc(var(--u)*3)">${c.badge}</i>` : ''}</b><small style="white-space:normal;line-height:1.3">${c.desc}</small><span style="display:flex;gap:calc(var(--u)*4);align-items:center;margin-top:calc(var(--u)*2)">${btn}</span></span></div>`;
+    h += `<div class="rw-shop-card" data-cash="${c.id}" style="align-items:flex-start"><span class="rw-ico">${iconHtml(c.icon)}</span><span class="rw-info"><b>${c.name} <em style="font-style:normal;color:var(--gold2)">${c.price}</em> ${c.badge ? `<i style="font-style:normal;font-size:calc(var(--u)*8);color:#ffd15c;border:1px solid rgba(255,209,92,.5);border-radius:999px;padding:0 calc(var(--u)*4);margin-left:calc(var(--u)*3)">${c.badge}</i>` : ''}</b><small style="white-space:normal;line-height:1.3">${c.desc}</small><span style="display:flex;gap:calc(var(--u)*4);align-items:center;margin-top:calc(var(--u)*2)">${btn}</span></span></div>`;
   });
   h += `</div>`;
   return h;
@@ -10656,33 +10883,13 @@ function bind(){
   // t4 전설 영상: 탭하면 즉시 카드/그리드로 스킵(리빌 중엔 닫기)
   $('#screenLegendVideo').addEventListener('click', () => { if (legendFilm.open) advanceSplash(); });
 
-  // result
-  $('#btnKeep').addEventListener('click', () => {
-    if (!resultState) return;
-    const { rolled } = resultState; const id = cardId(rolled.job, rolled.grade); const c = state.cards[id];
-    if (!c) return;
-    if (c.lv >= MAX_LV){ toast('이미 최대 Lv! 방사로 징표를 받으세요.'); return; }
-    c.mat = (c.mat || 0) + 1; saveCards();
-    SFX.coin();
-    toast(`📦 ${cardName(rolled.job, rolled.grade)} 강화 재료 +1 보관! 도감에서 강화하세요.`, 2400);
-    $('#resDup').classList.add('hidden');
-    $('#resActions').classList.remove('hidden');
-    renderRoster();
-  });
-  $('#btnRelease').addEventListener('click', () => {
-    if (!resultState) return;
-    const { rolled } = resultState; const g = gradeOf(rolled.grade);
-    state.cur.tokens += g.token; saveCur(); renderHUD(); renderGachaCounts(); SFX.coin();
-    toast(`♻️ 방사 완료! 방울 징표 +${g.token}`);
-    $('#resDup').classList.add('hidden');
-    $('#resActions').classList.remove('hidden');
-  });
+  // result — v4.4: 중복 카드는 결과 화면 진입 시 이미 강화 재료 +1장 자동 적립됨 (보관/방사 선택 버튼 제거)
   $('#btnAgain').addEventListener('click', () => {
     SFX.click(); closeResult();
     if (state.cur[tear.kind] <= 0){
       const other = tear.kind === 'normal' ? 'caviar' : 'normal';
       if (state.cur[other] > 0){ tear.kind = other; resetTear(); toast(`${GACHA[other].name}로 전환했어요!`); return; }
-      toast('🍬 츄르가 다 떨어졌어요! 🧪 테스트 무제한 또는 징표 교환을 눌러 보세요.');
+      toast('🍬 츄르가 다 떨어졌어요! 🧪 테스트 무제한 또는 발도장 교환을 눌러 보세요.');
     }
   });
   $('#btnToRoster').addEventListener('click', () => { SFX.click(); closeResult(); setScreen('roster'); });
@@ -10694,26 +10901,28 @@ function bind(){
     $$('#pullToggle .pt-btn').forEach(b => b.classList.toggle('active', b === btn));
     SFX.tick();
   }));
-  $('#btnMultiKeep').addEventListener('click', () => {
-    pendingDups.forEach(d => { if (state.cards[d.id]) state.cards[d.id].mat += 1; });
-    saveCards();
-    toast(`📦 중복 ${pendingDups.length}장을 강화 재료로 보관했어요!`);
-    pendingDups = [];
-    $('#btnMultiKeep').classList.add('hidden');
-    $('#btnMultiRelease').classList.add('hidden');
-    SFX.coin(); renderRoster(); renderHUD();
-  });
-  $('#btnMultiRelease').addEventListener('click', () => {
-    const sum = pendingDups.reduce((s, d) => s + d.tok, 0);
-    state.cur.tokens += sum;
-    saveCur();
-    toast(`♻️ 중복 ${pendingDups.length}장 방사! 징표 +${sum}`);
-    pendingDups = [];
-    $('#btnMultiKeep').classList.add('hidden');
-    $('#btnMultiRelease').classList.add('hidden');
-    SFX.coin(); renderHUD(); renderGachaCounts();
-  });
+  // v4.4: 10연 중복도 showMultiResult에서 즉시 자동 적립됨 (btnMultiKeep/btnMultiRelease 제거 · 방사는 영웅 보관함에서)
   $('#btnMultiClose').addEventListener('click', closeMulti);
+  // v4.4: 영웅 상세 ◀ 이전 / 다음 ▶ (창을 닫지 않고 연속 장비/강화)
+  const cdPrev = $('#cdPrev'), cdNext = $('#cdNext');
+  if (cdPrev) cdPrev.addEventListener('click', () => { SFX.click(); detailStep(-1); });
+  if (cdNext) cdNext.addEventListener('click', () => { SFX.click(); detailStep(1); });
+  window.addEventListener('keydown', e => {
+    const mc = $('#modalCard'); if (!mc || mc.classList.contains('hidden')) return;
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); SFX.click(); detailStep(-1); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); SFX.click(); detailStep(1); }
+  });
+  // v4.4: 자동 최강 편성
+  const atBtn = $('#btnAutoTeam');
+  if (atBtn) atBtn.addEventListener('click', () => {
+    SFX.unlock();
+    const r = autoBestTeam();
+    if (!r.ok){ SFX.tick(); toast('편성할 보유 영웅이 없어요!', 1500); return; }
+    SFX.levelup(); vibe(HAPTIC.enhOk);
+    toast(`⚡ 자동 최강 편성! 전투력 상위 ${r.team.filter(Boolean).length}명 배치 완료 (${Math.round(r.power).toLocaleString()})`, 2200);
+    renderRoster(); updateQuestBanner();
+    if (activeScreen === 'battle') startStage(state.opt.stage);
+  });
 
   // ATB 커맨드 패널 버튼
   ['cmdAttack', 'cmdSkill'].forEach(id => { const b = $('#' + id); if (b) b.addEventListener('click', () => onCmdClick(b.dataset.act)); });
@@ -10743,7 +10952,7 @@ function bind(){
     else if (act === 'go-gacha'){ SFX.click(); $('#modalReward').classList.add('hidden'); setScreen('gacha'); }
     else if (act === 'claim-daily'){ claimDaily(id); renderRewardModal(); }
     else if (act === 'claim-ach'){ claimAch(id); renderRewardModal(); }
-    else if (act === 'buy'){ const r = buyShop(id); if (!r.ok){ SFX.tick(); toast('징표가 부족해요!', 1500); } renderRewardModal(); }
+    else if (act === 'buy'){ const r = buyShop(id); if (!r.ok){ SFX.tick(); toast('발도장이 부족해요!', 1500); } renderRewardModal(); }
     else if (act === 'attend'){ claimAttend(); renderRewardModal(); }
     else if (act === 'save-copy'){ const ta = $('#saveCodeOut'); const code = ta ? ta.value : exportSaveCode(); let done = false; try { if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code); done = true; } } catch(e){} if (!done && ta){ ta.select(); try { document.execCommand('copy'); done = true; } catch(e){} } SFX.click(); toast(done ? '📋 세이브 코드 복사 완료!' : '코드를 직접 선택해 복사하세요', 1800); }
     else if (act === 'save-refresh'){ renderRewardBody(); SFX.tick(); toast('🔄 최신 세이브 코드로 새로고침', 1300); }
@@ -10783,7 +10992,7 @@ function bind(){
   const doEqPull = boxId => {
     SFX.unlock();
     const r = pullEquip(boxId, eqPullCount >= 10 ? 10 : 1);
-    if (!r.ok){ SFX.tick(); const box = EQ_GACHA[boxId]; const cost = equipPullCost(boxId, eqPullCount >= 10 ? 10 : 1); toast(`부족해요! ${box.name} ${eqPullCount >= 10 ? '10연' : '1회'}에 ${box.costKind === 'gold' ? '골드 ' + cost + 'G' : '징표 ' + cost} 필요`, 2200); }
+    if (!r.ok){ SFX.tick(); const box = EQ_GACHA[boxId]; const cost = equipPullCost(boxId, eqPullCount >= 10 ? 10 : 1); toast(`부족해요! ${box.name} ${eqPullCount >= 10 ? '10연' : '1회'}에 ${box.costKind === 'gold' ? '멸치 ' + cost : '발도장 ' + cost} 필요`, 2200); }
   };
   const boxN = $('#boxNormal'); if (boxN) boxN.addEventListener('click', () => doEqPull('chest_normal'));
   const boxG = $('#boxGold'); if (boxG) boxG.addEventListener('click', () => doEqPull('chest_gold'));
@@ -10838,14 +11047,14 @@ function mulberry32(seed){ let a = seed >>> 0; return function(){ a |= 0; a = (a
 /* ---------- 👑 칭호 ---------- */
 const TITLES = [
   { id:'novice', name:'초보 집사', icon:'🐾', kind:'perm', buff:{}, buffTxt:'버프 없음', cond:'기본 칭호', condFn: () => true },
-  { id:'alley', name:'골목 해결사', icon:'🏮', kind:'perm', buff:{ goldPct:2 }, buffTxt:'골드 +2%', cond:'1-10 클리어', condFn: () => !!state.prog.cleared['1-10'] },
+  { id:'alley', name:'골목 해결사', icon:'🏮', kind:'perm', buff:{ goldPct:2 }, buffTxt:'멸치 +2%', cond:'1-10 클리어', condFn: () => !!state.prog.cleared['1-10'] },
   { id:'night', name:'야시장 지배자', icon:'🌃', kind:'perm', buff:{ atkPct:1 }, buffTxt:'ATK +1%', cond:'2-10 클리어', condFn: () => !!state.prog.cleared['2-10'] },
   { id:'sewer', name:'하수구 정복자', icon:'🕳️', kind:'perm', buff:{ hpPct:2 }, buffTxt:'HP +2%', cond:'3-10 클리어', condFn: () => !!state.prog.cleared['3-10'] },
-  { id:'knead', name:'꾹꾹이 장인', icon:'🐾', kind:'perm', buff:{ goldPct:3 }, buffTxt:'골드 +3%', cond:'장비 +15강 달성', condFn: () => (state.stat.maxEnh || 0) >= 15 },
+  { id:'knead', name:'꾹꾹이 장인', icon:'🐾', kind:'perm', buff:{ goldPct:3 }, buffTxt:'멸치 +3%', cond:'장비 +15강 달성', condFn: () => (state.stat.maxEnh || 0) >= 15 },
   { id:'collector', name:'전설의 수집가', icon:'💎', kind:'perm', buff:{ atkPct:2 }, buffTxt:'ATK +2%', cond:'전설 등급 영웅 3명 보유', condFn: () => legendCount() >= 3 },
-  { id:'king', name:'캣타워 제왕', icon:'👑', kind:'temp', buff:{ goldPct:15, atkPct:3 }, buffTxt:'골드 +15% · ATK +3%', cond:'주간 랭킹 1위 보상 (7일)', days:7 },
-  { id:'guardian', name:'수호 대장', icon:'🥈', kind:'temp', buff:{ goldPct:10, atkPct:2 }, buffTxt:'골드 +10% · ATK +2%', cond:'주간 랭킹 2~3위 보상 (7일)', days:7 },
-  { id:'climber', name:'탑의 도전자', icon:'🥉', kind:'temp', buff:{ goldPct:5 }, buffTxt:'골드 +5%', cond:'주간 랭킹 4~10위 보상 (7일)', days:7 },
+  { id:'king', name:'캣타워 제왕', icon:'👑', kind:'temp', buff:{ goldPct:15, atkPct:3 }, buffTxt:'멸치 +15% · ATK +3%', cond:'주간 랭킹 1위 보상 (7일)', days:7 },
+  { id:'guardian', name:'수호 대장', icon:'🥈', kind:'temp', buff:{ goldPct:10, atkPct:2 }, buffTxt:'멸치 +10% · ATK +2%', cond:'주간 랭킹 2~3위 보상 (7일)', days:7 },
+  { id:'climber', name:'탑의 도전자', icon:'🥉', kind:'temp', buff:{ goldPct:5 }, buffTxt:'멸치 +5%', cond:'주간 랭킹 4~10위 보상 (7일)', days:7 },
 ];
 const titleDef = id => TITLES.find(t => t.id === id) || TITLES[0];
 function legendCount(){ return Object.keys(state.cards).filter(k => /_legend$/.test(k) && state.cards[k]).length; }
@@ -11014,9 +11223,9 @@ function enterCustomBattle(){
 function startCustomBattle(cfg){
   stopBattle();
   const heroes = teamBattleHeroes();
-  if (!heroes.length){ toast('⚠️ 출전 영웅이 없어요! 도감·편성에서 출전하세요.', 1800); return null; }
+  if (!heroes.length){ toast('⚠️ 출전 영웅이 없어요! 영웅·편성에서 출전하세요.', 1800); return null; }
   setBattleBg(cfg.zone || 1);
-  const game = AE.createBattle({ stageId: cfg.stageId, difficulty: 'normal', heroes, seed: cfg.seed, auto: !!state.opt.auto, formation: formationOf(state.opt.formation).id });
+  const game = AE.createBattle({ stageId: cfg.stageId, difficulty: 'normal', heroes, seed: cfg.seed, auto: !!state.opt.auto, formation: formationOf(state.opt.formation).id, rows: slotRowsOverride() });
   B = {
     mode: cfg.mode, floor: cfg.floor || 0, arena: cfg.arena || null, arenaNick: cfg.arenaNick || '', cut: false, animUntil: 0,
     game, stageId: cfg.stageId, stageName: cfg.stageName, running: true, ended: false, modalShown: false,
@@ -11067,16 +11276,16 @@ function towerWinBattle(){
   setTimeout(() => {
     if (!B || B.tok !== tok) return;
     const box = $('#winBox'); box.classList.remove('defeat');
-    $('#winTitle').textContent = first ? `🗼 ${floor}층 돌파!` : `🗼 ${floor}층 재돌파!`;
+    $('#winTitle').innerHTML = '<span class="fic fic-tower"></span> ' + floor + (first ? '층 돌파!' : '층 재돌파!');
     $('#winSub').textContent = `${B.stageName} — ${st.turns}턴 · 최고 피해 ${st.maxHit} · 브레이크 ${st.breaks}회` + (first ? ' · 최초 클리어 보상' : ' · 재도전 보상');
     $('#winRewards').innerHTML = rewardHtml(rw) + (first ? '' : '<span class="rew qrew">이미 클리어한 층 — 재도전 보상</span>');
     const nxt = $('#btnNextStage'); const hasNext = floor < TOWER_MAX;
     nxt.classList.toggle('hidden', !hasNext); nxt.textContent = hasNext ? `▶ 다음 층 도전 (${floor + 1}층)` : '';
-    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.textContent = '🗼 캣타워로';
+    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.innerHTML = '<span class="fic fic-tower"></span> 캣타워로';
     $('#btnRetry').classList.remove('hidden');
     $('#btnWinGacha').classList.add('hidden');
     $('#btnWinRoster').classList.add('hidden');
-    const ag = $('#btnAdGold'); if (ag){ ag.classList.toggle('hidden', !(rw.gold > 0)); ag.disabled = false; ag.textContent = `📺 광고 보고 골드 ×2 (+${rw.gold || 0}G)`; }
+    const ag = $('#btnAdGold'); if (ag){ ag.classList.toggle('hidden', !(rw.gold > 0)); ag.disabled = false; ag.textContent = `📺 광고 보고 멸치 ×2 (+${rw.gold || 0}멸치)`; }
     const ar = $('#btnAdRevive'); if (ar) ar.classList.add('hidden');
     $('#modalWin').classList.remove('hidden');
   }, 140);
@@ -11090,10 +11299,10 @@ function towerDefeatBattle(){
     if (!B || B.tok !== tok) return;
     const box = $('#winBox'); box.classList.add('defeat');
     $('#winTitle').textContent = '패배…';
-    $('#winSub').textContent = `🗼 ${floor}층 돌파 실패 — 파티를 강화하거나 편성을 바꿔 다시 도전!`;
+    $('#winSub').innerHTML = `<span class="fic fic-tower"></span> ${floor}층 돌파 실패 — 파티를 강화하거나 편성을 바꿔 다시 도전!`;
     $('#winRewards').innerHTML = '';
     $('#btnNextStage').classList.add('hidden');
-    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.textContent = '🗼 캣타워로';
+    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.innerHTML = '<span class="fic fic-tower"></span> 캣타워로';
     $('#btnRetry').classList.remove('hidden');
     $('#btnWinGacha').classList.add('hidden');
     $('#btnWinRoster').classList.remove('hidden');
@@ -11126,9 +11335,9 @@ function buildRivals(){
 }
 const RIVALS = buildRivals();
 const RANK_REWARD_TABLE = [
-  { key:'king', rank:'👑 1위', title:'캣타워 제왕', buf:'골드 +15% · ATK +3%', rw:'캐비어 30 · 송곳니 15' },
-  { key:'guardian', rank:'🥈 2~3위', title:'수호 대장', buf:'골드 +10% · ATK +2%', rw:'캐비어 15 · 송곳니 8' },
-  { key:'climber', rank:'🥉 4~10위', title:'탑의 도전자', buf:'골드 +5%', rw:'캐비어 10 · 송곳니 5' },
+  { key:'king', rank:'👑 1위', title:'캣타워 제왕', buf:'멸치 +15% · ATK +3%', rw:'캐비어 30 · 황금 방울 15' },
+  { key:'guardian', rank:'🥈 2~3위', title:'수호 대장', buf:'멸치 +10% · ATK +2%', rw:'캐비어 15 · 황금 방울 8' },
+  { key:'climber', rank:'🥉 4~10위', title:'탑의 도전자', buf:'멸치 +5%', rw:'캐비어 10 · 황금 방울 5' },
   { key:'participation', rank:'🎖 상위 20% · 참가상', title:'— (칭호 없음)', buf:'7일 기간제 아님', rw:'캐비어 3 · 일반 츄르 5' },
 ];
 const KST_OFF = 9 * 3600000;
@@ -11245,7 +11454,7 @@ function renderTowerClimb(){
       <div class="tw-best">최고 기록 <b>${best}층</b> / 100층</div>
       <div class="tw-prog"><i style="width:${best}%"></i></div>
       <div class="tw-zone">${ZONES[def.zone].name}${cleared ? ' · 재도전' : ''}</div>
-      <button type="button" class="tw-go" id="btnTowerGo">⚔️ ${floor}층 도전!</button>
+      <button type="button" class="tw-go" id="btnTowerGo"><span class="fic fic-arena"></span> ${floor}층 도전!</button>
       <button type="button" class="tw-sweep ${sw.can ? '' : 'done'}" id="btnTowerSweep" ${sw.can ? '' : 'disabled'}>${sw.doneToday ? '⚡ 일괄 소탕 완료 (내일 자정 리셋)' : '⚡ 일괄 소탕 (하루 1회)'}</button>
       <div class="tw-sweep-info">${sw.best > 0 ? `최고 ${sw.best}층 기준 누적: ${rewardText(sw.rewards)}` : '최고 층을 클리어하면 일괄 소탕이 열려요 · KST 자정 리셋'}</div>
     </div>
@@ -11253,13 +11462,13 @@ function renderTowerClimb(){
       <div class="tw-kicker">${def.name} 출현 적</div>
       <div class="tw-en-list">${towerEnemyPreview(def)}</div>
       <div class="tw-kicker" style="margin-top:calc(var(--u)*5)">${cleared ? '재도전 보상' : '최초 클리어 보상'}</div>
-      <div class="tw-rw-list">${rewardHtml(rwNow)}${!cleared && floor % 5 === 0 ? '<span class="rew qrew">5층마다 일반 츄르 +3</span>' : ''}${!cleared && floor % 10 === 0 ? '<span class="rew qrew">보스층 송곳니 +1 · 캐비어 +2</span>' : ''}</div>
-      <div class="tw-rule">매 층 골드 500+층×120 · 강화석 1+⌊층/10⌋ · 5층마다 일반 츄르 +3 · 10층마다(보스) 송곳니 +1 · 캐비어 +2</div>
+      <div class="tw-rw-list">${rewardHtml(rwNow)}${!cleared && floor % 5 === 0 ? '<span class="rew qrew">5층마다 일반 츄르 +3</span>' : ''}${!cleared && floor % 10 === 0 ? '<span class="rew qrew">보스층 황금 방울 +1 · 캐비어 +2</span>' : ''}</div>
+      <div class="tw-rule">매 층 멸치 500+층×120 · 캣닙 가루 1+⌊층/10⌋ · 5층마다 일반 츄르 +3 · 10층마다(보스) 황금 방울 +1 · 캐비어 +2</div>
     </div>
     <div class="tw-card tw-map">
       <div class="tw-kicker">층별 보스 로드맵</div>
       <div class="tw-boss-list">` +
-    bossList.map(f => { const b = towerBossOf(f); const cl = towerCleared(f); const cur = f === floor; return `<div class="tw-boss-row ${cl ? 'done' : cur ? 'cur' : 'locked'}"><span class="tb-fl">${f}층</span><span class="tb-nm">${cl ? '✓ ' : cur ? '▶ ' : '🔒 '}${b.label}</span><span class="tb-rw">🦷1 · 🍱2</span></div>`; }).join('') +
+    bossList.map(f => { const b = towerBossOf(f); const cl = towerCleared(f); const cur = f === floor; return `<div class="tw-boss-row ${cl ? 'done' : cur ? 'cur' : 'locked'}"><span class="tb-fl">${f}층</span><span class="tb-nm">${cl ? '✓ ' : cur ? '▶ ' : '🔒 '}${b.label}</span><span class="tb-rw"><span class="fic fic-bell"></span>1 · 🍱2</span></div>`; }).join('') +
     `</div></div></div>`;
   pane.innerHTML = h;
   const go = $('#btnTowerGo'); if (go) go.addEventListener('click', () => { SFX.unlock(); SFX.click(); startTowerBattle(floor); });
@@ -11281,7 +11490,7 @@ function renderTowerRank(){
       <div class="tw-rank-line">내 순위: <b>${board.rank}위</b> (상위 ${board.topPct}%) · <b>${board.nextTxt}</b></div>
       <div class="tw-rank-line small">${board.total}명 중 ${board.rank}위 · 내 예상 보상: ${rr.label} ${rewardText(rr.rewards)}${rr.titleName ? ' + 7일 칭호 「' + rr.titleName + '」' : ''}</div>
       <button type="button" class="tw-settle ${settled ? 'done' : ''}" id="btnTowerSettle" ${settled ? 'disabled' : ''}>${settled ? '🏆 이번 주 정산 완료 ✓ (월요일 00:00 KST 리셋)' : '🏆 주간 정산 받기(테스트)'}</button>
-      <div class="tw-sweep-info">다음 시즌까지 ${s.days}일 ${s.hours}시간 · 정산 보상은 📬 우편함으로 발송 + 7일 기간제 칭호 즉시 획득</div>
+      <div class="tw-sweep-info">다음 시즌까지 ${s.days}일 ${s.hours}시간 · 정산 보상은 <span class="fic fic-mail"></span> 우편함으로 발송 + 7일 기간제 칭호 즉시 획득</div>
     </div>
     <div class="tw-card tw-rw-table">
       <div class="tw-kicker">주간 시즌 보상표 (전설 장비 제외 · 7일 기간제 칭호 + 재화)</div>
@@ -11352,15 +11561,15 @@ function renderIdleModal(){
   const hh = Math.floor(info.mins / 60), mm = Math.floor(info.mins % 60);
   const capH = Math.round(info.cap / 60);
   const passBonus = (passActive() || (state.shop && state.shop.noads));
-  el.innerHTML = `<div class="mail-head"><h3 class="title-jua">💤 방치(오프라인) 보상 <small>최대 ${capH}시간${passBonus ? ' · 패스 12시간 적용 중!' : ''}</small></h3></div>
+  el.innerHTML = `<div class="mail-head"><h3 class="title-jua"><span class="fic fic-idle"></span> 방치(오프라인) 보상 <small>최대 ${capH}시간${passBonus ? ' · 패스 12시간 적용 중!' : ''}</small></h3></div>
     <div class="idle-info">
       <div class="idle-time">경과 시간 <b>${hh}시간 ${mm}분</b> / 최대 ${capH}시간 ${info.capped ? '<em>상한 도달</em>' : ''}</div>
       <div class="i-prog"><i style="width:${Math.min(100, info.mins / info.cap * 100).toFixed(1)}%"></i></div>
-      <div class="idle-rate">최고 클리어: ${info.sid ? info.sid + ' ' + STAGE_NAME[info.sid] : '아직 없음'} · 분당 💠${info.goldPerMin}G · 시간당 💎${info.stonePerHour}${info.zone >= 2 ? ' · 4시간당 🍣+1' : ''}</div>
+      <div class="idle-rate">최고 클리어: ${info.sid ? info.sid + ' ' + STAGE_NAME[info.sid] : '아직 없음'} · 분당 <span class="fic fic-anchovy"></span>${info.goldPerMin}멸치 · 시간당 <span class="fic fic-catnip"></span>${info.stonePerHour}${info.zone >= 2 ? ' · 4시간당 <span class="fic fic-gacha"></span>+1' : ''}</div>
       <div class="idle-rw">${info.has ? rewardHtml(info.rewards) : '<span class="rew">아직 누적된 보상이 없어요 (1분부터 누적)</span>'}</div>
       <div class="idle-pass">${passBonus ? '🎫 월정액/광고제거 패스 혜택: 최대 12시간 적용 중' : '🎫 월정액 패스 또는 광고 제거 패스 보유 시 최대 12시간까지 누적!'}</div>
       <div class="idle-btns">
-        <button type="button" class="btn-gold" id="btnIdleClaim" ${info.has ? '' : 'disabled'}>💤 수령!</button>
+        <button type="button" class="btn-gold" id="btnIdleClaim" ${info.has ? '' : 'disabled'}><span class="fic fic-idle"></span> 수령!</button>
         <button type="button" class="btn-ad" id="btnIdleAd" ${info.has ? '' : 'disabled'}>📺 광고 보고 2배 수령</button>
         <button type="button" class="btn-ghost sm" id="btnIdleSkip">🧪 +2시간 경과</button>
       </div>
@@ -11374,7 +11583,7 @@ function renderIdleModal(){
 function pruneMail(){ const v = v42(); const now = Date.now(); const before = v.mail.length; v.mail = v.mail.filter(m => !m.exp || m.exp > now); if (v.mail.length !== before) saveV42(); return v.mail; }
 function pushMail(m){
   const v = v42(); const now = Date.now();
-  const mail = Object.assign({ id:'m' + (v.mailSeq++), at: now, exp: now + 30 * 86400000, claimed:false, from:'📮 원정대 우체국', icon:'📬' }, m);
+  const mail = Object.assign({ id:'m' + (v.mailSeq++), at: now, exp: now + 30 * 86400000, claimed:false, from:'📮 원정대 우체국', icon:'fic:fic-mail' }, m);
   v.mail.unshift(mail); saveV42(); updateV42Badges(); return mail;
 }
 function mailUnclaimed(){ const now = Date.now(); return v42().mail.filter(m => !m.claimed && (!m.exp || m.exp > now)).length; }
@@ -11435,7 +11644,7 @@ function renderMailModal(){
     const row = document.createElement('div');
     row.className = 'mail-row' + (m.claimed ? ' claimed' : '');
     row.dataset.mailId = m.id;
-    row.innerHTML = `<span class="mail-ico">${m.icon || '📬'}</span>
+    row.innerHTML = `<span class="mail-ico">${iconHtml(m.icon || 'fic:fic-mail')}</span>
       <span class="mail-info"><b>${escHtml(m.title)}</b><small>${escHtml(m.from || '')} · ${mailRemainTxt(m)}</small>
       <span class="mail-rw">${rewardHtml(m.rewards)}${m.titleTxt ? `<span class="rew qrew">👑 ${escHtml(m.titleTxt)}</span>` : ''}</span></span>
       ${m.claimed ? '<span class="rw-prog">수령 완료 ✓</span>' : `<button type="button" class="rw-btn claim" data-mail-claim="${m.id}">받기</button>`}`;
@@ -11524,7 +11733,7 @@ if (!CASH_SHOP.some(c => c.id === 'growthpass')){
 const ARENA_TIERS = [
   { id:'bronze', name:'브론즈', icon:'🥉', min:0 },
   { id:'silver', name:'실버', icon:'🥈', min:300 },
-  { id:'gold', name:'골드', icon:'🥇', min:700 },
+  { id:'gold', name:'멸치', icon:'🥇', min:700 },
   { id:'diamond', name:'다이아', icon:'💠', min:1200 },
   { id:'legend', name:'전설', icon:'👑', min:1800 },
 ];
@@ -11612,7 +11821,7 @@ function arenaWinBattle(){
     $('#winSub').textContent = `${nick} 격파! 승점 +25 → ${v.points} (${after.icon} ${after.name})` + (after.id !== before.id ? ` · 🎉 티어 승급: ${before.name} → ${after.name}!` : '') + ` · ${st.turns}턴`;
     $('#winRewards').innerHTML = rewardHtml(rw) + `<span class="rew qrew">🏅 승점 +25 → ${v.points}</span>` + (after.id !== before.id ? `<span class="rew qrew">🎉 ${after.icon} ${after.name} 승급!</span>` : '');
     $('#btnNextStage').classList.add('hidden'); $('#btnNextStage').textContent = '';
-    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.textContent = '⚔️ 결투장으로';
+    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.innerHTML = '<span class="fic fic-arena"></span> 결투장으로';
     $('#btnRetry').classList.add('hidden');
     $('#btnWinGacha').classList.add('hidden');
     $('#btnWinRoster').classList.add('hidden');
@@ -11638,7 +11847,7 @@ function arenaDefeatBattle(){
     $('#winSub').textContent = `${nick}에게 패배 — 승점 -10 → ${v.points} (${tier.icon} ${tier.name}) · 위로금 지급`;
     $('#winRewards').innerHTML = rewardHtml(rw) + `<span class="rew qrew">🏅 승점 -10 → ${v.points}</span>`;
     $('#btnNextStage').classList.add('hidden'); $('#btnNextStage').textContent = '';
-    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.textContent = '⚔️ 결투장으로';
+    const wm = $('#btnWinMap'); wm.classList.remove('hidden'); wm.innerHTML = '<span class="fic fic-arena"></span> 결투장으로';
     $('#btnRetry').classList.add('hidden');
     $('#btnWinGacha').classList.add('hidden');
     $('#btnWinRoster').classList.remove('hidden');
@@ -11663,7 +11872,7 @@ function renderArena(){
           <span class="ar-opp-nick"><b>${escHtml(opp.nick)}</b><small>${rv.floor}층 · ⚔ ${Number(opp.power).toLocaleString()} · ${formationOf(opp.formation).short} 진형</small></span>
         </div>
         <div class="ar-deck">${opp.deck.map(h => { const gid = GRADE_LIST[h.tier - 1].id; return `<span class="ar-hero g-${gid}"><img src="${artFor(h.job, gid)}" alt=""><i>${JOBS[h.job].short}</i><em>Lv.${h.lv}</em></span>`; }).join('')}</div>
-        <button type="button" class="ar-go" data-ar-go="${idx}" ${left > 0 ? '' : 'disabled'}>⚔️ 도전! (도전권 1 소모)</button>
+        <button type="button" class="ar-go" data-ar-go="${idx}" ${left > 0 ? '' : 'disabled'}><span class="fic fic-arena"></span> 도전! (도전권 1 소모)</button>
       </div>`;
     }).join('');
   }
@@ -11672,7 +11881,7 @@ function renderArena(){
     side.innerHTML = `<div class="tw-card ar-ladder">
       <div class="tw-kicker">티어 랭크</div>
       ${ARENA_TIERS.map(t => { const on = arenaTierOf(pts).id === t.id; const reached = pts >= t.min; return `<div class="ar-tier-row ${on ? 'on' : reached ? 'reached' : ''}"><span class="at-ic">${t.icon}</span><b>${t.name}</b><span class="at-min">${t.min}점${on ? ' · 현재' : (reached ? ' ✓' : '')}</span></div>`; }).join('')}
-      <div class="tw-sweep-info">승리: 승점 +25 · 골드 +1,500 · 징표 +3<br>패배: 승점 -10 · 골드 +500</div>
+      <div class="tw-sweep-info">승리: 승점 +25 · 멸치 +1,500 · 발도장 +3<br>패배: 승점 -10 · 멸치 +500</div>
       <div class="tw-sweep-info">전적 ${Number(v.wins) || 0}승 ${Number(v.losses) || 0}패 · 도전권은 매일 자정(KST) 5회 리셋</div>
     </div>`;
   }
@@ -11823,7 +12032,7 @@ function renderLobby(){
       : `${JOBS[rep.job].name}<em>${rep.d.g.name} · Lv.${rep.d.card.lv + rep.d.g.lvBonus}</em>`;
     const heroBtn = $('#lobbyHero'); if (heroBtn) heroBtn.dataset.job = rep.job;
   }
-  const pw = $('#lobbyPower'); if (pw) pw.innerHTML = `⚔️ 전투력 <b>${myPower().toLocaleString()}</b>`;
+  const pw = $('#lobbyPower'); if (pw) pw.innerHTML = `<span class="fic fic-power"></span> 전투력 <b>${myPower().toLocaleString()}</b>`;
   renderTitleBadge();
   const idle = idleCalc();
   const bub = $('#lobbyIdleBubble');
@@ -11842,19 +12051,19 @@ function renderLobby(){
   const q = mainQuestCur();
   const clearedN = Object.keys(state.prog.cleared || {}).filter(k => state.prog.cleared[k]).length;
   const mapSub = $('#lbMapSub');
-  if (mapSub) mapSub.textContent = (q && mainQuestStep() === 0 ? `📜 메인 ${q.n}/${MAIN_QUESTS.length} · ` : '') + `${state.opt.stage} ${STAGE_NAME[state.opt.stage] || ''} · 수복 ${clearedN}/30`;
+  if (mapSub) mapSub.textContent = (q && mainQuestStep() === 0 ? `메인 ${q.n}/${MAIN_QUESTS.length} · ` : '') + `원정 ${clearedN}/30 · ${state.opt.stage}`;
   const ts = $('#lbTowerSub'); if (ts) ts.textContent = `무한의 탑 · 최고 ${towerBest()}층`;
   const as = $('#lbArenaSub');
-  if (as){ try { const a = ensureArena(); const t = arenaTierOf(Number(a.points) || 0); as.textContent = `비동기 5:5 · ${t.name || '브론즈'} · 도전권 ${arenaTicketsLeft()}`; } catch(e){} }
-  const hs = $('#lbHeroSub'); if (hs) hs.textContent = `보유 ${codexCount()}/36 · 도감 +${codexBonusPct().toFixed(1)}%`;
-  const gs = $('#lbGachaSub'); if (gs) gs.textContent = `🍣 일반 ${fmtCur(state.cur.normal)} · 캐비어 ${fmtCur(state.cur.caviar)}`;
-  const ss = $('#lbShopSub'); if (ss) ss.textContent = passActive() ? `월정액 이용 중 · D-${passDaysLeft()}` : '패키지 · 성장 패스 · 캐비어 츄르';
+  if (as){ try { const a = ensureArena(); const t = arenaTierOf(Number(a.points) || 0); as.textContent = `5:5 · ${t.name || '브론즈'} · 도전권 ${arenaTicketsLeft()}`; } catch(e){} }
+  const hs = $('#lbHeroSub'); if (hs) hs.textContent = `보유 ${codexCount()}/36 · 영웅 +${codexBonusPct().toFixed(1)}%`;
+  const gs = $('#lbGachaSub'); if (gs) gs.textContent = `일반 ${fmtCur(state.cur.normal)} · 캐비어 ${fmtCur(state.cur.caviar)}`;
+  const ss = $('#lbShopSub'); if (ss) ss.textContent = passActive() ? `월정액 이용 중 · D-${passDaysLeft()}` : '패키지 · 성장 패스';
   const sb = $('#lbShopBadge'); if (sb){ const hot = passDailyReady() || passRewardReadyCount() > 0 || (state.shop.starter && !state.shop.starterChoice); sb.classList.remove('off'); sb.textContent = hot ? '수령!' : 'HOT'; }
 }
 function showLobbyGuide(){
   try { SFX.unlock(); } catch(e){}
   const q = mainQuestCur();
-  if (q && mainQuestStep() === 0) toast('📜 1-1 골목 첫 수복부터! 오른쪽 ⚔️ 원정을 눌러 출격하세요', 3200);
+  if (q && mainQuestStep() === 0) toast('📜 1-1 골목 첫 원정부터! 오른쪽 ⚔️ 원정을 눌러 출격하세요', 3200);
   else toast('🏠 메인 로비에 오신 것을 환영해요!', 2200);
 }
 function lobbyTapHero(){
@@ -12051,6 +12260,8 @@ window.__atb = {
         open: legendFilm.open, job: legendFilm.job, phase: legendFilm.phase,
         src: legendFilm.src, audioSrc: legendFilm.audioSrc, audioVol: legendFilm.audioVol,
         standalone: legendFilm.standalone, revealCount: legendFilm.revealCount,
+        sfxFallback: legendFilm.sfxFallback, fallbackReason: legendFilm.fallbackReason, audioStarted: legendFilm.audioStarted, sfxInfo: legendFilm.sfxInfo,
+        lvRevealImg: (() => { const im = $('#lvRevealArt'); if (!im) return null; const st = getComputedStyle(im); const card = im.closest ? im.closest('.lv-card') : null; const r = im.getBoundingClientRect(); const cr = card ? card.getBoundingClientRect() : null; return { objectFit: st.objectFit, cssW: st.width, cssH: st.height, naturalW: im.naturalWidth, naturalH: im.naturalHeight, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], cardRect: cr ? [Math.round(cr.left), Math.round(cr.top), Math.round(cr.right), Math.round(cr.bottom)] : null, inside: cr ? (r.left >= cr.left - 1 && r.right <= cr.right + 1 && r.top >= cr.top - 1 && r.bottom <= cr.bottom + 1) : null }; })(),
         imgSrc: $('#legendVideoImg').getAttribute('src'),
         imgComplete: $('#legendVideoImg').complete, imgNaturalW: $('#legendVideoImg').naturalWidth,
         audioPaused: (() => { const a = $('#legendAudio'); return a ? a.paused : null; })(),
@@ -12407,8 +12618,50 @@ const V43_QA = {
   haptic(p){ return vibe(p); },
 };
 
+/* ------------------------------------------------------------
+   v4.4 QA hooks — 가챠 중복 자동 적립 · NaN 복구 · 전설 리빌 · 아이콘 · 배치 UX
+------------------------------------------------------------ */
+const V44_QA = {
+  cards(){ return JSON.parse(JSON.stringify(state.cards)); },
+  card(job, gid){ const c = state.cards[cardId(job, gid)]; return c ? { lv: c.lv, mat: c.mat, matType: typeof c.mat, matFinite: typeof c.mat === 'number' && isFinite(c.mat) } : null; },
+  setCard(job, gid, obj){ state.cards[cardId(job, gid)] = obj; saveCards(); renderRoster(); return state.cards[cardId(job, gid)]; },
+  repair(){ return repairCardsNaN(); },
+  // localStorage에 저장된 atb2.cards를 다시 읽고 NaN/null/누락을 자동 복구하는 로드 경로 재현
+  reloadStateFromStorage(){
+    state.cards = readKey(LS.cards, DEF_CARDS());
+    const fixed = repairCardsNaN();
+    state.opt = readKey(LS.opt, DEF_OPT());
+    if (!Array.isArray(state.opt.rows) || state.opt.rows.length !== 5) state.opt.rows = [null, null, null, null, null];
+    renderHUD(); renderRoster(); renderGachaCounts();
+    return { fixed, cards: JSON.parse(JSON.stringify(state.cards)) };
+  },
+  resultState(){ return resultState ? JSON.parse(JSON.stringify(resultState)) : null; },
+  resDup(){ const el = $('#resDup'); const b = $('#resDupBig'); const o = $('#resDupOwn'); return { hidden: el ? el.classList.contains('hidden') : null, text: el ? el.textContent.replace(/\s+/g, ' ').trim() : null, bigFs: b ? getComputedStyle(b).fontSize : null, bigRect: b ? (() => { const r = b.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; })() : null, ownText: o ? o.textContent.trim() : null }; },
+  multiState(){ return { open: !$('#screenMulti').classList.contains('hidden'), summary: $('#multiSummary').textContent.replace(/\s+/g, ' ').trim(), cards: Array.from(document.querySelectorAll('#multiGrid .m-card')).map(c => ({ text: c.textContent.replace(/\s+/g, ' ').trim(), dup: !!c.querySelector('.m-dup'), dupText: c.querySelector('.m-dup') ? c.querySelector('.m-dup').textContent.trim() : null })), pendingDups: pendingDups.map(d => ({ id: d.id, mat: d.mat })), buttons: Array.from(document.querySelectorAll('#screenMulti .multi-btns button')).map(b => b.id) }; },
+  releaseMat(job, gid, n){ return releaseCardMat(job, gid, n); },
+  detail(){ const mc = $('#modalCard'); return { open: mc ? !mc.classList.contains('hidden') : false, ctx: detailCtx ? Object.assign({}, detailCtx) : null, pos: $('#cdPos') ? $('#cdPos').textContent : null, prev: $('#cdPrev') ? { text: $('#cdPrev').textContent, rect: (() => { const r = $('#cdPrev').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; })() } : null, next: $('#cdNext') ? { text: $('#cdNext').textContent, rect: (() => { const r = $('#cdNext').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; })() } : null, release: !!$('#btnReleaseMat'), releaseAll: !!$('#btnReleaseAll') }; },
+  prev(){ return detailStep(-1); },
+  next(){ return detailStep(1); },
+  autoTeam(){ const r = autoBestTeam(); renderRoster(); updateQuestBanner(); return r; },
+  rows(){ return { override: slotRowsOverride().slice(), effective: effectiveRows() }; },
+  toggleRow(i){ const r = toggleSlotRow(i); renderRoster(); return r; },
+  rowButtons(){ return Array.from(document.querySelectorAll('#formation .pu-row')).map(b => { const r = b.getBoundingClientRect(); return { slot: +b.dataset.rowToggle, text: b.textContent.trim(), cls: b.className, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], pe: getComputedStyle(b).pointerEvents }; }); },
+  legendFallback(){ return { sfxFallback: legendFilm.sfxFallback, reason: legendFilm.fallbackReason, audioStarted: legendFilm.audioStarted, sfxInfo: legendFilm.sfxInfo ? Object.assign({}, legendFilm.sfxInfo) : null, audioSrc: legendFilm.audioSrc, lastFanfare: SFX.lastFanfare() }; },
+  icons(){ return Array.from(document.querySelectorAll('.fic')).map(e => { const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); return { cls: e.className, bg: cs.backgroundImage, pos: cs.backgroundPosition, size: cs.backgroundSize, w: Math.round(r.width), h: Math.round(r.height), visible: r.width > 0 && r.height > 0 }; }); },
+  iconSheet(){ return new Promise(resolve => { const im = new Image(); im.onload = () => resolve({ ok: true, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => resolve({ ok: false }); im.src = './assets/ui/icons_ui_sheet.webp?q=' + Date.now(); }); },
+  lobby(){ return {
+    navVisible: (() => { const n = $('#bottomNav'); if (!n) return null; const r = n.getBoundingClientRect(); return r.width > 1 && r.height > 1; })(),
+    hudBotRect: (() => { const n = $('#hudBot'); const r = n.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; })(),
+    idleControls: Array.from(document.querySelectorAll('#btnIdle, #lobbyIdleBubble')).map(e => { const r = e.getBoundingClientRect(); return { id: e.id, visible: r.width > 1 && r.height > 1, text: e.textContent.trim() }; }),
+    buttons: Array.from(document.querySelectorAll('.lb-menu .lb-btn')).map(b => { const s = b.querySelector('small'); const sr = s.getBoundingClientRect(); const cs = getComputedStyle(s); return { go: b.dataset.lbgo || 'shop', text: b.querySelector('b').textContent, sub: s.textContent, subH: Math.round(sr.height), lh: cs.lineHeight, ws: cs.whiteSpace, clipped: s.scrollWidth > s.clientWidth + 1, ic: b.querySelector('.lb-ic .fic') ? b.querySelector('.lb-ic .fic').className : null }; }),
+    quick: Array.from(document.querySelectorAll('.lb-quick .lb-qbtn')).map(b => ({ id: b.id, text: b.textContent.trim(), ic: b.querySelector('.fic') ? b.querySelector('.fic').className : null })),
+  }; },
+  hud(){ return Array.from(document.querySelectorAll('#hudTop .cur')).map(c => { const i = c.querySelector('i'); return { title: c.title, cls: i ? i.className : null, bg: i ? getComputedStyle(i).backgroundImage : null, w: i ? Math.round(i.getBoundingClientRect().width) : 0 }; }); },
+  css(sel, props){ const el = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!el) return null; const cs = getComputedStyle(el); const o = {}; (props || ['display','width','height','objectFit','fontSize','backgroundImage','backgroundPosition','backgroundSize','whiteSpace','textOverflow','visibility']).forEach(p => { o[p] = cs[p]; }); const r = el.getBoundingClientRect(); o.rect = [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; return o; },
+};
 window.__atb.v42 = V42_QA;
 window.__atb.v43 = V43_QA;
+window.__atb.v44 = V44_QA;
 init();
 })();
 
