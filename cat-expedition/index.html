@@ -1808,6 +1808,7 @@ small{font-weight:600;}
 .pf-row.front{right:calc(var(--u)*4);}
 .pf-row.front .pslot{width:calc(var(--u)*43); height:calc(var(--u)*64);}
 .pslot{position:relative; width:calc(var(--u)*40); height:calc(var(--u)*60); border-radius:calc(var(--u)*9); background:rgba(18,14,38,.82); border:1.5px solid rgba(255,255,255,.12); display:flex; flex-direction:column; align-items:center; gap:calc(var(--u)*0.5); padding:calc(var(--u)*2) calc(var(--u)*1.5); overflow:hidden; touch-action:none; text-align:center;}
+.pslot *{pointer-events:none;}
 .pslot.empty{border-style:dashed; border-color:rgba(150,165,205,.45); background:rgba(14,12,30,.5); justify-content:center; color:#5b6682;}
 .pslot.empty .ps-plus{font-size:calc(var(--u)*13); font-weight:800; line-height:1;}
 .pslot.empty .ps-esub{font-size:calc(var(--u)*7.2);}
@@ -5393,21 +5394,33 @@ function removeFromTeam(job){
 /* ---------- v4: 편성 미리보기 무대 + 드래그 앤 드롭 (포인터 이벤트 · 90° 회전 보정) ---------- */
 const pfDrag = { active:false, dragging:false, kind:null, job:null, fromSlot:-1, srcEl:null, pointerId:null, sx:0, sy:0, hoverSlot:-1, suppressClick:false };
 function pslotAt(clientX, clientY){
+  const pad = 10;
+  let best = null, bestD = Infinity;
+  for (const el of $$('.pslot')){
+    const r = el.getBoundingClientRect();
+    if (clientX >= r.left - pad && clientX <= r.right + pad && clientY >= r.top - pad && clientY <= r.bottom + pad){
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const d = Math.hypot(clientX - cx, clientY - cy);
+      if (d < bestD){ bestD = d; best = el; }
+    }
+  }
+  if (best) return best;
   const el = document.elementFromPoint(clientX, clientY);
   return el && el.closest ? el.closest('.pslot') : null;
 }
 function pfPointerDown(e, src){
   if (e.button !== undefined && e.button !== 0) return;
   if (src.kind === 'slot' && !src.job) return;
+  pfDrag.suppressClick = false;
   pfDrag.active = true; pfDrag.dragging = false; pfDrag.kind = src.kind; pfDrag.job = src.job; pfDrag.fromSlot = src.slot;
-  pfDrag.srcEl = src.el; pfDrag.pointerId = e.pointerId;
+  pfDrag.srcEl = src.el; pfDrag.pointerId = e.pointerId; pfDrag.hoverSlot = -1;
   const lp = localPoint(e); pfDrag.sx = lp.x; pfDrag.sy = lp.y;
 }
 function pfPointerMove(e){
   if (!pfDrag.active || e.pointerId !== pfDrag.pointerId) return;
   const lp = localPoint(e);
   if (!pfDrag.dragging){
-    if (Math.hypot(lp.x - pfDrag.sx, lp.y - pfDrag.sy) < 6) return;
+    if (Math.hypot(lp.x - pfDrag.sx, lp.y - pfDrag.sy) < 10) return;
     if (!pfDrag.job){ pfDrag.active = false; return; }
     pfDrag.dragging = true;
     pfDrag.suppressClick = true;
@@ -5434,17 +5447,24 @@ function pfPointerUp(e){
   if (!pfDrag.active || (e && e.pointerId !== undefined && e.pointerId !== pfDrag.pointerId)) return;
   const wasDrag = pfDrag.dragging; const kind = pfDrag.kind; const job = pfDrag.job; const from = pfDrag.fromSlot;
   let to = pfDrag.hoverSlot;
-  if (wasDrag && e && e.clientX !== undefined){ const hit = pslotAt(e.clientX, e.clientY); to = hit ? Number(hit.dataset.slot) : -1; }
+  if (wasDrag && e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)){
+    const hit = pslotAt(e.clientX, e.clientY);
+    if (hit) to = Number(hit.dataset.slot);
+  }
   pfDrag.active = false; pfDrag.dragging = false; pfDrag.hoverSlot = -1; pfDrag.pointerId = null;
   const g = $('#dragGhost'); if (g) g.classList.add('hidden');
   if (pfDrag.srcEl) pfDrag.srcEl.classList.remove('dragging');
   $$('.pslot').forEach(s => s.classList.remove('drop-ok', 'drop-hover'));
   pfDrag.srcEl = null;
-  if (!wasDrag) return;
-  if (to < 0) return;
-  if (kind === 'slot' && job && to !== from) swapSlots(from, to);
-  else if (kind === 'bench' && job) { selSlot = to; assignSlot(to, job); }
-  setTimeout(() => { pfDrag.suppressClick = false; }, 120);
+  if (wasDrag){
+    if (to >= 0){
+      if (kind === 'slot' && job && to !== from) swapSlots(from, to);
+      else if (kind === 'bench' && job) { selSlot = to; assignSlot(to, job); }
+    }
+    setTimeout(() => { pfDrag.suppressClick = false; }, 120);
+  } else {
+    pfDrag.suppressClick = false;
+  }
 }
 function swapSlots(i, j){
   i = safeSlot(i); j = safeSlot(j); if (i === j) return false;
