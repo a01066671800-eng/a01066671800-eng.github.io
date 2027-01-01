@@ -1,0 +1,211 @@
+{
+  "sheet": "equip_agi_magic_sheet.webp",
+  "size": [
+    640,
+    640
+  ],
+  "cell": 160,
+  "columns": 4,
+  "rows": 4,
+  "grid": "row0=경갑무기 · row1=경갑방어구 · row2=로브무기 · row3=로브방어구 / col=common·rare·epic·legend",
+  "webp": {
+    "quality": 86,
+    "alpha_quality": 100,
+    "method": 6,
+    "bytes": 174446
+  },
+  "items": {
+    "weapon_agi_common": {
+      "col": 0,
+      "row": 0,
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 160,
+      "name_ko": "골목 경갑 무기 · 나무 새총",
+      "tier": "common",
+      "group": "weapon",
+      "role": "agi"
+    },
+    "weapon_agi_rare": {
+      "col": 1,
+      "row": 0,
+      "x": 160,
+      "y": 0,
+      "w": 160,
+      "h": 160,
+      "name_ko": "동네 경갑 무기 · 은빛 쌍단검",
+      "tier": "rare",
+      "group": "weapon",
+      "role": "agi"
+    },
+    "weapon_agi_epic": {
+      "col": 2,
+      "row": 0,
+      "x": 320,
+      "y": 0,
+      "w": 160,
+      "h": 160,
+      "name_ko": "대장 경갑 무기 · 자수정 쌍검",
+      "tier": "epic",
+      "group": "weapon",
+      "role": "agi"
+    },
+    "weapon_agi_legend": {
+      "col": 3,
+      "row": 0,
+      "x": 480,
+      "y": 0,
+      "w": 160,
+      "h": 160,
+      "name_ko": "전설 경갑 무기 · 황금 불사조 활",
+      "tier": "legend",
+      "group": "weapon",
+      "role": "agi"
+    },
+    "armor_agi_common": {
+      "col": 0,
+      "row": 1,
+      "x": 0,
+      "y": 160,
+      "w": 160,
+      "h": 160,
+      "name_ko": "골목 경갑 방어구 · 누더기 레인저 조끼",
+      "tier": "common",
+      "group": "armor",
+      "role": "agi"
+    },
+    "armor_agi_rare": {
+      "col": 1,
+      "row": 1,
+      "x": 160,
+      "y": 160,
+      "w": 160,
+      "h": 160,
+      "name_ko": "동네 경갑 방어구 · 푸른 가죽 코트",
+      "tier": "rare",
+      "group": "armor",
+      "role": "agi"
+    },
+    "armor_agi_epic": {
+      "col": 2,
+      "row": 1,
+      "x": 320,
+      "y": 160,
+      "w": 160,
+      "h": 160,
+      "name_ko": "대장 경갑 방어구 · 자줏빛 암살자 망토",
+      "tier": "epic",
+      "group": "armor",
+      "role": "agi"
+    },
+    "armor_agi_legend": {
+      "col": 3,
+      "row": 1,
+      "x": 480,
+      "y": 160,
+      "w": 160,
+      "h": 160,
+      "name_ko": "전설 경갑 방어구 · 황금 날개 코트",
+      "tier": "legend",
+      "group": "armor",
+      "role": "agi"
+    },
+    "weapon_magic_common": {
+      "col": 0,
+      "row": 2,
+      "x": 0,
+      "y": 320,
+      "w": 160,
+      "h": 160,
+      "name_ko": "골목 로브 무기 · 나무 지팡이",
+      "tier": "common",
+      "group": "weapon",
+      "role": "magic"
+    },
+    "weapon_magic_rare": {
+      "col": 1,
+      "row": 2,
+      "x": 160,
+      "y": 320,
+      "w": 160,
+      "h": 160,
+      "name_ko": "동네 로브 무기 · 사파이어 수정 지팡이",
+      "tier": "rare",
+      "group": "weapon",
+      "role": "magic"
+    },
+    "weapon_magic_epic": {
+      "col": 2,
+      "row": 2,
+      "x": 320,
+      "y": 320,
+      "w": 160,
+      "h": 160,
+      "name_ko": "대장 로브 무기 · 자수정 월광 홀",
+      "tier": "epic",
+      "group": "weapon",
+      "role": "magic"
+    },
+    "weapon_magic_legend": {
+      "col": 3,
+      "row": 2,
+      "x": 480,
+      "y": 320,
+      "w": 160,
+      "h": 160,
+      "name_ko": "전설 로브 무기 · 황금 천상 성지팡이",
+      "tier": "legend",
+      "group": "weapon",
+      "role": "magic"
+    },
+    "armor_magic_common": {
+      "col": 0,
+      "row": 3,
+      "x": 0,
+      "y": 480,
+      "w": 160,
+      "h": 160,
+      "name_ko": "골목 로브 방어구 · 누더기 견습생 망토",
+      "tier": "common",
+      "group": "armor",
+      "role": "magic"
+    },
+    "armor_magic_rare": {
+      "col": 1,
+      "row": 3,
+      "x": 160,
+      "y": 480,
+      "w": 160,
+      "h": 160,
+      "name_ko": "동네 로브 방어구 · 푸른 별빛 로브",
+      "tier": "rare",
+      "group": "armor",
+      "role": "magic"
+    },
+    "armor_magic_epic": {
+      "col": 2,
+      "row": 3,
+      "x": 320,
+      "y": 480,
+      "w": 160,
+      "h": 160,
+      "name_ko": "대장 로브 방어구 · 자줏빛 대마도사 로브",
+      "tier": "epic",
+      "group": "armor",
+      "role": "magic"
+    },
+    "armor_magic_legend": {
+      "col": 3,
+      "row": 3,
+      "x": 480,
+      "y": 480,
+      "w": 160,
+      "h": 160,
+      "name_ko": "전설 로브 방어구 · 황금 천사룬 대예복",
+      "tier": "legend",
+      "group": "armor",
+      "role": "magic"
+    }
+  }
+}
