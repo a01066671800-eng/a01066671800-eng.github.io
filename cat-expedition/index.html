@@ -927,9 +927,11 @@ small{font-weight:600;}
 
 /* HP 바 · 이름 · 속성 뱃지 */
 .hu-plate{position:absolute; left:0; top:calc(var(--vh)*-1 - var(--u)*15); transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:calc(var(--u)*1.5); pointer-events:none; white-space:nowrap;}
-.hu-bar{position:relative; width:calc(var(--u)*56); height:calc(var(--u)*5.6); border-radius:99px; background:rgba(4,5,14,.86); border:1px solid rgba(0,0,0,.8); overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.09);}
-.hu.boss .hu-bar{width:calc(var(--u)*86); height:calc(var(--u)*6.8); border-color:rgba(255,200,90,.5);}
+.hu-bar{position:relative; width:calc(var(--u)*68); height:calc(var(--u)*10.5); border-radius:99px; background:rgba(4,5,14,.92); border:1px solid rgba(0,0,0,.85); overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.16);}
+.hu.boss .hu-bar{width:calc(var(--u)*104); height:calc(var(--u)*12.5); border-color:rgba(255,200,90,.65);}
 .hu-hp{display:block; height:100%; width:100%; border-radius:99px; transition:width .15s linear;}
+.hu-hptxt{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Pretendard',sans-serif; font-weight:800; font-size:calc(var(--u)*7.2); color:#fff; text-shadow:0 1px 1px #000, 0 0 3px #000; line-height:1; letter-spacing:-.02em; pointer-events:none; z-index:2;}
+.hu.boss .hu-hptxt{font-size:calc(var(--u)*8.2);}
 .hu.ally .hu-hp{background:linear-gradient(180deg,#9af5ae,#2fae5b);}
 .hu.enemy .hu-hp{background:linear-gradient(180deg,#ff9b8a,#d63b35);}
 .hu.boss .hu-hp{background:linear-gradient(180deg,#ffcf6b,#e0532f);}
@@ -5872,13 +5874,13 @@ function makeAllyEl(a){
     </div>
     <div class="hu-plate ally">
       <span class="hu-apt at-${a.attr}">${ATTR[a.attr].icon}</span>
-      <div class="hu-bar"><i class="hu-hp"></i><b class="hu-sh"></b></div>
+      <div class="hu-bar"><i class="hu-hp"></i><b class="hu-sh"></b><span class="hu-hptxt"></span></div>
       <span class="hu-name">${a.name}</span>
     </div>`;
   heroLayer.appendChild(el);
   const img = el.querySelector('.hu-img');
   const rec = { el, img, art, kind: 'ally', id: a.id, job: a.job, tier, vhPx: 0, x: 0, y: 0, head: { x: 0, y: 0 }, lastFlags: '', lastHp: -1, lastSh: -1, dead: false,
-    hpEl: el.querySelector('.hu-hp'), shEl: el.querySelector('.hu-sh'), nameEl: el.querySelector('.hu-name') };
+    hpEl: el.querySelector('.hu-hp'), hpTxt: el.querySelector('.hu-hptxt'), shEl: el.querySelector('.hu-sh'), nameEl: el.querySelector('.hu-name') };
   positionRec(rec, allyPos(a.job));
   el.classList.add('spawn');
   setTimeout(() => el.classList.remove('spawn'), 380);
@@ -5932,7 +5934,7 @@ function makeEnemyEl(e){
     <div class="hu-reticle"></div>
     <div class="hu-plate enemy">
       <span class="hu-apt at-${e.attr}">${ATTR[e.attr].icon}</span>
-      <div class="hu-bar"><i class="hu-hp"></i></div>
+      <div class="hu-bar"><i class="hu-hp"></i><span class="hu-hptxt"></span></div>
       <span class="hu-name">${e.name}${e.boss ? ' <em>BOSS</em>' : ''}</span>
     </div>
     ${e.boss ? `
@@ -5942,7 +5944,7 @@ function makeEnemyEl(e){
   const img = el.querySelector('.hu-img');
   const rec = { el, img, art, kind: 'enemy', id: e.id, boss: !!e.boss, type: e.type, x: 0, y: 0, head: { x: 0, y: 0 }, lastFlags: '', lastHp: -1, lastAttr: e.attr, dead: false,
     sheet: null, bobPhase: Math.random() * 6.28, lungeUntil: 0,
-    plate: el.querySelector('.hu-plate'), hp: el.querySelector('.hu-hp'), attrBadge: el.querySelector('.hu-apt'), name: el.querySelector('.hu-name'),
+    plate: el.querySelector('.hu-plate'), hp: el.querySelector('.hu-hp'), hpTxt: el.querySelector('.hu-hptxt'), attrBadge: el.querySelector('.hu-apt'), name: el.querySelector('.hu-name'),
     chargeBox: el.querySelector('.boss-charge'), chargeFill: el.querySelector('.bc-track i'), groggyBox: el.querySelector('.boss-groggy'), hitBox: el.querySelector('.hu-hit') };
   positionRec(rec, { x: SW * 0.7, y: groundY });
   el.classList.add('spawn');
@@ -6776,7 +6778,7 @@ function updateCmdLive(){
   const pips = '● '.repeat(a.energy).trim() + (a.energy < a.energyMax ? ' ' + '○ '.repeat(a.energyMax - a.energy).trim() : '');
   setTxt($('#cmdEnergy'), pips || '○ ○ ○');
   setW($('#cmdHpFill'), a.hpPct * 100);
-  setTxt($('#cmdHpTxt'), Math.round(a.hpPct * 100) + '%');
+  setTxt($('#cmdHpTxt'), fmtHpNum(a.hp) + '/' + fmtHpNum(a.maxHp));
   const canSkill = a.energy >= B.snap.skillCost && a.alive;
   const sb = $('#cmdSkill');
   if (sb.disabled === canSkill) sb.disabled = !canSkill;
@@ -6992,12 +6994,13 @@ function onAutoClick(){
 }
 
 /* ---------- 유닛 동기화 ---------- */
+function fmtHpNum(n){ n = Math.max(0, Math.round(n || 0)); return n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + 'K' : String(n); }
 function syncUnits(snap){
   for (const a of snap.allies){
     const rec = B.allyRefs.get(a.id); if (!rec) continue;
     const flags = (a.alive ? '' : 'ko') + (a.buff > 0 ? ' buff' : '') + (a.shield > 0 ? ' shielded' : '') + (a.stun > 0 ? ' stunned' : '');
     if (flags !== rec.lastFlags){ rec.el.classList.toggle('ko', !a.alive); rec.el.classList.toggle('buff', a.buff > 0); rec.el.classList.toggle('stunned', a.stun > 0); rec.lastFlags = flags; }
-    if (a.hp !== rec.lastHp){ rec.lastHp = a.hp; rec.hpEl.style.width = Math.max(0, Math.min(100, a.hpPct * 100)).toFixed(1) + '%'; }
+    if (a.hp !== rec.lastHp){ rec.lastHp = a.hp; rec.hpEl.style.width = Math.max(0, Math.min(100, a.hpPct * 100)).toFixed(1) + '%'; if (rec.hpTxt) rec.hpTxt.textContent = fmtHpNum(a.hp) + '/' + fmtHpNum(a.maxHp); }
     if (a.shield !== rec.lastSh){ rec.lastSh = a.shield; rec.shEl.style.width = Math.max(0, Math.min(100, a.shield / a.maxHp * 100)).toFixed(1) + '%'; }
   }
   for (const e of snap.enemies){
@@ -7012,7 +7015,7 @@ function syncUnits(snap){
       rec.el.classList.toggle('groggy', e.groggy > 0);
       rec.lastFlags = flags;
     }
-    if (e.hp !== rec.lastHp){ rec.lastHp = e.hp; rec.hp.style.width = Math.max(0, Math.min(100, e.hpPct * 100)).toFixed(1) + '%'; }
+    if (e.hp !== rec.lastHp){ rec.lastHp = e.hp; rec.hp.style.width = Math.max(0, Math.min(100, e.hpPct * 100)).toFixed(1) + '%'; if (rec.hpTxt) rec.hpTxt.textContent = fmtHpNum(e.hp) + '/' + fmtHpNum(e.maxHp); }
     if (e.boss){
       rec.chargeBox.classList.toggle('hidden', !e.charging);
       rec.chargeBox.classList.toggle('enraged', !!e.enraged);
