@@ -1,0 +1,423 @@
+{
+ "project": "〈길냥이 원정대: ATB〉 전설 9영웅 살아있는 idle 루프 (투명 애니메이션 WebP)",
+ "generated": "2027-01-01",
+ "spec": {
+  "width": 320,
+  "height": 320,
+  "mode": "RGBA",
+  "fps": 12,
+  "frames": 24,
+  "duration_ms": 2000,
+  "loop": 0
+ },
+ "anchor_convention": "anchor = [bbox 가로 중심 x, bbox 아래끝 y] (시범 1호·기존 ART_META 관례와 동일). feet_center = 아래끝 6행 무게중심",
+ "heroes": {
+  "cheese": {
+   "name": "치즈 전사",
+   "file": "webp/cheese_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    159.5,
+    290
+   ],
+   "feet_center": [
+    153.4,
+    289
+   ],
+   "visH": 209,
+   "visW": 281,
+   "bbox_union": [
+    19,
+    82,
+    299,
+    290
+   ],
+   "margins": {
+    "left": 19,
+    "right": 20,
+    "top": 82,
+    "bottom": 29
+   },
+   "bytes": 616120,
+   "quality": 90,
+   "seam_diff": 3.89,
+   "step_mean": 3.73,
+   "step_max": 4.55,
+   "source_bg": "green",
+   "bg_rgb": [
+    18.0,
+    173.0,
+    31.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    136,
+    191
+   ],
+   "loop_start_12fps": 68
+  },
+  "archer": {
+   "name": "고등어 궁수",
+   "file": "webp/archer_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    160.0,
+    290
+   ],
+   "feet_center": [
+    143.4,
+    289
+   ],
+   "visH": 226,
+   "visW": 310,
+   "bbox_union": [
+    5,
+    65,
+    314,
+    290
+   ],
+   "margins": {
+    "left": 5,
+    "right": 5,
+    "top": 65,
+    "bottom": 29
+   },
+   "bytes": 639066,
+   "quality": 74,
+   "seam_diff": 4.55,
+   "step_mean": 4.07,
+   "step_max": 4.74,
+   "source_bg": "magenta",
+   "bg_rgb": [
+    245.0,
+    82.0,
+    195.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    114,
+    169
+   ],
+   "loop_start_12fps": 57
+  },
+  "priest": {
+   "name": "삼색 사제",
+   "file": "webp/priest_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    158.5,
+    290
+   ],
+   "feet_center": [
+    140.8,
+    289
+   ],
+   "visH": 208,
+   "visW": 303,
+   "bbox_union": [
+    7,
+    83,
+    309,
+    290
+   ],
+   "margins": {
+    "left": 7,
+    "right": 10,
+    "top": 83,
+    "bottom": 29
+   },
+   "bytes": 648362,
+   "quality": 86,
+   "seam_diff": 6.2,
+   "step_mean": 5.65,
+   "step_max": 6.44,
+   "source_bg": "green",
+   "bg_rgb": [
+    22.0,
+    184.0,
+    46.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    4,
+    59
+   ],
+   "loop_start_12fps": 2
+  },
+  "mage": {
+   "name": "턱시도 마법사",
+   "file": "webp/mage_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    167.0,
+    290
+   ],
+   "feet_center": [
+    135.0,
+    289
+   ],
+   "visH": 277,
+   "visW": 296,
+   "bbox_union": [
+    19,
+    14,
+    314,
+    290
+   ],
+   "margins": {
+    "left": 19,
+    "right": 5,
+    "top": 14,
+    "bottom": 29
+   },
+   "bytes": 643722,
+   "quality": 74,
+   "seam_diff": 4.49,
+   "step_mean": 3.93,
+   "step_max": 5.07,
+   "source_bg": "green",
+   "bg_rgb": [
+    20.0,
+    195.0,
+    45.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    38,
+    93
+   ],
+   "loop_start_12fps": 19
+  },
+  "ninja": {
+   "name": "까망 닌자",
+   "file": "webp/ninja_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    159.5,
+    293
+   ],
+   "feet_center": [
+    142.4,
+    289
+   ],
+   "visH": 247,
+   "visW": 309,
+   "bbox_union": [
+    5,
+    47,
+    313,
+    293
+   ],
+   "margins": {
+    "left": 5,
+    "right": 6,
+    "top": 47,
+    "bottom": 26
+   },
+   "bytes": 642356,
+   "quality": 78,
+   "seam_diff": 5.21,
+   "step_mean": 3.99,
+   "step_max": 5.46,
+   "source_bg": "green",
+   "bg_rgb": [
+    27.0,
+    197.0,
+    49.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    48,
+    103
+   ],
+   "loop_start_12fps": 24
+  },
+  "paladin": {
+   "name": "호랑이 팔라딘",
+   "file": "webp/paladin_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    154.5,
+    289
+   ],
+   "feet_center": [
+    160.0,
+    289
+   ],
+   "visH": 223,
+   "visW": 299,
+   "bbox_union": [
+    5,
+    67,
+    303,
+    289
+   ],
+   "margins": {
+    "left": 5,
+    "right": 16,
+    "top": 67,
+    "bottom": 30
+   },
+   "bytes": 627932,
+   "quality": 78,
+   "seam_diff": 4.75,
+   "step_mean": 3.56,
+   "step_max": 5.06,
+   "source_bg": "green",
+   "bg_rgb": [
+    26.0,
+    198.0,
+    57.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    18,
+    73
+   ],
+   "loop_start_12fps": 9
+  },
+  "lancer": {
+   "name": "하양 풍술 창냥",
+   "file": "webp/lancer_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    160.0,
+    293
+   ],
+   "feet_center": [
+    181.8,
+    291
+   ],
+   "visH": 252,
+   "visW": 310,
+   "bbox_union": [
+    5,
+    42,
+    314,
+    293
+   ],
+   "margins": {
+    "left": 5,
+    "right": 5,
+    "top": 42,
+    "bottom": 26
+   },
+   "bytes": 708760,
+   "quality": 40,
+   "seam_diff": 5.06,
+   "step_mean": 4.48,
+   "step_max": 6.3,
+   "source_bg": "magenta",
+   "bg_rgb": [
+    241.0,
+    82.0,
+    198.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    16,
+    71
+   ],
+   "loop_start_12fps": 8
+  },
+  "voltmage": {
+   "name": "러시안블루 번개술사",
+   "file": "webp/voltmage_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    160.0,
+    293
+   ],
+   "feet_center": [
+    157.1,
+    289
+   ],
+   "visH": 252,
+   "visW": 282,
+   "bbox_union": [
+    19,
+    42,
+    300,
+    293
+   ],
+   "margins": {
+    "left": 19,
+    "right": 19,
+    "top": 42,
+    "bottom": 26
+   },
+   "bytes": 644164,
+   "quality": 44,
+   "seam_diff": 3.76,
+   "step_mean": 2.81,
+   "step_max": 4.21,
+   "source_bg": "green",
+   "bg_rgb": [
+    19.0,
+    175.0,
+    48.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    140,
+    195
+   ],
+   "loop_start_12fps": 70
+  },
+  "cow": {
+   "name": "젖소 격투냥",
+   "file": "webp/cow_t4_idle.webp",
+   "width": 320,
+   "height": 320,
+   "anchor": [
+    162.5,
+    290
+   ],
+   "feet_center": [
+    156.0,
+    289
+   ],
+   "visH": 169,
+   "visW": 285,
+   "bbox_union": [
+    20,
+    122,
+    304,
+    290
+   ],
+   "margins": {
+    "left": 20,
+    "right": 15,
+    "top": 122,
+    "bottom": 29
+   },
+   "bytes": 561712,
+   "quality": 92,
+   "seam_diff": 2.18,
+   "step_mean": 2.32,
+   "step_max": 2.86,
+   "source_bg": "green",
+   "bg_rgb": [
+    25.0,
+    194.0,
+    35.0
+   ],
+   "flip": false,
+   "loop_raw_frames": [
+    98,
+    153
+   ],
+   "loop_start_12fps": 49
+  }
+ },
+ "total_bytes": 5732194,
+ "total_mib": 5.467
+}
