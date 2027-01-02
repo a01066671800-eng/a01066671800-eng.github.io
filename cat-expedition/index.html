@@ -6743,8 +6743,19 @@ function renderRoster(){
     if (!j){
       slot.innerHTML = `<span class="pu-pad"></span><span class="pu-empty-txt">＋ 빈 발판</span>` + (slotPick === i ? `<span class="pu-ring"></span>` : '') + rowBtn;
     } else if (d){
+      const gTier = tierOfG(d.g.id);
+      const staticSrc = artFor(j, d.g.id);
+      let imgHtml = `<img class="pu-img" src="${staticSrc}" alt="" draggable="false">`;
+      if (gTier === 4 && IDLE_T4_META[j]){
+        if (IDLE_T4_STATUS[j] === 'ready'){
+          const fit = idleT4SlotFit(j, isFront ? 70 : 64, 4);   // CSS .punit.pu-t4 / .front.pu-t4 정지 높이와 동일 기준
+          imgHtml = `<img class="pu-img idle-t4" data-idle-job="${j}" data-static="${staticSrc}" src="assets/tiers/${j}_t4_idle.webp" alt="" draggable="false" style="height:calc(var(--u)*${fit.H.toFixed(1)});bottom:calc(var(--u)*${fit.bottom.toFixed(1)});left:calc(50% + calc(var(--u)*${fit.shift.toFixed(1)}))">`;
+        } else {
+          ensureIdleT4(j);
+        }
+      }
       slot.innerHTML = `<span class="pu-shadow"></span><span class="pu-pad"></span>${slotPick === i ? '<span class="pu-ring"></span>' : ''}
-        <img class="pu-img" src="${artFor(j, d.g.id)}" alt="" draggable="false">
+        ${imgHtml}
         <span class="pu-tag" title="${JOBS[j].name} ${ATTR[JOBS[j].attr].name} · Lv.${d.card.lv + d.g.lvBonus}">${JOB_SHORT2[j] || JOBS[j].name}<b>Lv.${d.card.lv + d.g.lvBonus}</b></span>
         <span class="pu-x" title="출전에서 빼기">×</span>${rowBtn}`;
     } else {
@@ -6777,6 +6788,9 @@ function renderRoster(){
   rowsEff.back.forEach(i => arena.appendChild(makeSlot(i, false, backIdx++, rowsEff.back.length)));
   rowsEff.front.forEach(i => arena.appendChild(makeSlot(i, true, frontIdx++, rowsEff.front.length)));
   form.appendChild(arena);
+  form.querySelectorAll('img.pu-img.idle-t4').forEach(img => {
+    img.addEventListener('error', () => idleT4ImgError(img));
+  });
   // 후보 영웅(벤치) — 드래그로 슬롯에 바로 배치 가능
   const bench = JOB_ORDER.filter(j => !team.includes(j));
   $('#benchNote').textContent = `${bench.length}명 · 탭 = 선택 발판에 배치`;
@@ -7223,18 +7237,139 @@ const HERO_BASE_VH = 92;                           // t1 기준 보이는 키(u)
 const JOB_VH_K = { cheese:1.0, ninja:1.0, archer:1.0, mage:1.02, priest:1.0, paladin:1.06, lancer:0.98, voltmage:1.0, cow:1.0 };
 const JOB_ICON = { cheese:'🛡️', ninja:'🗡️', archer:'🏹', mage:'❄️', priest:'💛', paladin:'🔨', lancer:'🌪️', voltmage:'⚡', cow:'🥊' };
 
+/* ------------------------------------------------------------
+   7-a. v4.4.1 — 전설(t4) 9영웅 살아있는 idle 루프
+   - 에셋: assets/tiers/{job}_t4_idle.webp (320×320 RGBA · 24f · 12fps · 2.0s · loop 0)
+   - meta.json 9종 값 내장: anchor=[bbox 가로 중심 x, bbox 아래끝 y], feet_center=[아래끝 6행 무게중심], visH, visW
+   - t4(전설)만 적용 · 비전설은 기존 정지 이미지 유지 · 로드 전/실패 시 정지 이미지로 자동 폴백
+------------------------------------------------------------ */
+const IDLE_T4_META = {
+  cheese:   { ax:159.5, ay:290, feetX:153.4, feetY:289, visH:209, visW:281 },
+  archer:   { ax:160.0, ay:290, feetX:143.4, feetY:289, visH:226, visW:310 },
+  priest:   { ax:158.5, ay:290, feetX:140.8, feetY:289, visH:208, visW:303 },
+  mage:     { ax:167.0, ay:290, feetX:135.0, feetY:289, visH:277, visW:296 },
+  ninja:    { ax:159.5, ay:293, feetX:142.4, feetY:289, visH:247, visW:309 },
+  paladin:  { ax:154.5, ay:289, feetX:160.0, feetY:289, visH:223, visW:299 },
+  lancer:   { ax:160.0, ay:293, feetX:181.8, feetY:291, visH:252, visW:310 },
+  voltmage: { ax:160.0, ay:293, feetX:157.1, feetY:289, visH:252, visW:282 },
+  cow:      { ax:162.5, ay:290, feetX:156.0, feetY:289, visH:169, visW:285 },
+};
+const IDLE_T4_JOBS = Object.keys(IDLE_T4_META);
+const IDLE_T4_CANVAS = 320;
+const IDLE_T4_REF_VH = 226;      // 9종 visH 중앙값 — 모든 전설이 같은 '보이는 키'가 되도록 기준
+const IDLE_T4_MAX_ZOOM = 1.25;   // bbox가 작은 영웅(cow 169)도 기준 대비 최대 1.25배까지만 확대
+const IDLE_T4_STATUS = {};       // job → 'loading' | 'ready' | 'error'
+let _idleT4Waiters = null;
+
+// visH 기준 보정: 보이는 키 = targetVh 가 되도록 W = targetVh * canvas / vh (정지 아트와 같은 정규화).
+// cow(visH 169)는 기준(226) 정규화 시 226/169≈1.34배 확대가 되므로 1.25배 상한(vhEff ≥ 180.8)을 둔다.
+function idleT4Meta(job){
+  const m = IDLE_T4_META[job]; if (!m) return null;
+  const vh = Math.max(m.visH, IDLE_T4_REF_VH / IDLE_T4_MAX_ZOOM);
+  return { m, vh, apparent: m.visH / vh };
+}
+function idleT4Status(job){ return IDLE_T4_STATUS[job] || 'idle'; }
+function ensureIdleT4(job, onReady){
+  if (!IDLE_T4_META[job]) return false;
+  const st = IDLE_T4_STATUS[job];
+  if (st === 'ready'){ if (onReady){ try { onReady(true); } catch(e){} } return true; }
+  if (st === 'error') return false;
+  if (onReady){
+    if (!_idleT4Waiters) _idleT4Waiters = {};
+    (_idleT4Waiters[job] = _idleT4Waiters[job] || []).push(onReady);
+  }
+  if (st === 'loading') return false;
+  IDLE_T4_STATUS[job] = 'loading';
+  const probe = new Image();
+  probe.onload = () => { IDLE_T4_STATUS[job] = probe.naturalWidth > 0 ? 'ready' : 'error'; flushIdleT4(job); };
+  probe.onerror = () => { IDLE_T4_STATUS[job] = 'error'; flushIdleT4(job); };
+  probe.src = `assets/tiers/${job}_t4_idle.webp`;
+  return false;
+}
+function flushIdleT4(job){
+  const list = (_idleT4Waiters && _idleT4Waiters[job]) || [];
+  if (_idleT4Waiters) delete _idleT4Waiters[job];
+  const ok = IDLE_T4_STATUS[job] === 'ready';
+  list.forEach(fn => { try { fn(ok); } catch(e){} });
+  if (ok){
+    try {
+      if (activeScreen === 'lobby') renderLobby();
+      else if (activeScreen === 'roster') renderRoster();
+    } catch(e){}
+  }
+}
+function idleT4Art(job, staticArt){
+  const im = idleT4Meta(job); if (!im) return staticArt;
+  return Object.assign({}, staticArt, {
+    src: `assets/tiers/${job}_t4_idle.webp`, canvas: IDLE_T4_CANVAS,
+    ax: im.m.ax, ay: im.m.ay, feetX: im.m.feetX, feetY: im.m.feetY, vh: im.vh,
+    idle: true, idleJob: job, idleVisH: im.m.visH, idleVisW: im.m.visW, fallback: staticArt,
+  });
+}
+// 슬롯(로비·디오라마)용: h = 정지 이미지 표시 높이(u), b = 정지 이미지 box bottom(u)
+function idleT4SlotFit(job, h, b){
+  const im = idleT4Meta(job); if (!im) return null;
+  const H = h * (IDLE_T4_REF_VH / im.vh);
+  const bottom = b + h * 0.05 - (IDLE_T4_CANVAS - im.m.ay) / IDLE_T4_CANVAS * H;  // 정지 아트 발 기준선(≈box bottom + 5% h) 유지
+  const shift = (IDLE_T4_CANVAS / 2 - im.m.ax) / IDLE_T4_CANVAS * H;               // anchor x(bbox 중심)를 슬롯 중심에
+  return { H, bottom, shift };
+}
+function wireIdleT4Rec(rec, art){
+  const img = rec.img;
+  if (img && img.getAttribute('src')) img.addEventListener('error', () => { if (rec.art && rec.art.idle) revertIdleT4Rec(rec); });
+  const pending = art && art.pendingIdle;
+  if (pending) ensureIdleT4(pending, ok => { if (ok) swapIdleT4Rec(rec, pending); });
+}
+function swapIdleT4Rec(rec, job){
+  if (!rec || !rec.el || !rec.el.isConnected || rec.dead) return;
+  const cur = rec.art;
+  if (!cur || cur.idle || !IDLE_T4_META[job]) return;
+  const idle = idleT4Art(job, cur);
+  rec.art = idle;
+  rec.el.classList.add('idle-t4');
+  if (rec.img && rec.img.getAttribute('src') !== idle.src) rec.img.src = idle.src;
+  positionRec(rec, { x: rec.x, y: rec.y });
+}
+function revertIdleT4Rec(rec){
+  const cur = rec.art; if (!cur || !cur.idle || !cur.fallback) return;
+  const base = cur.fallback;
+  if (cur.idleJob) IDLE_T4_STATUS[cur.idleJob] = 'error';
+  rec.art = base;
+  rec.el.classList.remove('idle-t4');
+  if (rec.img && rec.img.getAttribute('src') !== base.src) rec.img.src = base.src;
+  positionRec(rec, { x: rec.x, y: rec.y });
+}
+function idleT4ImgError(img){
+  const job = img && img.dataset ? img.dataset.idleJob : null;
+  if (job && IDLE_T4_META[job]) IDLE_T4_STATUS[job] = 'error';
+  const st = img && img.dataset ? img.dataset.static : null;
+  if (st && img.getAttribute('src') !== st) img.src = st;
+  try {
+    if (activeScreen === 'lobby') renderLobby();
+    else if (activeScreen === 'roster') renderRoster();
+  } catch(e){}
+}
+
 function heroArt(job, tier){
+  let base;
   const nt = ART_META.newtiers[job];
   if (nt){
     const m = nt[tier] || nt[1];
-    return { src: tierArt(job, tier), canvas: 512, ax: m.ax, ay: m.ay, vh: m.vh, tier };
-  }
-  if (tier >= 2){
+    base = { src: tierArt(job, tier), canvas: 512, ax: m.ax, ay: m.ay, vh: m.vh, tier };
+  } else if (tier >= 2){
     const m = ART_META.tiers[job][tier];
-    return { src: `assets/tiers/${job}_t${tier}.webp`, canvas: 512, ax: m.ax, ay: m.ay, vh: m.vh, tier };
+    base = { src: `assets/tiers/${job}_t${tier}.webp`, canvas: 512, ax: m.ax, ay: m.ay, vh: m.vh, tier };
+  } else {
+    const m = ART_META.t1[job];
+    base = { src: m.src, canvas: m.canvas, ax: m.ax, ay: m.ay, vh: m.vh, tier: 1 };
   }
-  const m = ART_META.t1[job];
-  return { src: m.src, canvas: m.canvas, ax: m.ax, ay: m.ay, vh: m.vh, tier: 1 };
+  // v4.4.1: 전설(t4)만 살아있는 idle 루프로 교체 — 준비 전/실패 시 base(정지) 사용
+  if (tier === 4 && IDLE_T4_META[job]){
+    if (IDLE_T4_STATUS[job] === 'ready') return idleT4Art(job, base);
+    ensureIdleT4(job);
+    return Object.assign({}, base, { pendingIdle: job });
+  }
+  return base;
 }
 // 현재 그 영웅이 입고 있는 등급(편성 장착 우선, 없으면 보유 최고) → 포트레이트/타임라인용
 function equippedGrade(job){
@@ -7328,6 +7463,7 @@ function makeAllyEl(a){
   const rec = { el, img, art, kind: 'ally', id: a.id, job: a.job, tier, vhPx: 0, x: 0, y: 0, head: { x: 0, y: 0 }, lastFlags: '', lastHp: -1, lastSh: -1, dead: false,
     hpEl: el.querySelector('.hu-hp'), hpTxt: el.querySelector('.hu-hptxt'), shEl: el.querySelector('.hu-sh'), nameEl: el.querySelector('.hu-name') };
   positionRec(rec, allyPos(a.job));
+  wireIdleT4Rec(rec, art);
   el.classList.add('spawn');
   setTimeout(() => el.classList.remove('spawn'), 380);
   return rec;
@@ -7362,6 +7498,10 @@ function positionRec(rec, p){
   rec.img.style.top = (-art.ay / art.canvas * W).toFixed(1) + 'px';
   rec.el.style.setProperty('--vh', targetVh.toFixed(1) + 'px');
   rec.el.style.setProperty('--vw', (art.visW ? art.visW * U : targetVh * 0.8).toFixed(1) + 'px');
+  // v4.4.1: idle 루프는 anchor(발 아래끝)를 지면에, 그림자는 feet_center 아래로
+  rec.el.classList.toggle('idle-t4', !!art.idle);
+  if (rec.shadowEl === undefined) rec.shadowEl = rec.el.querySelector('.hu-shadow');
+  if (rec.shadowEl) rec.shadowEl.style.left = art.idle ? ((art.feetX - art.ax) / art.canvas * W).toFixed(1) + 'px' : '';
   rec.head = { x: p.x, y: p.y - targetVh - 10 * U };
 }
 function makeEnemyEl(e){
@@ -7395,6 +7535,7 @@ function makeEnemyEl(e){
     plate: el.querySelector('.hu-plate'), hp: el.querySelector('.hu-hp'), hpTxt: el.querySelector('.hu-hptxt'), attrBadge: el.querySelector('.hu-apt'), name: el.querySelector('.hu-name'),
     chargeBox: el.querySelector('.boss-charge'), chargeFill: el.querySelector('.bc-track i'), groggyBox: el.querySelector('.boss-groggy'), hitBox: el.querySelector('.hu-hit') };
   positionRec(rec, { x: SW * 0.7, y: groundY });
+  wireIdleT4Rec(rec, art);
   el.classList.add('spawn');
   setTimeout(() => el.classList.remove('spawn'), 380);
   el.addEventListener('click', ev => { ev.stopPropagation(); onEnemyClick(e.id); });
@@ -11776,9 +11917,11 @@ function refreshOpponents(){ const v = v42().arena; v.refreshN = (Number(v.refre
 function arenaTicketsLeft(){ return Math.max(0, ARENA_DAILY_TICKETS - (Number(ensureArena().ticketsUsed) || 0)); }
 function resetArenaTickets(){ const v = ensureArena(); v.ticketsUsed = 0; saveV42(); if (activeScreen === 'arena') renderArena(); toast('🧪 결투장 도전권 +5 충전!', 1500); return arenaTicketsLeft(); }
 function arenaEnemyArtFor(job, tier){
-  const a = heroArt(job, tier);
   const visH = 92 * TIER_TU[tier] * (JOB_VH_K[job] || 1);
-  return { src: a.src, canvas: a.canvas, ax: a.ax, ay: a.ay, vh: a.vh, visH, visW: visH * 0.8 };
+  const a = heroArt(job, tier);
+  const out = Object.assign({}, a, { visH, visW: visH * 0.8 });
+  if (a.idle && a.fallback) out.fallback = Object.assign({}, a.fallback, { visH, visW: visH * 0.8 });
+  return out;
 }
 function startArenaBattle(idx){
   const v = ensureArena(); const opp = v.opponents[idx]; if (!opp) return { ok:false, reason:'noopp' };
@@ -12016,10 +12159,20 @@ function renderLobby(){
     const lay = slotsByN[Math.min(5, Math.max(1, n))] || slotsByN[5];
     sq.innerHTML = ordered.slice(0, 5).map((j, i) => {
       const d = deployedFor(j); const slot = lay[i] || lay[0];
-      const src = d ? artFor(j, d.g.id) : artFor(j, 't1');
+      const staticSrc = d ? artFor(j, d.g.id) : artFor(j, 't1');
       const delay = (i * 0.28).toFixed(2);
-      return `<img class="lb-cat${slot.lead ? ' lead' : ''}" src="${src}" alt="${JOBS[j].name}" draggable="false" style="left:${slot.x}%;bottom:calc(var(--u)*${slot.b});height:calc(var(--u)*${slot.h});z-index:${slot.z};animation-delay:${delay}s">`;
+      if (d && tierOfG(d.g.id) === 4 && IDLE_T4_META[j]){
+        if (IDLE_T4_STATUS[j] === 'ready'){
+          const fit = idleT4SlotFit(j, slot.h, slot.b);
+          return `<img class="lb-cat idle-t4${slot.lead ? ' lead' : ''}" data-idle-job="${j}" data-static="${staticSrc}" src="assets/tiers/${j}_t4_idle.webp" alt="${JOBS[j].name}" draggable="false" style="left:calc(${slot.x}% + calc(var(--u)*${fit.shift.toFixed(1)}));bottom:calc(var(--u)*${fit.bottom.toFixed(1)});height:calc(var(--u)*${fit.H.toFixed(1)});z-index:${slot.z};animation-delay:${delay}s">`;
+        }
+        ensureIdleT4(j);
+      }
+      return `<img class="lb-cat${slot.lead ? ' lead' : ''}" src="${staticSrc}" alt="${JOBS[j].name}" draggable="false" style="left:${slot.x}%;bottom:calc(var(--u)*${slot.b});height:calc(var(--u)*${slot.h});z-index:${slot.z};animation-delay:${delay}s">`;
     }).join('');
+    sq.querySelectorAll('img.lb-cat.idle-t4').forEach(img => {
+      img.addEventListener('error', () => idleT4ImgError(img));
+    });
   }
   const img = $('#lobbyHeroImg');
   if (rep){
@@ -12661,7 +12814,20 @@ const V44_QA = {
 };
 window.__atb.v42 = V42_QA;
 window.__atb.v43 = V43_QA;
+/* v4.4.1 QA hooks — 전설(t4) 9영웅 idle 루프 연결 */
+const T4IDLE_QA = {
+  meta(){ return { canvas: IDLE_T4_CANVAS, refVh: IDLE_T4_REF_VH, maxZoom: IDLE_T4_MAX_ZOOM, jobs: IDLE_T4_JOBS.map(j => { const im = idleT4Meta(j); return { job: j, ax: im.m.ax, ay: im.m.ay, feetX: im.m.feetX, feetY: im.m.feetY, visH: im.m.visH, visW: im.m.visW, vhEff: +im.vh.toFixed(2), apparent: +im.apparent.toFixed(3), status: idleT4Status(j) }; }) }; },
+  status(){ const o = {}; IDLE_T4_JOBS.forEach(j => { o[j] = idleT4Status(j); }); return o; },
+  setStatus(job, st){ if (!IDLE_T4_META[job]) return false; IDLE_T4_STATUS[job] = st || 'idle'; if (st === 'ready' || st === 'error') flushIdleT4(job); return true; },
+  art(job, tier){ const a = heroArt(job, tier); return { src: a.src, canvas: a.canvas, ax: a.ax, ay: a.ay, vh: a.vh, tier: a.tier, idle: !!a.idle, pendingIdle: a.pendingIdle || null, fallbackSrc: a.fallback ? a.fallback.src : null, visH: a.visH || null, visW: a.visW || null }; },
+  fit(job, h, b){ const f = idleT4SlotFit(job, h, b); return f ? { H: +f.H.toFixed(2), bottom: +f.bottom.toFixed(2), shift: +f.shift.toFixed(2) } : null; },
+  allies(){ return Array.from(document.querySelectorAll('#heroLayer .hu.ally')).map(el => { const img = el.querySelector('.hu-img'); const ir = img ? img.getBoundingClientRect() : null; const er = el.getBoundingClientRect(); const sh = el.querySelector('.hu-shadow'); return { job: el.dataset.job, tier: +el.dataset.tier, cls: el.className, src: img ? img.getAttribute('src') : null, nw: img ? img.naturalWidth : 0, nh: img ? img.naturalHeight : 0, idle: el.classList.contains('idle-t4'), imgRect: ir ? [Math.round(ir.left), Math.round(ir.top), Math.round(ir.right), Math.round(ir.bottom)] : null, imgStyle: img ? { width: img.style.width, left: img.style.left, top: img.style.top } : null, pos: [parseFloat(el.style.left), parseFloat(el.style.top)], anchorPt: [Math.round(er.left), Math.round(er.top)], shadowLeft: sh ? sh.style.left : null, vh: el.style.getPropertyValue('--vh') }; }); },
+  enemies(){ return Array.from(document.querySelectorAll('#enemyLayer .hu.enemy')).map(el => { const img = el.querySelector('.hu-img'); const ir = img ? img.getBoundingClientRect() : null; return { type: el.dataset.type, cls: el.className, src: img ? img.getAttribute('src') : null, nw: img ? img.naturalWidth : 0, idle: el.classList.contains('idle-t4'), imgRect: ir ? [Math.round(ir.left), Math.round(ir.top), Math.round(ir.right), Math.round(ir.bottom)] : null, vh: el.style.getPropertyValue('--vh') }; }); },
+  lobbyCats(){ return Array.from(document.querySelectorAll('#lobbySquad .lb-cat')).map(el => { const r = el.getBoundingClientRect(); return { job: el.getAttribute('alt'), cls: el.className, src: el.getAttribute('src'), nw: el.naturalWidth, nh: el.naturalHeight, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], style: { left: el.style.left, bottom: el.style.bottom, height: el.style.height } }; }); },
+  diorama(){ return Array.from(document.querySelectorAll('#formation .pslot .pu-img')).map(el => { const r = el.getBoundingClientRect(); const slot = el.closest('.pslot'); return { slot: +slot.dataset.slot, job: slot.dataset.job, row: slot.dataset.row, cls: el.className, src: el.getAttribute('src'), nw: el.naturalWidth, nh: el.naturalHeight, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], style: { height: el.style.height, bottom: el.style.bottom, left: el.style.left } }; }); },
+};
 window.__atb.v44 = V44_QA;
+window.__atb.t4idle = T4IDLE_QA;
 init();
 })();
 
