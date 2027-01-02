@@ -552,7 +552,8 @@ small{font-weight:600;}
 .win-btns{position:relative; display:flex; justify-content:center; gap:calc(var(--u)*6); margin-top:calc(var(--u)*14);}
 .win-btns .btn-gold, .win-btns .btn-ghost, .win-btns .btn-gold2{height:calc(var(--u)*33); font-size:calc(var(--u)*12); padding:0 calc(var(--u)*12);}
 .win-btns + .win-btns{ margin-top:calc(var(--u)*7); flex-wrap:wrap; }
-.win-btns #btnWinMap{ min-width:calc(var(--u)*236); height:calc(var(--u)*36); font-size:calc(var(--u)*13.5); }
+.win-btns #btnWinLobby{ min-width:calc(var(--u)*210); height:calc(var(--u)*38); font-size:calc(var(--u)*14); }
+.win-btns #btnWinMap{ min-width:auto; height:calc(var(--u)*32); font-size:calc(var(--u)*11.5); padding:0 calc(var(--u)*13); }
 .win-btns.win-btns-sub .btn-ghost, .win-btns.win-btns-sub .btn-gold2{ height:calc(var(--u)*28); font-size:calc(var(--u)*10.2); padding:0 calc(var(--u)*9); }
 
 /* ---------- GATHER PLAY ---------- */
@@ -6407,7 +6408,7 @@ function renderGachaCounts(){
   // 장비 상자 버튼 문구(1회/10연)
   const nEq = (typeof eqPullCount !== 'undefined' ? eqPullCount : 1) >= 10 ? 10 : 1;
   const bn = $('#eqNormalBtn'), bg = $('#eqGoldBtn');
-  if (bn) bn.textContent = nEq === 10 ? '10연 열기 · 4,500G' : '1회 열기 · 500멸치';
+  if (bn) bn.textContent = nEq === 10 ? '10연 열기 · 멸치 4,500' : '1회 열기 · 멸치 500';
   if (bg) bg.textContent = nEq === 10 ? '10연 열기 · 발도장 90' : '1회 열기 · 발도장 10';
   const nEl = $('#eqNormalCost'), gEl = $('#eqGoldCost');
   if (nEl) nEl.textContent = nEq === 10 ? '10연 4,500멸치' : '1회 500멸치';
@@ -12150,11 +12151,11 @@ function renderLobby(){
     if (!ordered.length && rep) ordered.push(rep.job);
     const n = ordered.length;
     const slotsByN = {
-      1: [{x:50, b:4, h:172, z:5, lead:true}],
-      2: [{x:36, b:8, h:148, z:4, lead:true},{x:66, b:10, h:142, z:3}],
-      3: [{x:50, b:2, h:154, z:5, lead:true},{x:24, b:14, h:128, z:3},{x:76, b:14, h:128, z:3}],
-      4: [{x:50, b:2, h:148, z:5, lead:true},{x:22, b:12, h:124, z:3},{x:78, b:12, h:124, z:3},{x:36, b:28, h:112, z:2}],
-      5: [{x:50, b:0, h:142, z:6, lead:true},{x:25, b:8, h:122, z:4},{x:75, b:8, h:122, z:4},{x:14, b:28, h:106, z:2},{x:86, b:28, h:106, z:2}],
+      1: [{x:50, b:2, h:230, z:5, lead:true}],
+      2: [{x:35, b:4, h:196, z:4, lead:true},{x:67, b:6, h:188, z:3}],
+      3: [{x:50, b:0, h:205, z:5, lead:true},{x:22, b:10, h:172, z:3},{x:78, b:10, h:172, z:3}],
+      4: [{x:50, b:0, h:198, z:5, lead:true},{x:21, b:8, h:168, z:3},{x:79, b:8, h:168, z:3},{x:36, b:22, h:150, z:2}],
+      5: [{x:50, b:-2, h:190, z:6, lead:true},{x:24, b:6, h:164, z:4},{x:76, b:6, h:164, z:4},{x:12, b:22, h:144, z:2},{x:88, b:22, h:144, z:2}],
     };
     const lay = slotsByN[Math.min(5, Math.max(1, n))] || slotsByN[5];
     sq.innerHTML = ordered.slice(0, 5).map((j, i) => {
