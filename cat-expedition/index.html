@@ -6332,7 +6332,7 @@ function playKnead(info){
   const danger = Number(info.dropPct) > 0;   // v4.5: 붉은 균열·하락 경고는 +20강 도전(현재 +19→+20)에만
   updateKneadPity(Number(info.pityBefore) || 0);
   const resTitle = $('#knResTitle'); if (resTitle) resTitle.textContent = '제련 중…';
-  $('#knSub').textContent = `+${info.to} / +${info.cap || ENH_MAX} 제련 중… (성공 ${info.rate}%${danger ? ` · ⚠️ 실패 시 하락 ${info.dropPct}%` : ''})`;
+  $('#knSub').textContent = `+${info.to}강 도전 중… (성공 ${info.rate}%${danger ? ` · ⚠️ 실패 시 하락 ${info.dropPct}%` : ''})`;
   const shards = $('#knShards'); if (shards) shards.innerHTML = '';   // v4.1: 파괴·유리 파편 연출 삭제 (실패 시 -1강 하락 흔들림으로 대체)
   if (danger) ov.classList.add('kn-danger');
   ov.classList.add('kn-phase-1');
@@ -6395,11 +6395,11 @@ function revealKneadResult(skipped){
   const title = $('#knResTitle'), sub = $('#knResSub');
   if (info.outcome === 'great'){
     title.textContent = '🎉 대성공! +2강!';
-    sub.textContent = `+${info.from} → +${info.after} / +${info.cap || ENH_MAX} · +2강 대성공! ${info.name}`;
+    sub.textContent = `+${info.from} → +${info.after}강 · +2강 대성공! ${info.name}`;
     try { SFX.kneadGreat(); } catch(e){} vibe(HAPTIC.enhGreat);
   } else if (info.outcome === 'success'){
     title.textContent = '제련 성공!';
-    sub.textContent = `+${info.from} → +${info.after} / +${info.cap || ENH_MAX}  ${info.name}`;
+    sub.textContent = `+${info.from} → +${info.after}강 · ${info.name}`;
     try { SFX.kneadWin(); } catch(e){} vibe(HAPTIC.enhOk);
   } else if (info.outcome === 'fail'){
     title.textContent = '제련 실패… 유지';
