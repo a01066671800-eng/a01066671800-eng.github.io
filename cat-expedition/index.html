@@ -954,6 +954,48 @@ small{font-weight:600;}
 .hu-spark i:nth-child(3){--sx:-0.14; --d:0.7s;}
 .hu-spark i:nth-child(4){--sx:0.5; --d:1.05s;}
 
+/* ---------- v4.6.5 — 착용 장비 부위별 고강화 오라 (⚔️무기 / 🛡️갑옷 / 🔔방울) · 3부위 +20 풀오라 ---------- */
+.hu-enh{position:absolute; left:0; top:0; pointer-events:none;}
+/* 🛡️ 갑옷: 발밑 보호막 링 (단단한 방패진) */
+.hu-enh-a{transform:translate(-50%,-50%); border-radius:50%;}
+.hu-enh-a::before{content:''; position:absolute; inset:17%; border-radius:50%; border:inherit; opacity:.72;}
+.hu-enh-a10{width:calc(var(--vh)*.9); height:calc(var(--vh)*.27); border:calc(var(--u)*2.1) solid rgba(112,196,255,.9); box-shadow:0 0 calc(var(--u)*10) rgba(80,170,255,.8), inset 0 0 calc(var(--u)*8) rgba(150,215,255,.42); background:radial-gradient(closest-side, rgba(80,170,255,.26), transparent 78%); animation:huEnhArmor 1.2s ease-in-out infinite;}
+.hu-enh-a15{width:calc(var(--vh)*.99); height:calc(var(--vh)*.3); border:calc(var(--u)*2.6) solid rgba(198,142,255,.95); box-shadow:0 0 calc(var(--u)*13) rgba(165,100,255,.9), inset 0 0 calc(var(--u)*10) rgba(220,180,255,.48); background:radial-gradient(closest-side, rgba(170,105,255,.3), transparent 78%); animation:huEnhArmor .95s ease-in-out infinite;}
+.hu-enh-a20{width:calc(var(--vh)*1.08); height:calc(var(--vh)*.34); border:calc(var(--u)*3) solid rgba(255,214,110,.98); box-shadow:0 0 calc(var(--u)*16) rgba(255,190,70,.95), 0 0 calc(var(--u)*6) rgba(255,240,180,.9), inset 0 0 calc(var(--u)*12) rgba(255,225,140,.52); background:radial-gradient(closest-side, rgba(255,200,90,.36), rgba(255,170,50,.14) 52%, transparent 78%); animation:huEnhArmor .8s ease-in-out infinite;}
+.hu-enh-a20::before{border:calc(var(--u)*1.5) solid rgba(255,236,170,.9); transform:scaleY(1.28); box-shadow:0 0 calc(var(--u)*6) rgba(255,210,100,.8);}
+@keyframes huEnhArmor{0%,100%{filter:brightness(.9);}50%{filter:brightness(1.28);}}
+/* ⚔️ 무기: 상체/무기 측 광채 + 스파크 펄스 */
+.hu-enh-w{left:calc(var(--vh)*.18); top:calc(var(--vh)*-.56); width:calc(var(--vh)*.92); height:calc(var(--vh)*.92); transform:translate(-50%,-50%); border-radius:50%; mix-blend-mode:screen;}
+.hu-enh-w10{background:radial-gradient(closest-side, rgba(130,205,255,.5), rgba(90,160,255,.18) 46%, transparent 72%); animation:huEnhWeapon 1.15s ease-in-out infinite;}
+.hu-enh-w15{background:radial-gradient(closest-side, rgba(205,150,255,.56), rgba(170,100,255,.22) 46%, transparent 72%); animation:huEnhWeapon .95s ease-in-out infinite;}
+.hu-enh-w20{background:radial-gradient(closest-side, rgba(255,236,160,.85), rgba(255,180,60,.34) 46%, transparent 72%); animation:huEnhWeapon .75s ease-in-out infinite;}
+.hu-enh-w::before, .hu-enh-w::after{content:''; position:absolute; left:50%; top:50%; width:calc(var(--vh)*.34); height:calc(var(--vh)*.34); margin:calc(var(--vh)*-.17) 0 0 calc(var(--vh)*-.17); background:radial-gradient(circle at 50% 45%, #fffbe0 0%, #ffe07a 42%, rgba(255,190,60,0) 72%); clip-path:polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity:.8; animation:huEnhSpark 1.5s ease-in-out infinite;}
+.hu-enh-w::after{animation-delay:.65s; margin-left:calc(var(--vh)*-.06);}
+.hu-enh-w20::before, .hu-enh-w20::after{width:calc(var(--vh)*.5); height:calc(var(--vh)*.5); margin:calc(var(--vh)*-.25) 0 0 calc(var(--vh)*-.25); clip-path:polygon(50% 0, 62% 42%, 100% 54%, 62% 64%, 50% 100%, 38% 64%, 0 54%, 38% 42%);}
+.hu-enh-w20::before{left:88%; top:42%;}
+.hu-enh-w20::after{left:14%; top:66%; animation-delay:.5s;}
+@keyframes huEnhWeapon{0%,100%{opacity:.72; transform:translate(-50%,-50%) scale(.94);}50%{opacity:1; transform:translate(-50%,-50%) scale(1.08);}}
+@keyframes huEnhSpark{0%,100%{opacity:.22; transform:scale(.72) rotate(0deg);}50%{opacity:1; transform:scale(1.18) rotate(24deg);}}
+/* 🔔 방울: 공전하는 빛방울/후광 궤도 */
+.hu-enh-b{left:0; top:calc(var(--vh)*-.52); width:calc(var(--vh)*1.08); height:calc(var(--vh)*1.08); transform:translate(-50%,-50%); border-radius:50%; animation:huEnhOrbit 6s linear infinite;}
+.hu-enh-b::before{content:''; position:absolute; inset:-4%; border-radius:50%; background:radial-gradient(closest-side, rgba(120,200,255,.24), transparent 76%);}
+.hu-enh-b i{position:absolute; left:50%; top:0; width:calc(var(--vh)*.13); height:calc(var(--vh)*.13); margin-left:calc(var(--vh)*-.065); border-radius:50%; background:radial-gradient(circle at 42% 36%, #fff, #bfe6ff 45%, rgba(110,190,255,0) 78%); box-shadow:0 0 calc(var(--u)*8) rgba(120,200,255,.95);}
+.hu-enh-b i:nth-child(2){top:auto; bottom:0; margin-left:calc(var(--vh)*-.065);}
+.hu-enh-b i:nth-child(3){top:50%; left:0; margin:calc(var(--vh)*-.065) 0 0 0;}
+.hu-enh-b15{animation-duration:5s;}
+.hu-enh-b15::before{background:radial-gradient(closest-side, rgba(190,130,255,.3), transparent 76%);}
+.hu-enh-b15 i{background:radial-gradient(circle at 42% 36%, #fff, #d9b6ff 45%, rgba(160,100,255,0) 78%); box-shadow:0 0 calc(var(--u)*9) rgba(180,120,255,.95);}
+.hu-enh-b20{animation-duration:4.2s;}
+.hu-enh-b20::before{background:radial-gradient(closest-side, rgba(255,216,120,.4), rgba(255,180,60,.16) 48%, transparent 76%);}
+.hu-enh-b20 i{width:calc(var(--vh)*.16); height:calc(var(--vh)*.16); margin-left:calc(var(--vh)*-.08); background:radial-gradient(circle at 42% 36%, #fffbe6, #ffd35c 46%, rgba(255,170,40,0) 78%); box-shadow:0 0 calc(var(--u)*11) rgba(255,200,80,.98);}
+.hu-enh-b20 i:nth-child(3){margin:calc(var(--vh)*-.08) 0 0 0;}
+@keyframes huEnhOrbit{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+/* 3부위 모두 +20 — 풀오라 */
+.hu-enh-full{left:0; top:calc(var(--vh)*-.52); width:calc(var(--vh)*1.46); height:calc(var(--vh)*1.46); transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(255,226,140,.32), rgba(255,190,70,.13) 48%, transparent 74%); mix-blend-mode:screen; animation:huEnhFull 1.6s ease-in-out infinite;}
+@keyframes huEnhFull{0%,100%{opacity:.5;}50%{opacity:1;}}
+.hu.ally.enh-full20 .hu-img{filter:drop-shadow(0 0 calc(var(--u)*8) rgba(255,214,110,.9)) drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(0,0,0,.5));}
+.hu.ally.ko .hu-enh{display:none;}
+
 /* ---------- 3속성 미니 범례 ---------- */
 #attrLegend{position:absolute; left:calc(var(--u)*10); top:calc(var(--u)*36); z-index:8; display:flex; align-items:center; gap:calc(var(--u)*3); height:calc(var(--u)*20); padding:0 calc(var(--u)*8); border-radius:999px; background:rgba(10,8,22,.74); border:1px solid rgba(255,255,255,.14); font-size:calc(var(--u)*8.8); font-weight:800; color:#e9e4f5; pointer-events:none; box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.4); white-space:nowrap;}
 #attrLegend .al-gt{font-style:normal; color:#ffd15c; font-size:calc(var(--u)*10); margin:0 calc(var(--u)*.5);}
@@ -1171,6 +1213,9 @@ small{font-weight:600;}
 .cmd-who b{font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*13); color:#fff; line-height:1.05; white-space:nowrap;}
 .cmd-meta{display:flex; align-items:center; gap:calc(var(--u)*5); font-size:calc(var(--u)*8.6); color:var(--muted); white-space:nowrap;}
 .cmd-meta i{font-style:normal;}
+/* v4.6.5 — 등급 스킬 배율은 별도 줄로 분리 (HP 텍스트와 겹침 방지) */
+.cmd-skillmult{font-size:calc(var(--u)*8); font-weight:800; color:#ffd98a; line-height:1.05; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.cmd-skillmult:empty{display:none;}
 .cmd-en{font-family:'Jua',sans-serif; font-size:calc(var(--u)*10); color:#ffd75e; letter-spacing:.06em;}
 .cmd-hp{display:flex; flex-direction:column; align-items:flex-end; gap:calc(var(--u)*1.5); flex-shrink:0;}
 .cmd-hp-track{width:calc(var(--u)*56); height:calc(var(--u)*6); border-radius:99px; background:rgba(4,5,14,.86); border:1px solid rgba(0,0,0,.8); overflow:hidden;}
@@ -1351,9 +1396,10 @@ small{font-weight:600;}
 @keyframes cmdBarIn{0%{opacity:0;}100%{opacity:1; transform:none;}}
 #cmdPanel .cmd-head{display:flex; align-items:center; gap:calc(var(--u)*5); flex-shrink:0;}
 #cmdPanel .cmd-port{width:calc(var(--u)*38); height:calc(var(--u)*38);}
-#cmdPanel .cmd-who{width:calc(var(--u)*96); flex:0 0 auto;}
-#cmdPanel .cmd-who b{font-size:calc(var(--u)*11.4);}
+#cmdPanel .cmd-who{width:calc(var(--u)*118); flex:0 0 auto; min-width:0;}
+#cmdPanel .cmd-who b{font-size:calc(var(--u)*11.4); overflow:hidden; text-overflow:ellipsis;}
 #cmdPanel .cmd-meta{font-size:calc(var(--u)*8); gap:calc(var(--u)*3.5);}
+#cmdPanel .cmd-skillmult{font-size:calc(var(--u)*8);}
 #cmdPanel .cmd-hp{gap:calc(var(--u)*1);}
 #cmdPanel .cmd-hp-track{width:calc(var(--u)*44);}
 #cmdPanel .cmd-btns{display:flex; flex-direction:row; gap:calc(var(--u)*5); flex:1 1 auto; min-width:0;}
@@ -1804,7 +1850,7 @@ small{font-weight:600;}
 .cmd-btn.act-skill2{border-color:rgba(120,220,255,.6); background:linear-gradient(180deg, rgba(22,56,76,.95), rgba(10,24,36,.96));}
 #cmdPanel .cmd-btns{gap:calc(var(--u)*4);}
 #cmdPanel .cmd-btn{padding:0 calc(var(--u)*13) 0 calc(var(--u)*5); gap:calc(var(--u)*3);}
-#cmdPanel .cmd-who{width:calc(var(--u)*86);}
+#cmdPanel .cmd-who{width:calc(var(--u)*118);}
 #cmdPanel .cmd-hint{flex:0 0 calc(var(--u)*76); width:calc(var(--u)*76);}
 #cmdPanel .cmd-btn .cb-key{right:calc(var(--u)*2);}
 
@@ -1933,9 +1979,12 @@ small{font-weight:600;}
 /* 꾹꾹이의 흔적 배지 */
 .kn-pity{font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.5); color:#ffe9a6; padding:calc(var(--u)*2.5) calc(var(--u)*10); border-radius:999px; background:rgba(46,30,8,.78); border:1px solid rgba(255,214,110,.65); box-shadow:0 0 calc(var(--u)*10) rgba(255,190,70,.28); white-space:nowrap; line-height:1.15;}
 .kn-pity.hidden{display:none;}
+/* v4.6.5 — 제련 결과 +10/+15/+20 돌파 보너스 배지 */
+.kn-break{font-family:'Jua',sans-serif; font-size:calc(var(--u)*13.5); color:#fff2b8; padding:calc(var(--u)*2.5) calc(var(--u)*12); border-radius:999px; background:linear-gradient(180deg, rgba(86,54,10,.88), rgba(46,28,6,.88)); border:1px solid rgba(255,214,110,.75); box-shadow:0 0 calc(var(--u)*12) rgba(255,190,70,.35); white-space:nowrap; line-height:1.15;}
+.kn-break.hidden{display:none;}
 .gd-pity-line{display:flex; align-items:center; gap:calc(var(--u)*4);}
 .pity-badge{display:inline-flex; align-items:center; font-family:'Jua',sans-serif; font-size:calc(var(--u)*9.6); color:#ffe9a6; padding:calc(var(--u)*1) calc(var(--u)*6); border-radius:999px; background:rgba(46,30,8,.78); border:1px solid rgba(255,214,110,.6); white-space:nowrap; line-height:1.2;}
-.gitem .gi-pity{position:absolute; left:calc(var(--u)*2); bottom:calc(var(--u)*10); font-family:'Jua',sans-serif; font-size:calc(var(--u)*7.4); color:#ffe9a6; background:rgba(30,18,4,.86); border:1px solid rgba(255,214,110,.55); border-radius:99px; padding:0 calc(var(--u)*3.4); line-height:calc(var(--u)*10); white-space:nowrap; z-index:4;}
+.gitem .gi-pity{position:absolute; left:calc(var(--u)*2.5); bottom:calc(var(--u)*13.5); font-family:'Jua',sans-serif; font-size:calc(var(--u)*7.2); color:#ffe9a6; background:rgba(30,18,4,.86); border:1px solid rgba(255,214,110,.55); border-radius:99px; padding:0 calc(var(--u)*3.2); line-height:calc(var(--u)*10); white-space:nowrap; z-index:4;}
 .gs-info small .gs-pity{color:#ffe9a6; font-weight:800;}
 
 /* ---------- v4.5 고강화 테두리 오라 (+10~+14 파랑 · +15~+19 보라 번개 · +20 황금 불꽃) ---------- */
@@ -1955,54 +2004,69 @@ small{font-weight:600;}
 @keyframes enhFlame{0%{opacity:.55; transform:scaleY(.96);}100%{opacity:1; transform:scaleY(1.04);}}
 
 /* ---------- 🎒 장비 관리 모달 ---------- */
-.gear-box{width:calc(var(--u)*780); height:calc(var(--u)*336); padding:calc(var(--u)*10) calc(var(--u)*12); display:flex; flex-direction:column; gap:calc(var(--u)*5);}
-.gear-head{display:flex; align-items:center; gap:calc(var(--u)*10); flex-shrink:0;}
-.gear-head h3{font-size:calc(var(--u)*16);}
-.gear-mats{margin-left:auto; display:flex; gap:calc(var(--u)*5); font-size:calc(var(--u)*9.6); color:var(--muted); padding-right:calc(var(--u)*30);}
+/* v4.6.5 — 가로 844×390 화면에 꽉 차게 확대 + 일괄 분해/추천 자동 장착 */
+#modalGear{padding:calc(var(--u)*2) calc(var(--u)*4);}
+.gear-box{width:97.5%; max-width:none; height:97%; max-height:calc(var(--u)*376); padding:calc(var(--u)*8) calc(var(--u)*10); display:flex; flex-direction:column; gap:calc(var(--u)*4);}
+.gear-head{display:flex; align-items:center; gap:calc(var(--u)*8); flex-shrink:0; min-width:0;}
+.gear-head h3{font-size:calc(var(--u)*17); white-space:nowrap;}
+.gear-mats{margin-left:calc(var(--u)*8); display:flex; gap:calc(var(--u)*5); font-size:calc(var(--u)*9.6); color:var(--muted); padding-right:calc(var(--u)*32); flex-shrink:0;}
 .gear-mats b{color:var(--gold2);}
-.gear-body{flex:1 1 auto; display:flex; gap:calc(var(--u)*8); min-height:0;}
-.gear-left{width:calc(var(--u)*232); flex-shrink:0; display:flex; flex-direction:column; gap:calc(var(--u)*4); min-height:0;}
+.gear-bulk{height:calc(var(--u)*25); padding:0 calc(var(--u)*11); margin-left:auto; min-width:0; border-radius:999px; font-size:calc(var(--u)*9.4); font-weight:800; color:#d8ffe6; background:linear-gradient(180deg, rgba(28,96,64,.92), rgba(14,58,38,.96)); border:1px solid rgba(120,235,170,.55); box-shadow:0 0 calc(var(--u)*8) rgba(80,220,140,.18); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:1;}
+.gear-bulk.armed{color:#2b1a04; background:linear-gradient(180deg,#ffe29a,#e0a23d); border-color:#ffeab5; box-shadow:0 0 calc(var(--u)*12) rgba(245,196,92,.55); animation:bulkPulse .55s ease-in-out infinite alternate;}
+.gear-bulk:active{transform:translateY(calc(var(--u)*1)); filter:brightness(1.08);}
+@keyframes bulkPulse{from{filter:brightness(1);}to{filter:brightness(1.14);}}
+.gear-bulk-cancel{height:calc(var(--u)*25); padding:0 calc(var(--u)*9); border-radius:999px; font-size:calc(var(--u)*9); font-weight:800; color:#ffd8d8; background:rgba(80,26,26,.85); border:1px solid rgba(255,140,140,.5); white-space:nowrap; flex-shrink:0;}
+.gear-bulk-cancel:active{transform:scale(.96);}
+.gear-body{flex:1 1 auto; display:flex; gap:calc(var(--u)*7); min-height:0;}
+.gear-left{width:min(calc(var(--u)*232), 30%); flex-shrink:0; display:flex; flex-direction:column; gap:calc(var(--u)*3); min-height:0;}
+.gear-auto{width:100%; height:calc(var(--u)*25); flex-shrink:0; border-radius:calc(var(--u)*9); font-size:calc(var(--u)*10); font-weight:800; color:#2b1a04; background:linear-gradient(180deg,#fff0bd,#f0c054 62%, #de9f35); border:1px solid #fff3c8; box-shadow:0 calc(var(--u)*2) 0 #8a5a17, 0 0 calc(var(--u)*10) rgba(245,196,92,.32); display:flex; align-items:center; justify-content:center; gap:calc(var(--u)*3); white-space:nowrap;}
+.gear-auto:active{transform:translateY(calc(var(--u)*1.5)); filter:brightness(1.07);}
 .gear-heroes{display:flex; gap:calc(var(--u)*3); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; flex-shrink:0; padding:calc(var(--u)*1);}
 .gear-heroes::-webkit-scrollbar{display:none;}
 .gh-btn{position:relative; width:calc(var(--u)*26); height:calc(var(--u)*26); flex:0 0 auto; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 50% 30%, #3c3060, #161226); border:2px solid rgba(255,255,255,.18);}
 .gh-btn img{position:absolute; left:50%; top:54%; height:165%; transform:translate(-50%,-50%); pointer-events:none;}
 .gh-btn.active{border-color:var(--gold); box-shadow:0 0 calc(var(--u)*8) rgba(245,196,92,.75); transform:scale(1.08);}
 .gear-slots{flex:1 1 auto; display:flex; flex-direction:column; gap:calc(var(--u)*3); min-height:0;}
-.gs-row{display:flex; align-items:center; gap:calc(var(--u)*5); padding:calc(var(--u)*3) calc(var(--u)*5); border-radius:calc(var(--u)*10); background:rgba(18,14,38,.78); border:1.5px solid rgba(255,255,255,.09); text-align:left; min-height:calc(var(--u)*40);}
+.gs-row{display:flex; align-items:center; gap:calc(var(--u)*5); padding:calc(var(--u)*3) calc(var(--u)*5); border-radius:calc(var(--u)*10); background:rgba(18,14,38,.78); border:1.5px solid rgba(255,255,255,.09); text-align:left; min-height:calc(var(--u)*49);}
 .gs-row.sel{border-color:var(--gold); box-shadow:0 0 calc(var(--u)*8) rgba(245,196,92,.35);}
 .gs-row.owned{border-color:var(--gc);}
-.gs-ico{width:calc(var(--u)*32); height:calc(var(--u)*32); flex-shrink:0; border-radius:calc(var(--u)*8); background-color:rgba(8,6,18,.55);}
+.gs-ico{width:calc(var(--u)*36); height:calc(var(--u)*36); flex-shrink:0; border-radius:calc(var(--u)*8); background-color:rgba(8,6,18,.55);}
 .gs-ico.blank{display:flex; align-items:center; justify-content:center; font-size:calc(var(--u)*13); color:#56607c; border:1px dashed rgba(150,165,205,.4); background:none;}
 .gs-info{display:flex; flex-direction:column; gap:calc(var(--u)*1); min-width:0; flex:1 1 auto;}
-.gs-info b{font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*10.2); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.gs-info small{font-size:calc(var(--u)*7.9); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.gs-info b{font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*10.6); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.gs-info small{font-size:calc(var(--u)*8.2); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .gs-lv{font-family:'Jua',sans-serif; font-size:calc(var(--u)*11.6); color:var(--gold2); flex-shrink:0;}
 .gs-setbar{font-size:calc(var(--u)*8.2); font-weight:800; color:#ffd98a; padding:calc(var(--u)*2) calc(var(--u)*5); border-radius:calc(var(--u)*8); background:rgba(40,28,10,.6); border:1px solid rgba(245,196,92,.25); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-shrink:0;}
-.gear-right{flex:1 1 auto; display:flex; flex-direction:column; gap:calc(var(--u)*4); min-width:0; min-height:0;}
+.gear-right{flex:1 1 auto; display:flex; flex-direction:column; gap:calc(var(--u)*3); min-width:0; min-height:0;}
 .gear-filters{display:flex; gap:calc(var(--u)*3); align-items:center; flex-shrink:0;}
-.gear-filters button{height:calc(var(--u)*21); padding:0 calc(var(--u)*8); border-radius:999px; background:rgba(20,16,40,.8); border:1px solid rgba(255,255,255,.12); font-size:calc(var(--u)*8.8); font-weight:800; color:var(--muted); white-space:nowrap;}
+.gear-filters button{height:calc(var(--u)*22); padding:0 calc(var(--u)*9); border-radius:999px; background:rgba(20,16,40,.8); border:1px solid rgba(255,255,255,.12); font-size:calc(var(--u)*9); font-weight:800; color:var(--muted); white-space:nowrap;}
 .gear-filters button.on{color:#22160a; background:linear-gradient(180deg,#ffe29a,#e0a23d); border-color:#ffe9b0;}
-.gear-count{margin-left:auto; font-size:calc(var(--u)*8.8); color:var(--muted); white-space:nowrap;}
-.gear-grid{flex:1 1 auto; display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); grid-auto-rows:calc(var(--u)*48); gap:calc(var(--u)*4); align-content:start; overflow-y:auto; min-height:0; padding:calc(var(--u)*1); scrollbar-width:thin;}
+.gear-can-chip{color:#c8ffe0 !important; border-color:rgba(120,235,170,.5) !important; background:rgba(14,52,36,.85) !important;}
+.gear-can-chip.on{color:#0f2719 !important; background:linear-gradient(180deg,#9dffc8,#35c177) !important; border-color:#c9ffe2 !important;}
+.gear-count{margin-left:auto; font-size:calc(var(--u)*9); color:var(--muted); white-space:nowrap;}
+.gear-grid{flex:1 1 auto; display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); grid-auto-rows:calc(var(--u)*66); gap:calc(var(--u)*4); align-content:start; overflow-y:auto; min-height:0; padding:calc(var(--u)*1); scrollbar-width:thin;}
 .gear-empty-note{grid-column:1/-1; display:flex; align-items:center; justify-content:center; height:100%; font-size:calc(var(--u)*10.5); color:var(--muted); text-align:center; line-height:1.5;}
-.gitem{position:relative; width:100%; height:calc(var(--u)*48); min-height:calc(var(--u)*48); aspect-ratio:1/1; border-radius:calc(var(--u)*9); background:linear-gradient(180deg,#252a48,#101327); border:1.5px solid var(--gc,#3a4560); display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 0 calc(var(--u)*5) var(--gg,transparent);}
+.gitem{position:relative; width:100%; height:calc(var(--u)*66); min-height:calc(var(--u)*66); border-radius:calc(var(--u)*10); background:linear-gradient(180deg,#252a48,#101327); border:1.5px solid var(--gc,#3a4560); display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 0 calc(var(--u)*5) var(--gg,transparent);}
 .gitem.sel{border-color:#fff0a8; box-shadow:0 0 calc(var(--u)*9) rgba(255,220,110,.8);}
 .gitem .gi-ico{width:88%; height:88%;}
-.gitem .gi-lv{position:absolute; right:calc(var(--u)*1.5); bottom:calc(var(--u)*1.5); font-family:'Jua',sans-serif; font-size:calc(var(--u)*8.4); color:#fff; background:rgba(4,5,14,.72); border-radius:99px; padding:0 calc(var(--u)*3); line-height:calc(var(--u)*11);}
-.gitem .gi-set{position:absolute; left:calc(var(--u)*2); top:calc(var(--u)*1.5); font-size:calc(var(--u)*7.8); line-height:1;}
-.gitem .gi-by{position:absolute; left:0; right:0; bottom:0; font-size:calc(var(--u)*6.6); font-weight:800; text-align:center; color:#1b1305; background:rgba(255,220,130,.9); line-height:calc(var(--u)*9); white-space:nowrap; overflow:hidden;}
-.gear-detail{flex:0 0 calc(var(--u)*74); height:calc(var(--u)*74); display:flex; gap:calc(var(--u)*8); align-items:center; padding:calc(var(--u)*5) calc(var(--u)*8); border-radius:calc(var(--u)*12); background:rgba(12,9,26,.82); border:1px solid rgba(255,255,255,.09);}
-.gd-empty{width:100%; text-align:center; font-size:calc(var(--u)*10); color:var(--muted);}
-.gd-ico{width:calc(var(--u)*56); height:calc(var(--u)*56); flex-shrink:0; border-radius:calc(var(--u)*10); background-color:rgba(8,6,18,.6); border:1.5px solid var(--gc,#556);}
-.gd-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:calc(var(--u)*1.5);}
-.gd-name{font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.2); color:var(--gc,#fff); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.gd-line{font-size:calc(var(--u)*8.8); color:#c3c9de; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.gitem .gi-lv{position:absolute; right:calc(var(--u)*2.5); top:calc(var(--u)*2.5); font-family:'Jua',sans-serif; font-size:calc(var(--u)*8.6); color:#fff; background:rgba(4,5,14,.78); border:1px solid rgba(255,255,255,.14); border-radius:99px; padding:0 calc(var(--u)*3.5); line-height:calc(var(--u)*12); white-space:nowrap; z-index:4;}
+.gitem .gi-set{position:absolute; left:calc(var(--u)*2.5); top:calc(var(--u)*2); font-size:calc(var(--u)*8.4); line-height:1; z-index:4;}
+.gitem .gi-by{position:absolute; left:0; right:0; bottom:0; font-size:calc(var(--u)*7.2); font-weight:800; text-align:center; color:#1b1305; background:rgba(255,220,130,.92); line-height:calc(var(--u)*11); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 calc(var(--u)*3);}
+.gear-detail{flex:0 0 calc(var(--u)*64); height:calc(var(--u)*64); display:flex; gap:calc(var(--u)*7); align-items:center; padding:calc(var(--u)*4) calc(var(--u)*8); border-radius:calc(var(--u)*12); background:rgba(12,9,26,.82); border:1px solid rgba(255,255,255,.09);}
+.gd-empty{width:100%; text-align:center; font-size:calc(var(--u)*10.4); color:var(--muted); line-height:1.4;}
+.gd-ico{width:calc(var(--u)*48); height:calc(var(--u)*48); flex-shrink:0; border-radius:calc(var(--u)*10); background-color:rgba(8,6,18,.6); border:1.5px solid var(--gc,#556);}
+.gd-info{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:calc(var(--u)*2);}
+.gd-name{font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.4); color:var(--gc,#fff); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.gd-line{font-size:calc(var(--u)*9.1); color:#c3c9de; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .gd-line b{color:var(--gold2);}
 .gd-line .warn{color:#ff8a7a; font-weight:800;}
 .gd-line .ok{color:#8dffc0; font-weight:800;}
-.gd-btns{display:flex; gap:calc(var(--u)*4); align-items:center; flex-wrap:nowrap; flex-shrink:0;}
-.gd-btns .btn-gold, .gd-btns .btn-ghost, .gd-btns .btn-gold2{height:calc(var(--u)*26); padding:0 calc(var(--u)*8); font-size:calc(var(--u)*9.2);}
-.gd-btns .btn-danger2{height:calc(var(--u)*26); padding:0 calc(var(--u)*8); border-radius:999px; font-size:calc(var(--u)*9.2); font-weight:800; color:#ffd8d8; background:linear-gradient(180deg, rgba(145,42,42,.9), rgba(88,22,22,.94)); border:1px solid rgba(255,140,140,.6); white-space:nowrap;}
+.gd-line .pity-badge{font-size:calc(var(--u)*8.6); vertical-align:1px;}
+.gd-btns{display:flex; gap:calc(var(--u)*5); align-items:center; flex-wrap:nowrap; flex-shrink:0;}
+.gd-btns .btn-gold, .gd-btns .btn-ghost, .gd-btns .btn-gold2{height:calc(var(--u)*30); padding:0 calc(var(--u)*10); font-size:calc(var(--u)*9.8);}
+.gd-btns .btn-danger2{height:calc(var(--u)*30); padding:0 calc(var(--u)*10); border-radius:999px; font-size:calc(var(--u)*9.8); font-weight:800; color:#ffd8d8; background:linear-gradient(180deg, rgba(145,42,42,.9), rgba(88,22,22,.94)); border:1px solid rgba(255,140,140,.6); white-space:nowrap;}
+.gd-btns .btn-gold.gd-main{height:calc(var(--u)*36); padding:0 calc(var(--u)*18); font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.4); border-radius:999px; border:1px solid #fff3c8; background:linear-gradient(180deg,#fff0bd,#f0b545 60%, #d9952c); color:#2b1a04; box-shadow:0 calc(var(--u)*2.5) 0 #8a5a17, 0 0 calc(var(--u)*16) rgba(245,196,92,.6);}
+.gd-btns .btn-gold2.gd-main{height:calc(var(--u)*36); padding:0 calc(var(--u)*16); font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.4); border-radius:999px; color:var(--gold2); border:1px solid var(--gold); box-shadow:0 0 calc(var(--u)*12) rgba(245,196,92,.35);}
 .gd-btns button:disabled{filter:grayscale(.8) brightness(.6); pointer-events:none;}
 
 /* ---------- 장비 개봉 결과 ---------- */
@@ -2151,10 +2215,10 @@ small{font-weight:600;}
 .gear-filters2{gap:calc(var(--u)*4); flex-wrap:nowrap;}
 .gear-filters2 .gf-lbl{font-size:calc(var(--u)*8.2); font-weight:800; color:var(--muted); white-space:nowrap;}
 .gear-filters2 .gf-chips{display:flex; gap:calc(var(--u)*2.5);}
-.gear-filters2 button{height:calc(var(--u)*19); padding:0 calc(var(--u)*6.5); font-size:calc(var(--u)*8.2);}
-.gear-sel{height:calc(var(--u)*19); max-width:calc(var(--u)*98); border-radius:999px; background:rgba(20,16,40,.9); border:1px solid rgba(255,255,255,.16); color:var(--txt); font-size:calc(var(--u)*8.2); font-weight:700; padding:0 calc(var(--u)*5); margin-left:auto;}
+.gear-filters2 button{height:calc(var(--u)*21); padding:0 calc(var(--u)*7.5); font-size:calc(var(--u)*8.6);}
+.gear-sel{height:calc(var(--u)*21); max-width:calc(var(--u)*104); border-radius:999px; background:rgba(20,16,40,.9); border:1px solid rgba(255,255,255,.16); color:var(--txt); font-size:calc(var(--u)*8.6); font-weight:700; padding:0 calc(var(--u)*5); margin-left:auto;}
 .gitem.no-bind{opacity:.42; filter:grayscale(.55);}
-.gitem .gi-job{position:absolute; left:0; right:0; bottom:0; font-size:calc(var(--u)*6.6); font-weight:800; text-align:center; color:#cfe2ff; background:rgba(20,30,60,.82); line-height:calc(var(--u)*9); white-space:nowrap; overflow:hidden;}
+.gitem .gi-job{position:absolute; left:0; right:0; bottom:0; font-size:calc(var(--u)*7.2); font-weight:800; text-align:center; color:#cfe2ff; background:rgba(20,30,60,.86); line-height:calc(var(--u)*11); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 calc(var(--u)*3);}
 
 /* ============================================================
    v4.2 — 파티 HP 상태판 · 캣타워 · 주간랭킹 · 칭호 · 방치 · 우편 · 쿠폰 · 성장패스 · 결투장 · 1탭 편성
@@ -3298,6 +3362,7 @@ small{font-weight:600;}
       <span class="cmd-who">
         <b id="cmdName">치즈 전사</b>
         <span class="cmd-meta"><i id="cmdAttr" class="at-str">🛡️</i><span id="cmdSpd">SPD 88</span><span class="cmd-en" id="cmdEnergy" title="기력">● ● ○</span></span>
+        <span class="cmd-skillmult" id="cmdSkillMult"></span>
       </span>
       <span class="cmd-hp"><span class="cmd-hp-track"><i id="cmdHpFill"></i></span><b id="cmdHpTxt">100%</b></span>
     </div>
@@ -3770,6 +3835,7 @@ small{font-weight:600;}
       <div class="kn-rays" id="knRays" aria-hidden="true"></div>
       <div class="kn-res-title" id="knResTitle">제련 성공!</div>
       <div class="kn-res-sub" id="knResSub">+1</div>
+      <div class="kn-break hidden" id="knResBreak"></div>
       <div class="kn-pity hidden" id="knResPity"></div>
       <button class="btn-gold kn-ok" id="knOk" type="button">확인</button>
     </div>
@@ -3783,11 +3849,14 @@ small{font-weight:600;}
       <button class="x-btn" data-close="modalGear" aria-label="닫기">✕</button>
       <div class="gear-head">
         <h3 class="title-jua">🎒 장비 관리</h3>
+        <button class="gear-bulk" id="gearBulkBtn" type="button">♻️ 골목·동네 일괄 분해</button>
+        <button class="gear-bulk-cancel hidden" id="gearBulkCancel" type="button">취소</button>
         <div class="gear-mats"><span><span class="fic fic-catnip"></span> 캣닙 가루 <b id="gearStone">0</b></span><span><span class="fic fic-bell"></span> 황금 방울 <b id="gearFang">0</b></span><span><span class="fic fic-anchovy"></span> 멸치 <b id="gearGold">0</b></span></div>
       </div>
       <div class="gear-body">
         <div class="gear-left">
           <div class="gear-heroes" id="gearHeroes"></div>
+          <button class="gear-auto" id="gearAutoBtn" type="button">⚡ 추천 자동 장착</button>
           <div class="gear-slots" id="gearSlots"></div>
         </div>
         <div class="gear-right">
@@ -3796,6 +3865,7 @@ small{font-weight:600;}
             <button type="button" data-slot="weapon">⚔️ 무기</button>
             <button type="button" data-slot="armor">🛡️ 갑옷</button>
             <button type="button" data-slot="bell">🔔 방울</button>
+            <button type="button" data-can="1" class="gear-can-chip">✅ 착용 가능</button>
             <span class="gear-count" id="gearCount"></span>
           </div>
           <div class="gear-filters gear-filters2">
@@ -5697,10 +5767,10 @@ const jobGroupOf = job => { for (const k of ['front','agi','magic']) if (ROLE_GR
 const groupLabel = g => (ROLE_GROUPS[g] || ROLE_GROUPS.any).name;
 const EQUIP_TIER_IDS = ['common','rare','epic','legend'];
 const EQUIP_TIERS = {
-  common: { id:'common', name:'골목', idx:0, atk:10, hp:60,  def:4,  spd:2, disStone:1,  disGold:40 },
-  rare:   { id:'rare',   name:'동네', idx:1, atk:20, hp:120, def:8,  spd:3, disStone:3,  disGold:120 },
-  epic:   { id:'epic',   name:'대장', idx:2, atk:36, hp:220, def:15, spd:5, disStone:8,  disGold:350 },
-  legend: { id:'legend', name:'전설', idx:3, atk:64, hp:400, def:26, spd:8, disStone:20, disGold:1100 },
+  common: { id:'common', name:'골목', idx:0, atk:10, hp:60,  def:4,  spd:2, disStone:1,  disGold:40,   disFang:0 },
+  rare:   { id:'rare',   name:'동네', idx:1, atk:20, hp:120, def:8,  spd:3, disStone:3,  disGold:120,  disFang:0 },
+  epic:   { id:'epic',   name:'대장', idx:2, atk:36, hp:220, def:15, spd:5, disStone:8,  disGold:350,  disFang:0 },
+  legend: { id:'legend', name:'전설', idx:3, atk:64, hp:400, def:26, spd:8, disStone:20, disGold:1100, disFang:2 },
 };
 /* ---------- v4.1 장비: 9직업 전용 무기 36종 · 3계열 방어구 12종 · 공용 방울 4종 ----------
    시트: items_sheet(4×4: row0 대검 · row1 중갑 · row2 방울 · row3 재료/상자)
@@ -5944,10 +6014,19 @@ function kstYesterday(){ return kstDate(new Date(Date.now() - 86400000)); }
 /* ---------- 장비 헬퍼 ---------- */
 function gearItem(uid){ return state.gear.inv.find(x => x.uid === uid) || null; }
 function equipKeyOf(it){ return it.slot + '_' + it.tier; }
+/* v4.6.5 — 장비 강화 구간 가속: +0~+10 ×0.15 · +11~+15 ×0.25 · +16~+20 ×0.45 (전설 +20 = 기본 6배) */
+function enhScaleK(lv){
+  lv = clamp(Number(lv) || 0, 0, ENH_MAX);
+  if (lv <= 10) return 1 + 0.15 * lv;
+  if (lv <= 15) return 2.5 + 0.25 * (lv - 10);
+  return 3.75 + 0.45 * (lv - 15);
+}
+/* v4.6.5 — +10/+15/+20 돌파 보너스: 착용 3부위 합산 %를 ATK·HP에 곱연산 */
+function enhBreakPct(lv){ lv = Number(lv) || 0; return lv >= 20 ? 20 : lv >= 15 ? 10 : lv >= 10 ? 5 : 0; }
 function equipStats(it){
   const t = EQUIP_TIERS[it.tier] || EQUIP_TIERS.common;
   const lv = clamp(Number(it.lv) || 0, 0, ENH_MAX);
-  const k = 1 + 0.12 * lv;
+  const k = enhScaleK(lv);
   if (it.slot === 'weapon') return { atk: Math.round(t.atk * k) };
   if (it.slot === 'armor') return { hp: Math.round(t.hp * k), def: Math.round(t.def * k) };
   return { spd: Math.round(t.spd * (1 + 0.08 * lv)) };
@@ -6044,7 +6123,7 @@ function enhanceInvested(it){
 }
 function disassembleRefund(it){
   const t = EQUIP_TIERS[it.tier]; const inv = enhanceInvested(it);
-  return { stone: t.disStone + Math.floor(inv.stones * 0.5), gold: t.disGold + Math.floor(inv.gold * 0.3) };
+  return { stone: t.disStone + Math.floor(inv.stones * 0.5), gold: t.disGold + Math.floor(inv.gold * 0.3), fang: t.disFang || 0 };
 }
 function disassembleItem(uid){
   const it = gearItem(uid); if (!it) return { ok:false, reason:'no_item' };
@@ -6052,8 +6131,18 @@ function disassembleItem(uid){
   const r = disassembleRefund(it);
   state.gear.inv = state.gear.inv.filter(x => x.uid !== uid);
   state.cur.stone = (state.cur.stone || 0) + r.stone; state.cur.gold += r.gold;
+  if (r.fang > 0) state.cur.fang = (state.cur.fang || 0) + r.fang;   // v4.6.5 — 전설 중복 분해 시 황금 방울 +2
   saveGear(); saveCur(); onGearChanged(); renderHUD();
   return { ok:true, refund: r };
+}
+/* v4.6.5 — ♻️ 골목·동네 안전 일괄 분해: 미착용 && 미강화 && common/rare만 대상 (대장·전설·착용·강화 장비는 절대 보호) */
+function gearBulkTargets(){
+  return state.gear.inv.filter(it => !it.by && !(it.lv > 0) && (it.tier === 'common' || it.tier === 'rare'));
+}
+function gearBulkRefund(targets){
+  const sum = { count:0, stone:0, gold:0, fang:0 };
+  (targets || []).forEach(it => { const r = disassembleRefund(it); sum.count++; sum.stone += r.stone; sum.gold += r.gold; sum.fang += r.fang || 0; });
+  return sum;
 }
 function enhanceCostFor(it){
   const cap = enhCapOf(it);
@@ -6138,9 +6227,14 @@ function pullEquip(boxId, n){
 }
 
 /* ---------- 꾹꾹이 제련 (v4.5: 3단 긴장감 · +2강 대성공 · 영상 슬롯 · 꾹꾹이의 흔적) ---------- */
-const knead = { active:false, phase:'idle', timers:[], beatTimer:null, videoTimer:null, outcome:null, item:null, target:'',
+const knead = { active:false, phase:'idle', runId:0, timers:[], rafs:[], beatTimer:null, videoTimer:null, outcome:null, item:null, target:'',
   pulses:[], stageAt:{}, video:{ status:'idle', kind:null, fallback:true, blocked:false, audioError:false, webpOk:false, audioOk:false, skipped:false, src:null, audioSrc:null }, burst:null };
-function clearKneadTimers(){ knead.timers.forEach(t => clearTimeout(t)); knead.timers = []; if (knead.beatTimer){ clearTimeout(knead.beatTimer); knead.beatTimer = null; } if (knead.videoTimer){ clearTimeout(knead.videoTimer); knead.videoTimer = null; } }
+function clearKneadTimers(){
+  knead.timers.forEach(t => clearTimeout(t)); knead.timers = [];
+  if (knead.beatTimer){ clearTimeout(knead.beatTimer); knead.beatTimer = null; }
+  if (knead.videoTimer){ clearTimeout(knead.videoTimer); knead.videoTimer = null; }
+  if (Array.isArray(knead.rafs)){ knead.rafs.forEach(id => { try { cancelAnimationFrame(id); } catch(e){} }); knead.rafs = []; }
+}
 function kneadRoll(){ const q = window.__qaRng; if (Array.isArray(q) && q.length) return q.shift(); return Math.random(); }
 /* 영상 슬롯: assets/knead/knead_success.webp(+.m4a) / knead_fail.webp(+.m4a) — 없거나 실패하면 CSS/파티클 폴백
    실제 WebP 재생 길이: 성공 3562ms(55프레임) · 실패 3187ms(49프레임) — 마지막 프레임 여운 후 결과 타이틀/수치 표시 */
@@ -6155,9 +6249,20 @@ function resetKneadVideo(){
   if (knead.videoTimer){ clearTimeout(knead.videoTimer); knead.videoTimer = null; }
   const img = $('#knVideo'), au = $('#knAudio'), ov = $('#screenKnead'), cv = $('#knFreeze');
   if (ov) ov.classList.remove('kn-video-on', 'kn-phase-video', 'kn-video-dim');
-  if (img){ try { img.onload = null; img.onerror = null; } catch(e){} img.classList.add('hidden'); img.classList.remove('kn-video-frozen'); img.removeAttribute('src'); }
-  if (cv){ cv.classList.add('hidden'); try { const cx = cv.getContext('2d'); cx.clearRect(0, 0, cv.width, cv.height); } catch(e){} }
-  if (au){ try { au.onplaying = null; au.onerror = null; au.pause(); } catch(e){} au.removeAttribute('src'); try { au.load(); } catch(e){} }
+  if (img){
+    try { img.onload = null; img.onerror = null; } catch(e){}
+    img.classList.add('hidden'); img.classList.remove('kn-video-frozen');
+    img.style.visibility = 'hidden'; img.style.opacity = '0';   // v4.6.5 — 이전 영상 프레임 완전 비움
+    img.removeAttribute('src');
+  }
+  if (cv){
+    cv.classList.add('hidden');
+    try { const cx = cv.getContext('2d'); cx.clearRect(0, 0, cv.width, cv.height); } catch(e){}
+  }
+  if (au){
+    try { au.onplaying = null; au.onerror = null; au.pause(); au.currentTime = 0; } catch(e){}
+    au.removeAttribute('src'); try { au.load(); } catch(e){}
+  }
   knead.video = { status:'idle', kind:null, fallback:true, blocked:false, audioError:false, webpOk:false, audioOk:false, skipped:false, src:null, audioSrc:null, frozen:false, dimmed:false };
   knead.burst = null;
 }
@@ -6179,6 +6284,7 @@ function freezeKneadVideo(){
   ov.classList.add('kn-video-dim');
   if (frozen){
     img.classList.add('hidden', 'kn-video-frozen');
+    img.style.visibility = 'hidden'; img.style.opacity = '0';
     try { img.removeAttribute('src'); } catch(e){}   // 움직이는 WebP 반복 재생 중지 (정지 프레임은 #knFreeze 캔버스가 유지)
   }
   knead.video.frozen = frozen; knead.video.dimmed = true;
@@ -6192,9 +6298,12 @@ function startKneadVideo(kind){
   const img = $('#knVideo'), au = $('#knAudio'), ov = $('#screenKnead');
   if (!img || !ov) { st.status = 'fallback'; return 'fallback'; }
   if (KNEAD_VIDEO_CACHE[kind] === 'missing'){ st.status = 'fallback'; return 'fallback'; }
+  const runId = knead.runId;
   img.onload = () => {
-    if (knead.video !== st || !knead.active || knead.phase !== 'burst') return;
+    if (knead.video !== st || knead.runId !== runId || !knead.active || knead.phase !== 'burst') return;
     st.webpOk = true; st.src = src.webp; st.fallback = false; st.status = 'playing';
+    // v4.6.5 — onload 전에는 hidden/opacity:0 유지 → 로드 완료 후에만 표시
+    img.style.visibility = 'visible'; img.style.opacity = '';
     img.classList.remove('hidden'); ov.classList.add('kn-video-on');
     // ③-a 영상 재생 페이즈: 풀스크린 배경으로 재생하고, 실제 재생 길이 동안 결과 타이틀은 숨김
     knead.phase = 'video'; knead.stageAt.video = performance.now();
@@ -6203,27 +6312,31 @@ function startKneadVideo(kind){
     if (au && state.opt.sound){
       try {
         st.audioSrc = src.m4a; au.src = src.m4a; au.muted = false; au.volume = 0.9;
-        au.onplaying = () => { if (knead.video === st){ st.audioOk = true; st.blocked = false; } };
-        au.onerror = () => { if (knead.video === st){ st.audioError = true; st.audioOk = false; } };
+        try { au.currentTime = 0; } catch(e){}
+        au.onplaying = () => { if (knead.video === st && knead.runId === runId){ st.audioOk = true; st.blocked = false; } };
+        au.onerror = () => { if (knead.video === st && knead.runId === runId){ st.audioError = true; st.audioOk = false; } };
         const pr = au.play();
-        if (pr && pr.then) pr.then(() => { if (knead.video === st) st.audioOk = true; }).catch(() => { if (knead.video === st){ st.blocked = true; st.audioOk = false; } });
+        if (pr && pr.then) pr.then(() => { if (knead.video === st && knead.runId === runId) st.audioOk = true; }).catch(() => { if (knead.video === st && knead.runId === runId){ st.blocked = true; st.audioOk = false; } });
         else st.audioOk = true;
       } catch(e){ st.audioError = true; st.audioOk = false; }
     }
     // 마지막 프레임 여운 홀드까지 포함한 실제 재생 길이(성공 3562ms / 실패 3187ms) 후 결과 표시
     const dur = KNEAD_VIDEO_DUR[kind] || 3500;
     if (knead.videoTimer) clearTimeout(knead.videoTimer);
-    knead.videoTimer = setTimeout(() => { if (knead.active && knead.phase === 'video' && knead.video === st) revealKneadResult(false); }, dur);
+    knead.videoTimer = setTimeout(() => { if (knead.runId === runId && knead.active && knead.phase === 'video' && knead.video === st) revealKneadResult(false); }, dur);
   };
   img.onerror = () => {
-    if (knead.video !== st) return;
+    if (knead.video !== st || knead.runId !== runId) return;
     KNEAD_VIDEO_CACHE[kind] = 'missing';
     st.status = 'fallback'; st.webpOk = false; st.fallback = true; st.src = src.webp;
     img.onload = null; img.onerror = null;
-    img.classList.add('hidden'); ov.classList.remove('kn-video-on', 'kn-phase-video');
+    img.classList.add('hidden'); img.style.visibility = 'hidden'; img.style.opacity = '0';
+    ov.classList.remove('kn-video-on', 'kn-phase-video');
     if (knead.active && knead.phase === 'burst') revealKneadResult(false);
   };
-  img.classList.add('hidden'); ov.classList.remove('kn-video-on', 'kn-phase-video');
+  // v4.6.5 — 로드 전까지 새 영상을 완전히 숨김(hidden + visibility/opacity 0) 후 src 설정
+  img.classList.add('hidden'); img.style.visibility = 'hidden'; img.style.opacity = '0';
+  ov.classList.remove('kn-video-on', 'kn-phase-video');
   img.src = src.webp;
   return 'loading';
 }
@@ -6328,20 +6441,27 @@ function buildKneadBurst(info){
 }
 function playKnead(info){
   clearKneadTimers();
+  knead.runId = (knead.runId || 0) + 1;   // v4.6.5 — 이전 강화의 타이머·콜백 무효화 토큰
+  const runId = knead.runId;
   knead.active = true; knead.phase = 'phase1'; knead.outcome = info; knead.item = info;
   knead.pulses = []; knead.stageAt = { phase1: performance.now(), phase2: null, burst: null, video: null, result: null };
   const ov = $('#screenKnead');
-  ov.classList.remove('hidden', 'kn-phase-result', 'kn-phase-video', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-strike', 'kn-suspense', 'kn-danger', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
+  // v4.6.5 — 이전 강화의 클래스·텍스트·오버레이·영상 잔상을 전부 리셋한 뒤 새 연출 시작
+  ov.classList.remove('hidden', 'kn-phase-result', 'kn-phase-video', 'kn-video-dim', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-strike', 'kn-suspense', 'kn-danger', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
   resetKneadVideo();
+  const burst0 = $('#knBurst'); if (burst0) burst0.innerHTML = '';
+  const smoke0 = $('#knSmoke'); if (smoke0) smoke0.innerHTML = '';
+  const shards0 = $('#knShards'); if (shards0) shards0.innerHTML = '';   // v4.1: 파괴·유리 파편 연출 삭제
   const ico = $('#knIco'); ico.setAttribute('style', info.icon || '');
-  $('#knRhythm').textContent = '꾹…';
+  const rhEl = $('#knRhythm'); if (rhEl) rhEl.textContent = '꾹…';
   const skEl = $('#knSkip'); if (skEl) skEl.textContent = '탭하면 연출 스킵 ⏭';
   const rp0 = $('#knResPity'); if (rp0){ rp0.textContent = ''; rp0.classList.add('hidden'); }
+  const rb0 = $('#knResBreak'); if (rb0){ rb0.textContent = ''; rb0.classList.add('hidden'); }
   const danger = Number(info.dropPct) > 0;   // v4.5: 붉은 균열·하락 경고는 +20강 도전(현재 +19→+20)에만
   updateKneadPity(Number(info.pityBefore) || 0);
   const resTitle = $('#knResTitle'); if (resTitle) resTitle.textContent = '제련 중…';
+  const resSub0 = $('#knResSub'); if (resSub0) resSub0.textContent = '';
   $('#knSub').textContent = `+${info.to}강 도전 중… (성공 ${info.rate}%${danger ? ` · ⚠️ 실패 시 하락 ${info.dropPct}%` : ''})`;
-  const shards = $('#knShards'); if (shards) shards.innerHTML = '';   // v4.1: 파괴·유리 파편 연출 삭제 (실패 시 -1강 하락 흔들림으로 대체)
   if (danger) ov.classList.add('kn-danger');
   ov.classList.add('kn-phase-1');
   // ① 꾹… 꾹… — 부드럽게 시작해 점점 느려지는 박동(300 → 360 → 420ms 간격) + 심장박동 SFX + 햅틱
@@ -6349,12 +6469,12 @@ function playKnead(info){
   const pulseTxt = ['꾹…', '꾹… 꾹…', '꾹… 꾹… 꾹…', '꾹…… 꾹……!'];
   pulseDelays.forEach((d, i) => {
     knead.timers.push(setTimeout(() => {
-      if (!knead.active || knead.phase !== 'phase1') return;
+      if (knead.runId !== runId || !knead.active || knead.phase !== 'phase1') return;
       knead.pulses.push({ i, at: performance.now() });
       const rh = $('#knRhythm'); if (rh) rh.textContent = pulseTxt[i] || '꾹… 꾹…';
       ov.classList.add('kn-beat');
       if (knead.beatTimer) clearTimeout(knead.beatTimer);
-      knead.beatTimer = setTimeout(() => { try { ov.classList.remove('kn-beat'); } catch(e){} }, Math.max(170, 250 - i * 18));
+      knead.beatTimer = setTimeout(() => { if (knead.runId !== runId) return; try { ov.classList.remove('kn-beat'); } catch(e){} }, Math.max(170, 250 - i * 18));
       try { SFX.kneadBeat(i); } catch(e){}
       try { vibe([10 + i * 4]); } catch(e){}
     }, d));
@@ -6362,7 +6482,7 @@ function playKnead(info){
   const t1 = 1400;                         // ① 총 1.4초
   const t2 = danger ? 520 : 460;            // ② 멈칫 정적 0.4~0.55초
   knead.timers.push(setTimeout(() => {
-    if (!knead.active || knead.phase !== 'phase1') return;
+    if (knead.runId !== runId || !knead.active || knead.phase !== 'phase1') return;
     knead.phase = 'phase2'; knead.stageAt.phase2 = performance.now();
     ov.classList.remove('kn-phase-1', 'kn-beat');
     ov.classList.add('kn-phase-2');
@@ -6370,7 +6490,7 @@ function playKnead(info){
     const rh = $('#knRhythm'); if (rh) rh.textContent = danger ? '…멈칫…' : '…';
     try { if (danger) SFX.kneadCrack(); } catch(e){}
   }, t1));
-  knead.timers.push(setTimeout(() => { if (knead.active && knead.phase === 'phase2') finishKnead(false); }, t1 + t2));
+  knead.timers.push(setTimeout(() => { if (knead.runId === runId && knead.active && knead.phase === 'phase2') finishKnead(false); }, t1 + t2));
 }
 function startKneadBurst(skipped){
   if (!knead.active || knead.phase === 'result') return;
@@ -6378,7 +6498,7 @@ function startKneadBurst(skipped){
   const info = knead.outcome; if (!info) return;
   knead.phase = 'burst'; knead.stageAt.burst = performance.now();
   const ov = $('#screenKnead');
-  ov.classList.remove('kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat');
+  ov.classList.remove('kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-phase-result', 'kn-video-dim');
   ov.classList.add('kn-burst-on');
   ov.classList.toggle('res-success', info.outcome === 'success');
   ov.classList.toggle('res-great', info.outcome === 'great');
@@ -6425,6 +6545,15 @@ function revealKneadResult(skipped){
     if (p > 0){ resPity.textContent = `🐾 꾹꾹이의 흔적 +${p} (+${p * ENH_PITY_BONUS_PER}%)`; resPity.classList.remove('hidden'); }
     else { resPity.textContent = ''; resPity.classList.add('hidden'); }
   }
+  // v4.6.5 — +10/+15/+20 돌파 보너스 표시 (결과 강화도 기준 · 새 돌파면 달성 강조)
+  const resBreak = $('#knResBreak');
+  if (resBreak){
+    const bAfter = enhBreakPct(info.after), bFrom = enhBreakPct(info.from);
+    if (bAfter > 0 && (info.outcome === 'success' || info.outcome === 'great')){
+      resBreak.textContent = `⚡ 돌파 보너스 ATK·HP +${bAfter}%` + (bAfter > bFrom ? ' 달성!' : ' 유지');
+      resBreak.classList.remove('hidden');
+    } else { resBreak.textContent = ''; resBreak.classList.add('hidden'); }
+  }
   // 영상이 떠 있는 상태에서 결과 표시: v4.6 loop=0 WebP를 정지 프레임으로 고정(또는 딤 처리)해 타이틀 가독성 확보, 탭 스킵이면 오디오 정지
   if (knead.video && knead.video.status === 'playing'){
     knead.video.skipped = !!skipped;
@@ -6442,11 +6571,22 @@ function finishKnead(skipped){
 function closeKnead(){
   clearKneadTimers();
   knead.active = false; knead.phase = 'idle';
+  knead.runId = (knead.runId || 0) + 1;   // v4.6.5 — 닫은 뒤 이전 강화의 남은 콜백 무효화
   const ov = $('#screenKnead'); ov.classList.add('hidden');
-  ov.classList.remove('kn-phase-result', 'kn-phase-video', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
+  ov.classList.remove('kn-phase-result', 'kn-phase-video', 'kn-video-dim', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
   resetKneadVideo();
-  if (knead.item && knead.item.outcome === 'destroy'){ knead.item = null; }   // (v4.1: destroy 결과 없음 — 안전 정리)
-  knead.outcome = null;
+  // v4.6.5 — 버스트/연기/파편·텍스트까지 완전히 비워 다음 강화에 이전 화면이 남지 않게 한다
+  const burstEl = $('#knBurst'); if (burstEl) burstEl.innerHTML = '';
+  const smokeEl = $('#knSmoke'); if (smokeEl) smokeEl.innerHTML = '';
+  const shardsEl = $('#knShards'); if (shardsEl) shardsEl.innerHTML = '';
+  const rhEl = $('#knRhythm'); if (rhEl) rhEl.textContent = '꾹… 꾹…';
+  const subEl = $('#knSub'); if (subEl) subEl.textContent = '';
+  const tEl = $('#knResTitle'); if (tEl) tEl.textContent = '제련 성공!';
+  const sEl = $('#knResSub'); if (sEl) sEl.textContent = '';
+  const rpEl = $('#knResPity'); if (rpEl){ rpEl.textContent = ''; rpEl.classList.add('hidden'); }
+  const rbEl = $('#knResBreak'); if (rbEl){ rbEl.textContent = ''; rbEl.classList.add('hidden'); }
+  const skEl = $('#knSkip'); if (skEl) skEl.textContent = '탭하면 결과 보기 ⏭';
+  knead.item = null; knead.outcome = null;
   if (!$('#modalGear').classList.contains('hidden')) renderGear();
   renderRoster(); if (activeScreen === 'battle') { /* 다음 전투부터 적용 */ }
 }
@@ -7807,12 +7947,13 @@ const JOB_SHORT2 = { cheese:'치즈', paladin:'호랑이', lancer:'하양', ninj
 
 /* ---------- v4.3 장비 보너스(임의 세트) · 전투력 · 후보 · 추천 자동 장착 ---------- */
 function gearBonusForList(list){
-  const out = { atkFlat:0, hpFlat:0, defFlat:0, spdFlat:0, sets:{}, items:{ weapon:null, armor:null, bell:null }, active:[] };
+  const out = { atkFlat:0, hpFlat:0, defFlat:0, spdFlat:0, enhPct:0, sets:{}, items:{ weapon:null, armor:null, bell:null }, active:[] };
   (list || []).forEach(it => {
     if (!it) return;
     out.items[it.slot] = it;
     const st = equipStats(it);
     out.atkFlat += st.atk || 0; out.hpFlat += st.hp || 0; out.defFlat += st.def || 0; out.spdFlat += st.spd || 0;
+    out.enhPct += enhBreakPct(it.lv);   // v4.6.5 — +10/+15/+20 돌파 보너스 합산
     out.sets[it.set] = (out.sets[it.set] || 0) + 1;
   });
   EQUIP_SET_IDS.forEach(s => { if ((out.sets[s] || 0) >= SET_BONUS_COUNT) out.active.push(s); });
@@ -7821,8 +7962,9 @@ function gearBonusForList(list){
 function combatWith(job, g, lv, gb){
   const b = statsFor(job, g, lv);
   const cb = 1 + codexBonusPct() / 100;
-  let atk = (b.atk + gb.atkFlat) * cb * (gb.active.includes('might') ? 1.20 : 1);
-  let hp = (b.hp + gb.hpFlat) * cb;
+  const ep = 1 + (gb.enhPct || 0) / 100;   // v4.6.5 — 돌파 보너스 곱연산(ATK·HP 전체)
+  let atk = (b.atk + gb.atkFlat) * cb * (gb.active.includes('might') ? 1.20 : 1) * ep;
+  let hp = (b.hp + gb.hpFlat) * cb * ep;
   const tb = titleBuff();
   if (tb.atkPct) atk *= 1 + tb.atkPct / 100;
   if (tb.hpPct) hp *= 1 + tb.hpPct / 100;
@@ -8443,10 +8585,22 @@ function makeAllyEl(a){
   if (tier === 2) aura = `<div class="hu-aura aring"></div>`;
   else if (tier === 3) aura = `<div class="hu-aura aglow"></div><div class="hu-aura aring"></div>`;
   else if (tier === 4) aura = `<div class="hu-aura aglow"></div><div class="hu-aura acircle"><i></i><i></i><i></i></div><div class="hu-spark"><i></i><i></i><i></i><i></i></div>`;
+  // v4.6.5 — 부위별 고강화 오라: 무기(광채·스파크) / 갑옷(발밑 방패진) / 방울(공전 빛방울) + 3부위 +20 풀오라
+  const gbNow = gearBonusFor(a.job);
+  const eW = Number(gbNow.items.weapon && gbNow.items.weapon.lv) || 0;
+  const eA = Number(gbNow.items.armor && gbNow.items.armor.lv) || 0;
+  const eB = Number(gbNow.items.bell && gbNow.items.bell.lv) || 0;
+  const enhLvOf = lv => lv >= 20 ? 20 : lv >= 15 ? 15 : lv >= 10 ? 10 : 0;
+  el.dataset.enhW = String(eW); el.dataset.enhA = String(eA); el.dataset.enhB = String(eB);
+  let enhAura = '';
+  if (eW >= 10){ el.classList.add('enh-w', 'enh-w' + enhLvOf(eW)); enhAura += `<div class="hu-enh hu-enh-w hu-enh-w${enhLvOf(eW)}"></div>`; }
+  if (eA >= 10){ el.classList.add('enh-a', 'enh-a' + enhLvOf(eA)); enhAura += `<div class="hu-enh hu-enh-a hu-enh-a${enhLvOf(eA)}"></div>`; }
+  if (eB >= 10){ el.classList.add('enh-b', 'enh-b' + enhLvOf(eB)); enhAura += `<div class="hu-enh hu-enh-b hu-enh-b${enhLvOf(eB)}"><i></i><i></i><i></i></div>`; }
+  if (eW >= 20 && eA >= 20 && eB >= 20){ el.classList.add('enh-full20'); enhAura += `<div class="hu-enh hu-enh-full"></div>`; }
   el.innerHTML = `
     <div class="hu-in">
       <div class="hu-spot"></div>
-      <div class="hu-shadow"></div>${aura}
+      <div class="hu-shadow"></div>${aura}${enhAura}
       <img class="hu-img" src="${art.src}" alt="" draggable="false">
       <div class="hu-st stun">💫</div>
       <div class="hu-buffmark">✨</div>
@@ -9379,7 +9533,9 @@ function openCmd(aw){
   const atEl = $('#cmdAttr'); atEl.textContent = ATTR[j.attr].icon; atEl.className = 'at-' + j.attr;
   const tcv = (AE.CFG && AE.CFG.TIER_SKILL) ? (AE.CFG.TIER_SKILL[tier] || AE.CFG.TIER_SKILL[1]) : null;
   const awNow = isAwakened(job, gid);
-  $('#cmdSpd').textContent = 'SPD ' + eng.spd + (tcv ? ` · ${tcv.grade} 스킬 ×${Number(tcv.power).toFixed(2)}` : '') + (awNow ? ' · ✨각성' : '');
+  $('#cmdSpd').textContent = 'SPD ' + eng.spd;
+  const smEl = $('#cmdSkillMult');
+  if (smEl){ const parts = []; if (tcv) parts.push(`${tcv.grade} 스킬 ×${Number(tcv.power).toFixed(2)}`); if (awNow) parts.push('✨ 각성'); smEl.textContent = parts.join(' · '); smEl.title = parts.join(' · '); }
   $('#cmdSkillIcon').textContent = JOB_ICON[job] || '⚡';
   $('#cmdSkillName').textContent = j.skill;
   const skDesc = (job === 'priest' || job === 'paladin' ? '기력 -2 · 아군 전체' : job === 'mage' || job === 'voltmage' ? '기력 -2 · 적 전체' : '기력 -2 · 대상 선택') + (tcv ? ` · ${tcv.grade} ×${Number(tcv.power).toFixed(2)}${tcv.splash ? ' · 확산' : ''}` : '');
@@ -12308,7 +12464,8 @@ function preload(){
 let gachaTab = 'hero';
 let gachaPortalOpen = false;
 let eqPullCount = 1;
-let gearHeroJob = null, gearSelUid = null, gearFilter = 'all', gearJobFilter = 'all', gearRoleFilter = 'all';
+let gearHeroJob = null, gearSelUid = null, gearFilter = 'all', gearJobFilter = 'all', gearRoleFilter = 'all', gearCanFilter = false;
+let gearBulkArmed = false, gearBulkTimer = null;
 let rewardTab = 'quests';
 let pendingImportCode = '';
 
@@ -12361,8 +12518,58 @@ function openGearModal(job){
   const ownedJobs = JOB_ORDER.filter(j => deployedFor(j));
   gearHeroJob = (job && deployedFor(job)) ? job : (team.find(j => j && deployedFor(j)) || ownedJobs[0] || 'cheese');
   if (gearSelUid && !gearItem(gearSelUid)) gearSelUid = null;
+  cancelGearBulkArm();
   $('#modalGear').classList.remove('hidden');
   renderGear();
+}
+/* v4.6.5 — ♻️ 골목·동네 일괄 분해 2탭 확인 (2.5초 자동 취소 · 다른 곳 탭 시 취소) */
+function gearBulkReset(){ clearTimeout(gearBulkTimer); gearBulkTimer = null; gearBulkArmed = false; }
+function updateGearBulkBtn(){
+  const b = $('#gearBulkBtn'), c = $('#gearBulkCancel'); if (!b) return;
+  if (gearBulkArmed){
+    const sum = gearBulkRefund(gearBulkTargets());
+    b.classList.add('armed');
+    b.textContent = `♻️ ${sum.count}개 분해 실행? 캣닙 가루 +${sum.stone} · 멸치 +${sum.gold}`;
+    b.title = '한 번 더 누르면 골목·동네 미착용 장비를 일괄 분해해요 (2.5초 후 자동 취소)';
+    if (c) c.classList.remove('hidden');
+  } else {
+    b.classList.remove('armed');
+    b.textContent = '♻️ 골목·동네 일괄 분해';
+    b.title = '미착용·미강화 골목(common)·동네(rare) 장비만 안전하게 일괄 분해';
+    if (c) c.classList.add('hidden');
+  }
+}
+function cancelGearBulkArm(){ if (!gearBulkArmed && !gearBulkTimer) return; gearBulkReset(); updateGearBulkBtn(); }
+function runGearBulkDisassemble(){
+  const targets = gearBulkTargets();
+  gearBulkReset();
+  if (!targets.length){ SFX.tick(); updateGearBulkBtn(); toast('분해할 골목·동네 장비가 없어요', 1800); return false; }
+  const uids = new Set(targets.map(it => it.uid));
+  const sum = gearBulkRefund(targets);
+  state.gear.inv = state.gear.inv.filter(it => !uids.has(it.uid));
+  state.cur.stone = (state.cur.stone || 0) + sum.stone;
+  state.cur.gold = (state.cur.gold || 0) + sum.gold;
+  if (sum.fang > 0) state.cur.fang = (state.cur.fang || 0) + sum.fang;
+  if (gearSelUid && !gearItem(gearSelUid)) gearSelUid = null;
+  saveGear(); saveCur(); onGearChanged(); renderHUD(); renderGear(); updateGearBulkBtn();
+  try { SFX.coin(); vibe(HAPTIC.tap); } catch(e){}
+  toast(`♻️ ${sum.count}개 일괄 분해! 캣닙 가루 +${sum.stone} · 멸치 +${sum.gold}`, 2200);
+  return true;
+}
+/* v4.6.5 — 이 화면에서 바로 착용: 장착/2탭 즉시 장착 공통 처리 */
+function gearDoEquip(it){
+  const r = equipItem(it.uid, gearHeroJob);
+  if (!r.ok){ SFX.tick(); toast('❌ ' + (r.msg || '장착 불가'), 2000); renderGear(); return false; }
+  gearSelUid = it.uid;
+  try { SFX.coin(); vibe(HAPTIC.tap); } catch(e){}
+  toast(`⚔️ ${equipName(it)} → ${JOBS[gearHeroJob].name} 장착!`, 1700);
+  renderGear(); renderRoster(); updateQuestBanner(); if (activeScreen === 'battle' && B) startStage(state.opt.stage);
+  return true;
+}
+function gearQuickEquip(it){
+  if (!it) return false;
+  if (it.by || bindEquipReason(it, gearHeroJob)){ gearSelUid = it.uid; SFX.tick(); renderGear(); return false; }
+  return gearDoEquip(it);
 }
 function renderGear(){
   if ($('#modalGear').classList.contains('hidden')) return;
@@ -12399,8 +12606,14 @@ function renderGear(){
   const setCounts = EQUIP_SET_IDS.filter(s => gb.sets[s]).map(s => `${EQUIP_SETS[s].icon} ${EQUIP_SETS[s].name} ${gb.sets[s]}/${SET_BONUS_COUNT}${gb.active.includes(s) ? ' ✓' : ''}`).join(' · ');
   sumRow.textContent = `세트: ${setCounts || '없음'}  |  ${JOBS[gearHeroJob].name} ${ATTR[JOBS[gearHeroJob].attr].icon}${ATTR[JOBS[gearHeroJob].attr].name}` + (gb.active.length ? ` → ${gb.active.map(s => EQUIP_SETS[s].desc).join(' / ')}` : '');
   sw.appendChild(sumRow);
-  const inv = state.gear.inv.slice().sort((a, b) => (EQUIP_TIERS[b.tier].idx - EQUIP_TIERS[a.tier].idx) || ((b.lv || 0) - (a.lv || 0)) || (a.uid < b.uid ? -1 : 1));
+  const inv = state.gear.inv.slice().sort((a, b) => {
+    // v4.6.5 — 현재 영웅이 바로 착용 가능한 미착용 장비를 맨 위로 (어두운 타 직업 장비 사이에 묻히지 않게)
+    const ra = (!bindEquipReason(a, gearHeroJob) && !a.by) ? 0 : 1;
+    const rb = (!bindEquipReason(b, gearHeroJob) && !b.by) ? 0 : 1;
+    return (ra - rb) || (EQUIP_TIERS[b.tier].idx - EQUIP_TIERS[a.tier].idx) || ((b.lv || 0) - (a.lv || 0)) || (a.uid < b.uid ? -1 : 1);
+  });
   const list = inv.filter(it => {
+    if (gearCanFilter && (bindEquipReason(it, gearHeroJob) || it.by === gearHeroJob)) return false;
     if (gearFilter !== 'all' && it.slot !== gearFilter) return false;
     if (gearRoleFilter !== 'all'){
       if (gearRoleFilter === 'any'){ if (it.slot !== 'bell') return false; }
@@ -12412,28 +12625,37 @@ function renderGear(){
     else if (gearJobFilter !== 'all'){ if (it.slot !== 'weapon' || it.job !== gearJobFilter) return false; }
     return true;
   });
-  $$('#gearFilters button').forEach(b => b.classList.toggle('on', b.dataset.slot === gearFilter));
+  $$('#gearFilters button').forEach(b => { if (b.dataset.can) b.classList.toggle('on', gearCanFilter); else b.classList.toggle('on', b.dataset.slot === gearFilter); });
   $$('#gearRoleChips button').forEach(b => b.classList.toggle('on', b.dataset.role === gearRoleFilter));
   const gj = $('#gearJobSel'); if (gj && gj.value !== gearJobFilter) gj.value = gearJobFilter;
-  $('#gearCount').textContent = `보유 ${inv.length}개` + (list.length !== inv.length ? ` · 표시 ${list.length}개` : '');
+  $('#gearCount').textContent = `보유 ${inv.length}개` + ((list.length !== inv.length || gearCanFilter) ? ` · 표시 ${list.length}개` : '');
   const grid = $('#gearGrid'); grid.innerHTML = '';
-  if (!list.length){ grid.innerHTML = `<div class="gear-empty-note">${inv.length ? '이 슬롯의 장비가 없어요.' : '장비가 없어요! 📦 장비 뽑기에서 상자를 열어 보세요.'}</div>`; }
+  if (!list.length){ grid.innerHTML = `<div class="gear-empty-note">${inv.length ? (gearCanFilter ? '이 영웅이 바로 착용 가능한 새 장비가 없어요. (착용 가능 칩을 다시 눌러 전체 보기)' : '이 슬롯의 장비가 없어요.') : '장비가 없어요! 📦 장비 뽑기에서 상자를 열어 보세요.'}</div>`; }
   list.forEach(it => {
     const b = document.createElement('button'); b.type = 'button';
     const aura = enhAuraCls(it), pn = itemPity(it);
-    b.className = `gitem g-${it.tier}` + (it.uid === gearSelUid ? ' sel' : '') + (bindEquipReason(it, gearHeroJob) ? ' no-bind' : '') + (aura ? ' ' + aura : ''); b.dataset.uid = it.uid; b.dataset.slot = it.slot; b.dataset.tier = it.tier; b.dataset.job = it.job || ''; b.dataset.group = it.group || ''; b.dataset.enh = String(it.lv || 0);
-    b.title = `${equipFullName(it)} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}` + (pn > 0 ? ` · ${enhPityBadge(it)}` : '');
-    b.innerHTML = `<span class="gi-set">${EQUIP_SETS[it.set].icon}</span><span class="gi-ico spr-ico" style="${gearIconStyle(it)}"></span>` + `<span class="gi-lv">${enhBadge(it)}</span>` + (pn > 0 ? `<span class="gi-pity">🐾 흔적 +${pn}</span>` : '') + (it.by ? `<span class="gi-by">${JOBS[it.by].short} ${JOBS[it.by].name.slice(0, 4)}</span>` : `<span class="gi-job">${it.slot === 'weapon' ? (JOBS[it.job] ? JOBS[it.job].short + ' 전용' : '') : it.slot === 'armor' ? groupLabel(it.group) : '공용'}</span>`);
-    b.addEventListener('click', () => { gearSelUid = it.uid; SFX.tick(); renderGear(); });
+    const cap = enhCapOf(it), bk = enhBreakPct(it.lv);
+    const canHere = !bindEquipReason(it, gearHeroJob) && !it.by;
+    b.className = `gitem g-${it.tier}` + (it.uid === gearSelUid ? ' sel' : '') + (bindEquipReason(it, gearHeroJob) ? ' no-bind' : '') + (canHere ? ' can-equip' : '') + (aura ? ' ' + aura : ''); b.dataset.uid = it.uid; b.dataset.slot = it.slot; b.dataset.tier = it.tier; b.dataset.job = it.job || ''; b.dataset.group = it.group || ''; b.dataset.enh = String(it.lv || 0);
+    b.title = `${equipFullName(it)} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}` + (bk > 0 ? ` · 돌파 보너스 ATK·HP +${bk}%` : '') + (pn > 0 ? ` · ${enhPityBadge(it)}` : '') + (canHere ? ' · 탭 두 번 = 바로 장착' : '');
+    b.innerHTML = `<span class="gi-set">${EQUIP_SETS[it.set].icon}</span><span class="gi-ico spr-ico" style="${gearIconStyle(it)}"></span>`
+      + (cap > 0 ? `<span class="gi-lv">+${it.lv || 0}</span>` : '')
+      + (pn > 0 ? `<span class="gi-pity">🐾 +${pn}</span>` : '')
+      + (it.by ? `<span class="gi-by">${JOBS[it.by] ? JOBS[it.by].name : '장착'}</span>` : `<span class="gi-job">${it.slot === 'weapon' ? (JOBS[it.job] ? JOBS[it.job].short + ' 전용' : '') : it.slot === 'armor' ? groupLabel(it.group) : '공용'}</span>`);
+    b.addEventListener('click', () => {
+      if (gearSelUid === it.uid){ gearQuickEquip(it); return; }   // v4.6.5 — 같은 칸 2탭 = 즉시 장착
+      gearSelUid = it.uid; SFX.tick(); renderGear();
+    });
     grid.appendChild(b);
   });
   renderGearDetail();
+  updateGearBulkBtn();
 }
 function renderGearDetail(){
   const el = $('#gearDetail'); if (!el) return; el.innerHTML = '';
   const it = gearSelUid ? gearItem(gearSelUid) : null;
   if (!it){
-    el.innerHTML = `<div class="gd-empty">장비를 선택하면 장착 · 🐾 꾹꾹이 제련 · 분해를 할 수 있어요. (${JOBS[gearHeroJob].name} → ⚔️ 무기는 직업 전용 · ${ROLE_GROUPS[jobGroupOf(gearHeroJob)].icon} ${groupLabel(jobGroupOf(gearHeroJob))} 갑옷 · 🔔 방울은 전 영웅 공용 / 골목·동네=강화 불가 · 대장=최대 +10 · 전설=최대 +20)</div>`;
+    el.innerHTML = `<div class="gd-empty">장비를 선택하면 장착 · 🐾 꾹꾹이 제련 · 분해를 할 수 있어요. (${JOBS[gearHeroJob].name} → ⚔️ 무기는 직업 전용 · ${ROLE_GROUPS[jobGroupOf(gearHeroJob)].icon} ${groupLabel(jobGroupOf(gearHeroJob))} 갑옷 · 🔔 방울은 전 영웅 공용 / 골목·동네=강화 불가 · 대장=최대 +10 · 전설=최대 +20 · 아이콘 한 번 더 탭 = 바로 장착)</div>`;
     return;
   }
   const t = EQUIP_TIERS[it.tier];
@@ -12446,40 +12668,42 @@ function renderGearDetail(){
   const pityN = itemPity(it);
   const pityBonus = Math.min(ENH_PITY_BONUS_MAX, pityN * ENH_PITY_BONUS_PER);
   const auraCls = enhAuraCls(it);
+  const breakPct = enhBreakPct(it.lv);
+  // v4.6.5 — 상세창은 한두 줄 컴팩트: [스탯 · 돌파 보너스 · 흔적] + [제련 상태/재료/부족 사유]
   let line2 = '';
   if (cap <= 0){
     line2 = `<span class="warn">🚫 ${t.name} 등급은 강화 불가 (분해·장착 전용)</span>`;
   } else if (!c){
-    line2 = cap >= ENH_MAX ? `<span class="ok">✨ +20 최고 강화 달성! (+${lvNow} / +${cap})</span>` : `<span class="ok">✨ ${t.name} 등급 최대 +${cap}강 달성! (+${lvNow} / +${cap} · 파괴 없음)</span>`;
+    line2 = cap >= ENH_MAX ? `<span class="ok">✨ +20 최고 강화 달성! (+${lvNow}/${cap})</span>` : `<span class="ok">✨ ${t.name} 등급 최대 +${cap}강 달성! (+${lvNow}/${cap} · 파괴 없음)</span>`;
   } else {
-    line2 = `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}+${lvNow} → +${c.level} / +${cap} (성공 ${c.rate}%${c.pityBonus > 0 ? ` = ${c.baseRate}% + 🐾 +${c.pityBonus}%p` : ''})</span> · 재료 <span class="fic fic-anchovy"></span>${c.gold}멸치 · <span class="fic fic-catnip"></span>${c.stone}${c.fang ? ' · <span class="fic fic-bell"></span>' + c.fang : ''}` + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% 확률로 -1강 (최소 +${ENH_DOWN_FLOOR} 보호 · 파괴 없음)</span>` : '') + (block ? ` · <span class="warn">${block}</span>` : '');
+    line2 = (block ? `<span class="warn">⚠️ ${block}</span> · ` : '')
+      + `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}제련 +${lvNow}→+${c.level} (성공 ${c.rate}%${c.pityBonus > 0 ? ` = ${c.baseRate}%+🐾${c.pityBonus}%p` : ''})</span>`
+      + ` · <span class="fic fic-anchovy"></span>${c.gold} · <span class="fic fic-catnip"></span>${c.stone}` + (c.fang ? ` · <span class="fic fic-bell"></span>${c.fang}` : '')
+      + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% -1강 (최소 +${ENH_DOWN_FLOOR} 보호)</span>` : '');
   }
-  const pityLine = pityN > 0
-    ? `<div class="gd-line gd-pity-line"><span class="pity-badge">🐾 꾹꾹이의 흔적 +${pityN} (+${pityBonus}%)</span><span>다음 성공률 +${pityBonus}%p 반영</span></div>`
-    : `<div class="gd-line gd-pity-line"><span style="color:var(--muted)">🐾 꾹꾹이의 흔적 0 · 실패마다 +3%p (최대 10스택 +30%p)</span></div>`;
+  const emph = `${equipStatText(it)}` + (breakPct > 0 ? ` · <span class="ok">⚡ 돌파 보너스 ATK·HP +${breakPct}%</span>` : '') + (pityN > 0 ? ` · <span class="pity-badge">🐾 흔적 +${pityN} (+${pityBonus}%)</span>` : '');
+  const dr = disassembleRefund(it);
+  const disTitle = `분해 시 캣닙 가루 +${dr.stone} · 멸치 +${dr.gold}` + (dr.fang > 0 ? ` · 황금 방울 +${dr.fang}` : '');
+  const disBtnTxt = dr.fang > 0 ? `♻️ 분해 · 🔔 황금 방울 +${dr.fang}` : '♻️ 분해';
   const enhBtnTxt = cap <= 0 ? `🚫 강화 불가 (${t.name})` : (c ? `🐾 꾹꾹이 제련 +${c.level}${c.dropPct ? ` ⚠️ 하락 ${c.dropPct}%` : ''}` : `✨ 최대 강화 완료 (+${lvNow}/${cap})`);
+  const lineTitle = (emph + ' · ' + line2).replace(/<[^>]*>/g, '').replace(/"/g, '&quot;');
   el.innerHTML = `
     <span class="gd-ico spr-ico g-${it.tier}${auraCls ? ' ' + auraCls : ''}" style="${gearIconStyle(it)}" data-enh="${lvNow}"></span>
     <div class="gd-info">
-      <div class="gd-name">${equipFullName(it)} <small style="font-size:calc(var(--u)*8.6);color:var(--muted)">${gearBindNote(it)} · ${t.name} · ${enhCapText(it)} · ${it.by ? '장착: ' + JOBS[it.by].name : '미장착'}</small></div>
-      <div class="gd-line">${equipStatText(it)} · 세트 ${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].desc}</div>
-      <div class="gd-line">제련 ${line2}</div>
-      ${pityLine}
+      <div class="gd-name">${equipFullName(it)} <small style="font-size:calc(var(--u)*8.8);color:var(--muted)">${gearBindNote(it)} · ${t.name} · ${enhCapText(it)} · ${it.by ? '장착: ' + JOBS[it.by].name : '미장착'}</small></div>
+      <div class="gd-line" title="${lineTitle}">${emph} · ${line2}</div>
     </div>
     <div class="gd-btns">
-      ${equippedHere ? `<button class="btn-ghost" data-gact="unequip">해제</button>` : `<button class="btn-gold2" data-gact="equip" ${bad ? 'disabled' : 'title="' + bad + '"'}>${bad ? gearBindLabel(it) : '장착'}</button>`}
+      ${equippedHere ? `<button class="btn-gold2 gd-main" data-gact="unequip">해제</button>` : `<button class="btn-gold gd-main" data-gact="equip" ${bad ? 'disabled' : 'title="' + bad + '"'}>${bad ? gearBindLabel(it) : '장착'}</button>`}
       <button class="btn-gold" data-gact="enhance" ${block ? 'disabled title="' + block + '"' : ''}>${enhBtnTxt}</button>
-      <button class="btn-danger2" data-gact="dis" ${it.by ? 'disabled' : ''}>♻️ 분해</button>
+      <button class="btn-danger2" data-gact="dis" ${it.by ? 'disabled' : ''} title="${disTitle}">${disBtnTxt}</button>
     </div>`;
   $$('#gearDetail [data-gact]').forEach(b => b.addEventListener('click', () => onGearAction(b.dataset.gact)));
 }
 function onGearAction(act){
   const it = gearSelUid ? gearItem(gearSelUid) : null; if (!it) return;
   if (act === 'equip'){
-    const r = equipItem(it.uid, gearHeroJob);
-    if (!r.ok){ SFX.tick(); toast('❌ ' + (r.msg || '장착 불가'), 2000); renderGear(); return; }
-    SFX.coin(); toast(`⚔️ ${equipName(it)} → ${JOBS[gearHeroJob].name} 장착!`, 1800);
-    renderGear(); renderRoster(); updateQuestBanner(); if (activeScreen === 'battle' && B) startStage(state.opt.stage);
+    gearDoEquip(it);
   } else if (act === 'unequip'){
     unequipItem(it.uid); SFX.click(); toast('↩️ 장비를 해제했어요.', 1400); renderGear(); renderRoster();
   } else if (act === 'enhance'){
@@ -12487,7 +12711,8 @@ function onGearAction(act){
   } else if (act === 'dis'){
     const r = disassembleItem(it.uid);
     if (!r.ok){ SFX.tick(); toast(r.reason === 'equipped' ? '장착 중인 장비는 분해할 수 없어요!' : '분해할 수 없어요.', 1700); return; }
-    SFX.coin(); toast(`♻️ 분해 완료! 💎 캣닙 가루 +${r.refund.stone} · 💠 멸치 +${r.refund.gold}`, 2000); renderGear();
+    if (gearSelUid && !gearItem(gearSelUid)) gearSelUid = null;
+    SFX.coin(); toast(`♻️ 분해 완료! 💎 캣닙 가루 +${r.refund.stone} · 💠 멸치 +${r.refund.gold}` + (r.refund.fang > 0 ? ` · 🔔 황금 방울 +${r.refund.fang}` : ''), 2200); renderGear();
   }
 }
 
@@ -12720,10 +12945,10 @@ function bind(){
   document.addEventListener('click', e => {
     const b = e.target && e.target.closest ? e.target.closest('[data-close]') : null;
     if (!b) return;
-    SFX.click(); const t = document.getElementById(b.dataset.close); if (t) t.classList.add('hidden');
+    SFX.click(); const t = document.getElementById(b.dataset.close); if (t){ t.classList.add('hidden'); if (t.id === 'modalGear') cancelGearBulkArm(); }
   });
   document.addEventListener('pointerdown', e => {
-    if (e.target && e.target.classList && e.target.classList.contains('modal')) e.target.classList.add('hidden');
+    if (e.target && e.target.classList && e.target.classList.contains('modal')){ e.target.classList.add('hidden'); if (e.target.id === 'modalGear') cancelGearBulkArm(); }
   });
 
   // victory / defeat — 승리 후 자동으로 다음 스테이지로 넘어가지 않는다 · 주행동은 '🗺️ 원정 맵으로'(사용자가 핀을 직접 선택)
@@ -12861,7 +13086,50 @@ function bind(){
   const btnGear = $('#btnGear'); if (btnGear) btnGear.addEventListener('click', () => { SFX.unlock(); SFX.click(); openGearModal(teamList().find(Boolean)); });
   const btnOpenGear = $('#btnOpenGear'); if (btnOpenGear) btnOpenGear.addEventListener('click', () => { SFX.unlock(); SFX.click(); openGearModal(teamList().find(Boolean)); });
   const gearFilters = $('#gearFilters');
-  if (gearFilters) gearFilters.addEventListener('click', ev => { const b = ev.target.closest('[data-slot]'); if (!b) return; SFX.tick(); gearFilter = b.dataset.slot; renderGear(); });
+  if (gearFilters) gearFilters.addEventListener('click', ev => {
+    const can = ev.target.closest('[data-can]');
+    if (can){ SFX.tick(); gearCanFilter = !gearCanFilter; renderGear(); return; }
+    const b = ev.target.closest('[data-slot]'); if (!b) return; SFX.tick(); gearFilter = b.dataset.slot; renderGear();
+  });
+  // v4.6.5 — ♻️ 일괄 분해(2탭 확인) · ⚡ 추천 자동 장착 · 바깥 탭 시 확인 취소
+  const gearBulkBtnEl = $('#gearBulkBtn');
+  if (gearBulkBtnEl) gearBulkBtnEl.addEventListener('click', () => {
+    SFX.unlock();
+    const targets = gearBulkTargets();
+    if (!targets.length){ SFX.tick(); toast('분해할 골목·동네 장비가 없어요', 1800); return; }
+    if (!gearBulkArmed){
+      gearBulkArmed = true; SFX.click();
+      clearTimeout(gearBulkTimer);
+      gearBulkTimer = setTimeout(() => { if (!gearBulkArmed) return; gearBulkReset(); updateGearBulkBtn(); }, 2500);
+      updateGearBulkBtn();
+      return;
+    }
+    SFX.click();
+    runGearBulkDisassemble();
+  });
+  const gearBulkCancelEl = $('#gearBulkCancel');
+  if (gearBulkCancelEl) gearBulkCancelEl.addEventListener('click', () => { SFX.tick(); cancelGearBulkArm(); });
+  document.addEventListener('pointerdown', ev => {
+    if (!gearBulkArmed) return;
+    const hit = ev.target && ev.target.closest ? ev.target.closest('#gearBulkBtn, #gearBulkCancel') : null;
+    if (!hit) cancelGearBulkArm();
+  }, true);
+  const gearAutoBtnEl = $('#gearAutoBtn');
+  if (gearAutoBtnEl) gearAutoBtnEl.addEventListener('click', () => {
+    SFX.unlock();
+    const job = gearHeroJob;
+    if (!job || !deployedFor(job)){ SFX.tick(); toast('자동 장착할 영웅이 없어요.', 1600); return; }
+    const r = autoEquipBest(job);
+    renderGear(); renderRoster(); updateQuestBanner(); if (activeScreen === 'battle' && B) startStage(state.opt.stage);
+    if (!r.ok){
+      SFX.tick();
+      if (r.reason === 'no_upgrade') toast(`⚡ ${JOBS[job].name}은 이미 최고 장비를 착용 중! (전투력 ${Number(r.power || 0).toLocaleString()})`, 2000);
+      else toast('⚡ 자동 장착할 수 있는 새 장비가 없어요.', 1800);
+      return;
+    }
+    try { SFX.levelup(); vibe(HAPTIC.enhOk); } catch(e){}
+    toast(`⚡ ${JOBS[job].name} 추천 자동 장착! ${r.changed}칸 교체 · 전투력 ${Number(r.power || 0).toLocaleString()} (+${Number(r.gain || 0).toLocaleString()})`, 2200);
+  });
   const gearRoleChips = $('#gearRoleChips');
   if (gearRoleChips) gearRoleChips.addEventListener('click', ev => { const b = ev.target.closest('[data-role]'); if (!b) return; SFX.tick(); gearRoleFilter = b.dataset.role; renderGear(); });
   const gearJobSel = $('#gearJobSel');
@@ -14808,6 +15076,32 @@ const V462_QA = {
   },
 };
 window.__atb.v462 = V462_QA;
+
+/* ------------------------------------------------------------
+   v4.6.5 QA hooks — 일괄 분해 · 전설 황금 방울 +2 · 강화 구간 가속/돌파 보너스
+------------------------------------------------------------ */
+const V465_QA = {
+  version(){ return 'v4.6.5'; },
+  constants(){ return { disFang: EQUIP_TIER_IDS.reduce((o, t) => { o[t] = EQUIP_TIERS[t].disFang || 0; return o; }, {}),
+    k: [0,1,5,10,11,15,16,20].reduce((o, lv) => { o[lv] = +enhScaleK(lv).toFixed(4); return o; }, {}),
+    breakPct: [0,9,10,14,15,19,20].reduce((o, lv) => { o[lv] = enhBreakPct(lv); return o; }, {}) }; },
+  stats(uid){ const it = gearItem(uid); return it ? { tier: it.tier, lv: it.lv || 0, stats: equipStats(it), text: equipStatText(it), breakPct: enhBreakPct(it.lv) } : null; },
+  bonus(job){ const gb = gearBonusFor(job); return { atkFlat: gb.atkFlat, hpFlat: gb.hpFlat, defFlat: gb.defFlat, spdFlat: gb.spdFlat, enhPct: gb.enhPct, active: gb.active.slice() }; },
+  combat(job){ const d = deployedFor(job); if (!d) return null; const gb = gearBonusFor(job); const cs = combatWith(job, d.g, d.card.lv, gb); return { atk: cs.atk, hp: cs.hp, spd: cs.spd, def: cs.def, enhPct: gb.enhPct, power: Math.round(combatPowerOf(cs)) }; },
+  bulkTargets(){ return gearBulkTargets().map(it => ({ uid: it.uid, tier: it.tier, slot: it.slot, lv: it.lv || 0 })); },
+  bulkArmed(){ return gearBulkArmed; },
+  bulkArm(){ const b = $('#gearBulkBtn'); if (b) b.click(); return gearBulkArmed; },
+  bulkCancel(){ cancelGearBulkArm(); return gearBulkArmed; },
+  bulkClick(){ const b = $('#gearBulkBtn'); if (!b) return null; b.click(); return { armed: gearBulkArmed, items: state.gear.inv.length }; },
+  bulkBtn(){ const b = $('#gearBulkBtn'), c = $('#gearBulkCancel'); const r = el => { if (!el) return null; const x = el.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.top), Math.round(x.right), Math.round(x.bottom)]; }; return b ? { text: b.textContent, armed: b.classList.contains('armed'), hidden: b.classList.contains('hidden'), rect: r(b), cancelVisible: !!c && !c.classList.contains('hidden'), cancelRect: r(c) } : null; },
+  autoBtn(){ const b = $('#gearAutoBtn'); const x = b ? b.getBoundingClientRect() : null; return b ? { text: b.textContent, rect: [Math.round(x.left), Math.round(x.top), Math.round(x.right), Math.round(x.bottom)] } : null; },
+  auto(){ return autoEquipBest(gearHeroJob); },
+  battleAuras(){ return Array.from(document.querySelectorAll('#heroLayer .hu.ally')).map(el => ({ job: el.dataset.job, cls: el.className, enhW: el.dataset.enhW, enhA: el.dataset.enhA, enhB: el.dataset.enhB, layers: Array.from(el.querySelectorAll('.hu-enh')).map(x => x.className), orbs: el.querySelectorAll('.hu-enh-b i').length })); },
+  cmdBar(){ const q = s => { const el = document.querySelector(s); if (!el) return null; const r = el.getBoundingClientRect(); return { txt: el.textContent.trim(), rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)] }; }; return { head: q('#cmdPanel .cmd-head'), who: q('#cmdPanel .cmd-who'), name: q('#cmdName'), spd: q('#cmdSpd'), mult: q('#cmdSkillMult'), energy: q('#cmdEnergy'), hpCol: q('#cmdPanel .cmd-hp'), hpTxt: q('#cmdHpTxt'), panel: q('#cmdPanel') }; },
+  detail(){ const gd = $('#gearDetail'); const r = el => { if (!el) return null; const x = el.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.top), Math.round(x.right), Math.round(x.bottom)]; }; return gd ? { text: gd.textContent.replace(/\s+/g, ' ').trim(), btns: Array.from(gd.querySelectorAll('.gd-btns button')).map(b => ({ txt: b.textContent.trim(), cls: b.className, disabled: b.disabled, rect: r(b) })), info: r(gd.querySelector('.gd-info')), lineTitle: gd.querySelector('.gd-line') ? gd.querySelector('.gd-line').title : '' } : null; },
+  layout(){ const g = $('#gearGrid'), it = g ? g.querySelector('.gitem') : null; const r = el => { if (!el) return null; const x = el.getBoundingClientRect(); return [Math.round(x.left), Math.round(x.top), Math.round(x.right), Math.round(x.bottom)]; }; const cs = g ? getComputedStyle(g) : null; return { box: r($('#modalGear .gear-box')), head: r($('#modalGear .gear-head')), body: r($('#modalGear .gear-body')), left: r($('#modalGear .gear-left')), right: r($('#modalGear .gear-right')), grid: r(g), detail: r($('#gearDetail')), gdBtn: r($('.gd-btns')), firstItem: r(it), itemH: it ? Math.round(it.getBoundingClientRect().height) : null, itemW: it ? Math.round(it.getBoundingClientRect().width) : null, cols: cs ? cs.gridTemplateColumns.split(' ').length : null, rows: cs ? cs.gridAutoRows : null, count: g ? g.querySelectorAll('.gitem').length : 0, topTexts: g ? Array.from(g.querySelectorAll('.gitem')).slice(0, 6).map(x => ({ cls: x.className, text: x.textContent.replace(/\s+/g, ' ').trim() })) : [] }; },
+};
+window.__atb.v465 = V465_QA;
 
 init();
 })();
