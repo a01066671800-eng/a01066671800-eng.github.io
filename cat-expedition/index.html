@@ -3004,6 +3004,25 @@ small{font-weight:600;}
 #screenComboCut .combo-title{font-family:'Jua',sans-serif; font-size:calc(var(--u)*32); line-height:1.05; color:#fff; text-shadow:0 calc(var(--u)*3) 0 #0a3a5a, 0 0 calc(var(--u)*20) rgba(130,225,255,.95);}
 #screenComboCut .combo-sub{font-size:calc(var(--u)*11); font-weight:800; color:#e6f7ff; padding:calc(var(--u)*2) calc(var(--u)*10); border-radius:999px; background:rgba(6,18,30,.72); border:1px solid rgba(150,225,255,.8);}
 #screenComboCut .sc-skip{position:absolute; right:calc(var(--u)*14); bottom:calc(var(--u)*12); font-family:'Jua',sans-serif; font-size:calc(var(--u)*11.5); color:#fff; padding:calc(var(--u)*4) calc(var(--u)*12); border-radius:999px; background:rgba(10,6,20,.72); border:1px solid rgba(255,220,130,.75); animation:blink 1.2s ease-in-out infinite; pointer-events:none;}
+/* ---------- v4.6.2: 🥫 참치캔 따기 개봉 연출 (normal 2562ms / legend 3187ms · loop=0 WebP 1회 재생) ---------- */
+#screenTunaOpen{z-index:140; background:#0b0714; cursor:pointer; overflow:hidden;}
+#screenTunaOpen .tuna-vid{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; display:block;}
+#screenTunaOpen .tuna-vid.hidden{display:none;}
+#screenTunaOpen.on .tuna-vid{animation:scIn .14s ease-out both;}
+#screenTunaOpen .tuna-fallback{position:absolute; inset:0; opacity:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%, #6b4a12 0%, #2b1a06 48%, #080503 100%); transition:opacity .15s;}
+#screenTunaOpen.fallback .tuna-fallback{opacity:1;}
+#screenTunaOpen .tuna-fb-ring{position:absolute; left:50%; top:50%; width:calc(var(--u)*280); height:calc(var(--u)*280); transform:translate(-50%,-50%); border-radius:50%; border:calc(var(--u)*4) solid rgba(255,224,130,.7); box-shadow:0 0 calc(var(--u)*40) rgba(255,190,70,.65), inset 0 0 calc(var(--u)*50) rgba(255,190,70,.4); animation:tunaRing 1s ease-out infinite;}
+@keyframes tunaRing{0%{transform:translate(-50%,-50%) scale(.35); opacity:.9;}100%{transform:translate(-50%,-50%) scale(1.3); opacity:0;}}
+#screenTunaOpen .tuna-fb-can{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:calc(var(--u)*110); line-height:1; filter:drop-shadow(0 0 calc(var(--u)*24) rgba(255,210,90,.9)); animation:tunaCanPop .95s cubic-bezier(.2,1.5,.4,1) both;}
+@keyframes tunaCanPop{0%{transform:translate(-50%,-50%) scale(.3) rotate(-18deg); opacity:0;}35%{opacity:1; transform:translate(-50%,-50%) scale(1.08) rotate(4deg);}100%{transform:translate(-50%,-50%) scale(1) rotate(0deg); opacity:1;}}
+#screenTunaOpen .tuna-fb-spark i{position:absolute; left:50%; top:50%; width:var(--sz,10px); height:var(--sz,10px); border-radius:50%; background:radial-gradient(circle, #fff8d0, #ffc94a 60%, transparent 72%); opacity:0;}
+#screenTunaOpen.fallback .tuna-fb-spark i{animation:tunaSpark .95s cubic-bezier(.15,.7,.3,1) var(--dl,0s) both;}
+@keyframes tunaSpark{0%{opacity:0; transform:translate(-50%,-50%) scale(.4);}18%{opacity:1;}100%{opacity:0; transform:translate(calc(-50% + var(--tx,0px)), calc(-50% + var(--ty,0px))) scale(1.1);}}
+#screenTunaOpen .tuna-vig{position:absolute; inset:0; pointer-events:none; z-index:2; background:linear-gradient(180deg, rgba(4,3,10,.45) 0%, transparent 22%, transparent 76%, rgba(4,3,10,.72) 100%);}
+#screenTunaOpen .tuna-top{position:absolute; left:calc(var(--u)*16); bottom:calc(var(--u)*14); display:flex; flex-direction:column; align-items:flex-start; gap:calc(var(--u)*2); z-index:5; pointer-events:none;}
+#screenTunaOpen .tuna-badge{font-family:'Jua',sans-serif; font-size:calc(var(--u)*10); color:#3a2202; background:linear-gradient(180deg,#fff0bd,#ffc94a); border-radius:999px; padding:calc(var(--u)*1.5) calc(var(--u)*9);}
+#screenTunaOpen .tuna-title{font-family:'Jua',sans-serif; font-size:calc(var(--u)*30); line-height:1.05; color:#fff; text-shadow:0 calc(var(--u)*3) 0 #6b3c00, 0 0 calc(var(--u)*20) rgba(255,205,90,.95);}
+#screenTunaOpen .tuna-skip{position:absolute; right:calc(var(--u)*14); bottom:calc(var(--u)*12); z-index:7; font-family:'Jua',sans-serif; font-size:calc(var(--u)*11.5); color:#fff; padding:calc(var(--u)*4) calc(var(--u)*12); border-radius:999px; background:rgba(10,6,20,.72); border:1px solid rgba(255,220,130,.75); animation:blink 1.2s ease-in-out infinite; pointer-events:none;}
 #comboBanner{position:absolute; left:50%; top:30%; transform:translate(-50%,-50%); z-index:56; pointer-events:none; font-family:'Jua',sans-serif; font-size:calc(var(--u)*40); color:#e8f8ff; white-space:nowrap; text-shadow:0 calc(var(--u)*4) 0 #0a3a5a, 0 0 calc(var(--u)*24) rgba(120,220,255,.95);}
 #comboBanner.hidden{display:none;}
 #comboBanner.show{animation:comboBannerIn 1.2s ease both;}
@@ -3666,6 +3685,23 @@ small{font-weight:600;}
     </div>
   </section>
 
+  <!-- ============ v4.6.2: 🥫 참치캔 따기 개봉 연출 (assets/tuna/tuna_open_normal.webp 2562ms · tuna_open_legend.webp 3187ms + .m4a) ============ -->
+  <section id="screenTunaOpen" class="overlay hidden" aria-label="참치캔 개봉 연출">
+    <img id="tunaOpenVid" class="tuna-vid hidden" alt="" aria-hidden="true">
+    <div class="tuna-fallback" id="tunaFallback" aria-hidden="true">
+      <div class="tuna-fb-spark" id="tunaFbSpark"></div>
+      <div class="tuna-fb-ring"></div>
+      <div class="tuna-fb-can">🥫</div>
+    </div>
+    <div class="tuna-vig"></div>
+    <div class="tuna-top">
+      <span class="tuna-badge">참치캔 개봉</span>
+      <span class="tuna-title">🥫 참치캔 따기</span>
+    </div>
+    <div class="tuna-skip" id="tunaSkip" aria-label="tap to skip">탭하면 스킵 ⏭</div>
+    <audio id="tunaOpenAudio" preload="auto"></audio>
+  </section>
+
   <!-- ============ v4.6: 1호 히든 합동 필살기 ❄️ 빙설 파쇄 컷인 (assets/combo/combo_frost_rain.webp 3187ms + .m4a 3114ms) ============ -->
   <section id="screenComboCut" class="overlay hidden" aria-label="합동 필살기 빙설 파쇄">
     <img id="comboVid" class="combo-vid hidden" alt="">
@@ -3951,7 +3987,7 @@ small{font-weight:600;}
   <div id="menuDrawer" class="hidden" role="dialog" aria-modal="true" aria-label="메뉴">
     <div class="drawer">
       <div class="drawer-head"><h3 class="title-jua">☰ 메뉴</h3><button class="x-btn" data-close="menuDrawer" aria-label="닫기">✕</button></div>
-      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.6</div>
+      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.6.2</div>
       <button id="btnSound" class="drawer-row" type="button"><span class="dr-ic" id="btnSoundIco">🔊</span><span class="dr-tx"><b>소리 · BGM</b><small id="btnSoundLbl">켜짐 · 판타지 BGM 4곡</small></span><span class="dr-sw on" id="swSound"></span></button>
       <button id="btnCutin" class="drawer-row" type="button"><span class="dr-ic">🎬</span><span class="dr-tx"><b>스킬 컷인</b><small id="btnCutinLbl">켜짐 · 스킬 연출 재생</small></span><span class="dr-sw on" id="swCutin"></span></button>
       <div class="drawer-note">난이도(노말 · 하드 · 지옥)는 <b>원정 맵</b>과 <b>전투 화면</b> 하단에서 바꿀 수 있어요.</div>
@@ -6075,6 +6111,7 @@ function equipPullCost(boxId, n){
 }
 function pullEquip(boxId, n){
   const box = EQ_GACHA[boxId]; if (!box) return { ok:false, reason:'box' };
+  if (tunaOpen.active) return { ok:false, reason:'busy' };   // v4.6.2: 개봉 연출 재생 중 중복 뽑기 방지 (중복 차감·모달 중복 방지)
   n = Number(n) >= 10 ? 10 : 1;
   const cost = equipPullCost(boxId, n);
   if ((state.cur[box.costKind] || 0) < cost) return { ok:false, reason:'cost', need: cost, kind: box.costKind };
@@ -6085,9 +6122,11 @@ function pullEquip(boxId, n){
   countDaily('gearPulls', n);
   saveGear(); saveCur(); saveEqPity();
   SFX.unlock(); SFX.coin();
-  showGearPullResult(box, got);
+  // v4.6.2: 결과 모달 전에 참치캔 개봉 연출 1회 재생 — 전설(tier==='legend') 1개 이상이면 legend, 아니면 normal
+  const legendGot = got.some(it => it && it.tier === 'legend');
+  playTunaOpen(legendGot ? 'legend' : 'normal', () => { showGearPullResult(box, got); });
   renderHUD(); renderGachaCounts(); updateRewardBadge(); updateQuestBanner();
-  return { ok:true, items: got, cost, n };
+  return { ok:true, items: got, cost, n, tunaKind: legendGot ? 'legend' : 'normal' };
 }
 
 /* ---------- 꾹꾹이 제련 (v4.5: 3단 긴장감 · +2강 대성공 · 영상 슬롯 · 꾹꾹이의 흔적) ---------- */
@@ -9777,6 +9816,124 @@ function onCombo(e){
   const fl = $('#hitFlash'); if (fl){ fl.classList.remove('show', 'red', 'gold'); void fl.offsetWidth; fl.classList.add('show', 'gold'); setTimeout(() => fl.classList.remove('show', 'gold'), 320); }
 }
 
+/* ---------- v4.6.2: 🥫 참치캔 따기 개봉 연출 — 결과 모달 전 풀스크린 1회 재생 ----------
+   assets/tuna/tuna_open_normal.webp 2562ms(+.m4a 2405ms) · tuna_open_legend.webp 3187ms(+.m4a 3112ms)
+   · 10연에 전설(tier==='legend') 1개 이상이면 legend, 아니면 normal
+   · tap to skip · 404/로드 실패/오디오 차단/음소거 폴백 · loop=0 반복 방지(src 해제 + 오버레이 숨김) */
+const TUNA_OPEN_SRC = {
+  normal: { webp:'assets/tuna/tuna_open_normal.webp', m4a:'assets/tuna/tuna_open_normal.m4a' },
+  legend: { webp:'assets/tuna/tuna_open_legend.webp', m4a:'assets/tuna/tuna_open_legend.m4a' },
+};
+const TUNA_OPEN_MS = { normal: 2562, legend: 3187 };
+const TUNA_OPEN_AUDIO_MS = { normal: 2405, legend: 3112 };
+const TUNA_OPEN_FALLBACK_MS = 950, TUNA_OPEN_VOL = 0.85, TUNA_OPEN_LOAD_TIMEOUT_MS = 1600;
+const TUNA_OPEN_CACHE = {};   // kind -> 'missing' (세션 내 1회만 확인 · 404 반복 방지)
+const tunaOpen = { active:false, kind:null, mode:'idle', t0:0, timer:null, loadTimer:null, videoOk:false, blocked:false, audioError:false, audioStarted:false, skipped:false, count:0, lastAt:0, finishedAt:0, seq:0, pending:null, modalShown:false, shownCount:0 };
+function tunaOpenUiState(){
+  const ov = $('#screenTunaOpen'), img = $('#tunaOpenVid'), au = $('#tunaOpenAudio');
+  const ir = img ? img.getBoundingClientRect() : null;
+  return { active: tunaOpen.active, kind: tunaOpen.kind, mode: tunaOpen.mode, videoOk: tunaOpen.videoOk, blocked: tunaOpen.blocked, audioError: tunaOpen.audioError, audioStarted: tunaOpen.audioStarted, skipped: tunaOpen.skipped, muted: !(state && state.opt && state.opt.sound), count: tunaOpen.count, modalShown: tunaOpen.modalShown, shownCount: tunaOpen.shownCount, t: tunaOpen.active ? Math.round(performance.now() - tunaOpen.t0) : null,
+    overlayOpen: ov ? !ov.classList.contains('hidden') : false, ovCls: ov ? ov.className : null,
+    img: img ? { hidden: img.classList.contains('hidden'), src: img.getAttribute('src'), complete: img.complete, nw: img.naturalWidth, nh: img.naturalHeight, rect: ir ? [Math.round(ir.left), Math.round(ir.top), Math.round(ir.right), Math.round(ir.bottom)] : null, opacity: getComputedStyle(img).opacity } : null,
+    audio: au ? { src: au.getAttribute('src'), paused: au.paused, ended: au.ended, currentTime: +(au.currentTime || 0).toFixed(2), volume: au.volume, muted: au.muted, error: !!au.error } : null,
+    fallbackVisible: !!(ov && ov.classList.contains('fallback')),
+    skipVisible: (() => { const sk = $('#tunaSkip'); if (!sk) return false; const r = sk.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(sk).display !== 'none'; })(),
+    modalOpen: !!$('#modalGearPull') && !$('#modalGearPull').classList.contains('hidden') };
+}
+function buildTunaFallbackFx(){
+  const box = $('#tunaFbSpark'); if (!box) return;
+  box.innerHTML = '';
+  for (let i = 0; i < 24; i++){
+    const s = document.createElement('i');
+    const ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 300;
+    s.style.setProperty('--tx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+    s.style.setProperty('--ty', (Math.sin(ang) * dist).toFixed(0) + 'px');
+    s.style.setProperty('--dl', (Math.random() * 0.25).toFixed(2) + 's');
+    s.style.setProperty('--sz', (6 + Math.random() * 14).toFixed(0) + 'px');
+    box.appendChild(s);
+  }
+}
+/* 반환: true(재생 시작 또는 폴백 대기) | false(오버레이 부재 시 콜백 즉시 실행) */
+function playTunaOpen(kind, onDone){
+  const k = kind === 'legend' ? 'legend' : 'normal';
+  if (tunaOpen.active) finishTunaOpen(true);   // 이전 재생 정리(중복 호출 방어)
+  const ov = $('#screenTunaOpen'), img = $('#tunaOpenVid'), au = $('#tunaOpenAudio');
+  if (!ov || !img){
+    tunaOpen.active = false; tunaOpen.mode = 'none'; tunaOpen.pending = null;
+    try { if (typeof onDone === 'function'){ tunaOpen.shownCount++; tunaOpen.modalShown = true; onDone(); } } catch(e){}
+    return false;
+  }
+  clearTimeout(tunaOpen.timer); clearTimeout(tunaOpen.loadTimer); tunaOpen.timer = null; tunaOpen.loadTimer = null;
+  const st = tunaOpen;
+  st.active = true; st.kind = k; st.mode = 'loading'; st.t0 = performance.now(); st.count++; st.lastAt = st.t0;
+  st.videoOk = false; st.blocked = false; st.audioError = false; st.audioStarted = false; st.skipped = false; st.modalShown = false; st.finishedAt = 0;
+  st.pending = typeof onDone === 'function' ? onDone : null;
+  const seq = ++st.seq;
+  const src = TUNA_OPEN_SRC[k];
+  ov.classList.remove('hidden', 'video-on', 'fallback', 'on'); void ov.offsetWidth; ov.classList.add('on');
+  img.classList.add('hidden'); img.onload = null; img.onerror = null; try { img.removeAttribute('src'); } catch(e){}
+  try { au.onplaying = null; au.onerror = null; au.pause(); au.removeAttribute('src'); au.load(); } catch(e){}
+  try { SFX.bgmDuck(true); } catch(e){}
+  const toFallback = () => {
+    if (!st.active || st.seq !== seq || st.mode === 'fallback' || st.mode === 'video') return;
+    st.mode = 'fallback'; st.videoOk = false;
+    clearTimeout(st.loadTimer); st.loadTimer = null;
+    clearTimeout(st.timer); st.timer = null;
+    img.onload = null; img.onerror = null; img.classList.add('hidden'); try { img.removeAttribute('src'); } catch(e){}
+    try { au.pause(); au.removeAttribute('src'); au.load(); } catch(e){}
+    ov.classList.remove('video-on'); ov.classList.add('fallback');
+    buildTunaFallbackFx();
+    st.timer = setTimeout(() => { if (st.active && st.seq === seq && st.mode === 'fallback') finishTunaOpen(false); }, TUNA_OPEN_FALLBACK_MS);
+  };
+  if (TUNA_OPEN_CACHE[k] === 'missing'){ toFallback(); return true; }
+  img.onload = () => {
+    if (!st.active || st.seq !== seq || st.mode !== 'loading') return;
+    clearTimeout(st.loadTimer); st.loadTimer = null;
+    st.mode = 'video'; st.videoOk = true;
+    img.classList.remove('hidden'); ov.classList.add('video-on'); ov.classList.remove('fallback');
+    // 오디오 차단/404/음소거와 무관하게 영상 타이머·스킵·결과 모달은 항상 진행
+    if (state.opt.sound){
+      try {
+        au.src = src.m4a; au.muted = false; au.volume = TUNA_OPEN_VOL;
+        au.onplaying = () => { if (st.active && st.seq === seq){ st.audioStarted = true; st.blocked = false; } };
+        au.onerror = () => { if (st.active && st.seq === seq){ st.audioError = true; st.audioStarted = false; } };
+        const pr = au.play();
+        if (pr && pr.then) pr.then(() => { if (st.active && st.seq === seq) st.audioStarted = true; }).catch(() => { if (st.active && st.seq === seq){ st.blocked = true; st.audioStarted = false; } });
+        else st.audioStarted = true;
+      } catch(e){ st.audioError = true; st.audioStarted = false; }
+    }
+    clearTimeout(st.timer);
+    st.timer = setTimeout(() => { if (st.active && st.seq === seq && st.mode === 'video') finishTunaOpen(false); }, TUNA_OPEN_MS[k]);
+  };
+  img.onerror = () => {
+    if (!st.active || st.seq !== seq) return;
+    TUNA_OPEN_CACHE[k] = 'missing';
+    toFallback();
+  };
+  st.loadTimer = setTimeout(() => { if (st.active && st.seq === seq && st.mode === 'loading'){ TUNA_OPEN_CACHE[k] = 'missing'; toFallback(); } }, TUNA_OPEN_LOAD_TIMEOUT_MS);
+  img.src = src.webp;
+  return true;
+}
+function finishTunaOpen(skipped){
+  if (!tunaOpen.active) return false;
+  const st = tunaOpen;
+  const cb = st.pending; st.pending = null;
+  const wasFallback = st.mode === 'fallback';
+  clearTimeout(st.timer); clearTimeout(st.loadTimer); st.timer = null; st.loadTimer = null;
+  st.active = false; st.skipped = !!skipped && !wasFallback; st.finishedAt = performance.now(); st.mode = 'done';
+  st.seq++;   // 진행 중 핸들러/타이머 무효화
+  const img = $('#tunaOpenVid'), au = $('#tunaOpenAudio'), ov = $('#screenTunaOpen');
+  if (au){ au.onplaying = null; au.onerror = null; try { au.pause(); } catch(e){} try { au.currentTime = 0; } catch(e){} try { au.removeAttribute('src'); au.load(); } catch(e){} }
+  if (img){ img.onload = null; img.onerror = null; img.classList.add('hidden'); try { img.removeAttribute('src'); } catch(e){} }   // loop=0 WebP 반복 재생 즉시 중지
+  if (ov){ ov.classList.add('hidden'); ov.classList.remove('video-on', 'fallback', 'on'); }
+  try { SFX.bgmDuck(false); } catch(e){}
+  if (typeof cb === 'function'){
+    st.modalShown = true; st.shownCount++;
+    try { cb(); } catch(e){ st.modalShown = false; }
+  }
+  return true;
+}
+
 function populateHUD(snap){
   if (!snap){
     setTxt($('#turnChip'), '턴 0');
@@ -12649,6 +12806,8 @@ function bind(){
   // v4.6: ❄️ 빙설 파쇄 합동 필살기 버튼 · 컷인 탭 스킵
   const comboBtn = $('#btnCombo'); if (comboBtn) comboBtn.addEventListener('click', ev => { ev.stopPropagation(); onComboClick(); });
   const comboOv = $('#screenComboCut'); if (comboOv) comboOv.addEventListener('click', ev => { ev.stopPropagation(); if (comboCut.active){ SFX.click(); finishComboCutin(true); } });
+  // v4.6.2: 참치캔 개봉 연출 — 탭하면 스킵(tap to skip) 후 즉시 결과 모달
+  const tunaOv = $('#screenTunaOpen'); if (tunaOv) tunaOv.addEventListener('click', ev => { ev.stopPropagation(); if (tunaOpen.active){ SFX.click(); finishTunaOpen(true); } });
   window.addEventListener('keydown', e => {
     if (activeScreen !== 'battle' || !B || !B.cmd.open) return;
     if (e.key === '1') onCmdClick('attack');
@@ -12717,7 +12876,7 @@ function bind(){
   const doEqPull = boxId => {
     SFX.unlock();
     const r = pullEquip(boxId, eqPullCount >= 10 ? 10 : 1);
-    if (!r.ok){ SFX.tick(); const box = EQ_GACHA[boxId]; const cost = equipPullCost(boxId, eqPullCount >= 10 ? 10 : 1); const lbl = box.costKind === 'gold' ? '멸치 ' : (box.costKind === 'tuna' ? '참치캔 ' : '발도장 '); toast(`부족해요! ${box.name} ${eqPullCount >= 10 ? '10연' : '1회'}에 ${lbl}${cost} 필요`, 2200); }
+    if (!r.ok){ SFX.tick(); if (r.reason === 'busy') return; const box = EQ_GACHA[boxId]; const cost = equipPullCost(boxId, eqPullCount >= 10 ? 10 : 1); const lbl = box.costKind === 'gold' ? '멸치 ' : (box.costKind === 'tuna' ? '참치캔 ' : '발도장 '); toast(`부족해요! ${box.name} ${eqPullCount >= 10 ? '10연' : '1회'}에 ${lbl}${cost} 필요`, 2200); }
   };
   const boxN = $('#boxNormal'); if (boxN) boxN.addEventListener('click', () => doEqPull('chest_normal'));
   const boxG = $('#boxGold'); if (boxG) boxG.addEventListener('click', () => doEqPull('chest_gold'));
@@ -14617,6 +14776,28 @@ const V46_QA = {
   saveAll(){ saveCur(); saveCards(); saveProg(); savePity(); saveOpt(); saveQuest(); saveGear(); saveEqPity(); saveStat(); saveDaily(); saveAttend(); saveAch(); saveShop(); saveV42(); savePaw(); return true; },
 };
 window.__atb.v46 = V46_QA;
+
+/* ------------------------------------------------------------
+   v4.6.2 QA hooks — 🥫 참치캔 따기 개봉 연출 (normal/legend · tap to skip · 폴백)
+------------------------------------------------------------ */
+const V462_QA = {
+  version(){ return 'v4.6.2'; },
+  tuna: {
+    state(){ return tunaOpenUiState(); },
+    constants(){ return { src: JSON.parse(JSON.stringify(TUNA_OPEN_SRC)), ms: Object.assign({}, TUNA_OPEN_MS), audioMs: Object.assign({}, TUNA_OPEN_AUDIO_MS), fallbackMs: TUNA_OPEN_FALLBACK_MS, vol: TUNA_OPEN_VOL, loadTimeoutMs: TUNA_OPEN_LOAD_TIMEOUT_MS }; },
+    skip(){ return finishTunaOpen(true); },
+    finish(){ return finishTunaOpen(false); },
+    resetCache(){ delete TUNA_OPEN_CACHE.normal; delete TUNA_OPEN_CACHE.legend; return true; },
+    cache(){ return Object.assign({}, TUNA_OPEN_CACHE); },
+    modal(){ const m = $('#modalGearPull'); return { open: !!m && !m.classList.contains('hidden'), title: $('#gpTitle') ? $('#gpTitle').textContent : '', sub: $('#gpSub') ? $('#gpSub').textContent : '', cards: document.querySelectorAll('#gpGrid .gp-card').length }; },
+    pull(box, n){ return pullEquip(box || 'chest_gold', n || 1); },
+  },
+  hotfix: {
+    gearGrid(){ const g = $('#gearGrid'); if (!g) return null; const it = g.querySelector('.gitem'); const gr = g.getBoundingClientRect(); const ir = it ? it.getBoundingClientRect() : null; const cs = getComputedStyle(g); return { rows: cs.gridAutoRows, cols: cs.gridTemplateColumns.split(' ').length, gridRect: [Math.round(gr.left), Math.round(gr.top), Math.round(gr.right), Math.round(gr.bottom)], itemRect: ir ? [Math.round(ir.left), Math.round(ir.top), Math.round(ir.right), Math.round(ir.bottom)] : null, itemW: ir ? Math.round(ir.width) : null, itemH: ir ? Math.round(ir.height) : null }; },
+    guideRectInOv(sel){ const ov = $('#guideOverlay'), el = typeof sel === 'string' ? $(sel) : null; if (!ov || !el) return null; return guideRectInOv(ov, el.getBoundingClientRect()); },
+  },
+};
+window.__atb.v462 = V462_QA;
 
 init();
 })();
