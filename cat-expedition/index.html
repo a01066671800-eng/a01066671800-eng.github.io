@@ -1867,6 +1867,93 @@ small{font-weight:600;}
 #screenKnead.kn-phase-result .kn-skip{display:none;}
 .kn-ok{height:calc(var(--u)*36); padding:0 calc(var(--u)*26); font-size:calc(var(--u)*14);}
 
+/* ---------- v4.5 꾹꾹이 제련 — 3단 긴장감 · +2강 대성공 · 영상 슬롯 · 고강화 오라 ---------- */
+#screenKnead .kn-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; opacity:0; transition:opacity .2s ease;}
+#screenKnead.kn-video-on .kn-video{opacity:1;}
+#screenKnead .kn-video.hidden{display:none;}
+#screenKnead.kn-phase-video .kn-stage, #screenKnead.kn-video-on.kn-phase-result .kn-stage{opacity:0 !important; filter:none !important; animation:none !important;}
+#screenKnead.kn-phase-video .kn-vig{background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.5) 100%);}
+#screenKnead.kn-video-on .kn-result{background:radial-gradient(ellipse at 50% 50%, rgba(5,3,14,.72) 0%, rgba(5,3,14,.46) 48%, rgba(5,3,14,.12) 74%, transparent 88%);}
+#screenKnead .kn-vig{z-index:2;}
+#screenKnead .kn-stage{z-index:3;}
+#screenKnead .kn-skip{z-index:7;}
+/* 3단 텐션 ① 꾹… 꾹… — 부드럽게 시작해 점점 느려지는 박동 */
+#screenKnead .kn-item, #screenKnead .kn-ico, #screenKnead .kn-paws i{animation:none;}
+#screenKnead .kn-glow{animation:none; opacity:.55;}
+#screenKnead .kn-paws i{opacity:.5;}
+#screenKnead.kn-phase-1 .kn-rhythm{color:#ffe1a8;}
+#screenKnead.kn-phase-1.kn-beat .kn-item{animation:knPressBeat .26s ease-in-out;}
+#screenKnead.kn-phase-1.kn-beat .kn-ico{animation:knIcoBeat .26s ease-in-out;}
+#screenKnead.kn-phase-1.kn-beat .kn-glow{animation:knGlowBeat .26s ease-in-out;}
+#screenKnead.kn-phase-1.kn-beat .kn-paws i{animation:knPaw .26s ease-in-out;}
+@keyframes knPressBeat{0%{transform:scale(1) translateY(0);}42%{transform:scale(1.09) translateY(calc(var(--u)*5));}100%{transform:scale(1) translateY(0);}}
+@keyframes knIcoBeat{0%{filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*10) rgba(0,0,0,.65));}42%{filter:drop-shadow(0 0 calc(var(--u)*16) rgba(255,220,130,.95)) brightness(1.18);}100%{filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*10) rgba(0,0,0,.65));}}
+@keyframes knGlowBeat{0%{opacity:.5; transform:scale(.92);}42%{opacity:1; transform:scale(1.1);}100%{opacity:.55; transform:scale(.94);}}
+/* 3단 텐션 ② 멈칫 정적 — 0.4~0.55초 숨 고르기 (붉은 균열은 +20강 도전 시에만) */
+#screenKnead.kn-phase-2{background:radial-gradient(ellipse at 50% 48%, #14122c 0%, #0a0818 52%, #04030b 100%);}
+#screenKnead.kn-phase-2 .kn-item, #screenKnead.kn-phase-2 .kn-ico, #screenKnead.kn-phase-2 .kn-glow, #screenKnead.kn-phase-2 .kn-paws i{animation:none !important;}
+#screenKnead.kn-phase-2 .kn-glow{opacity:.32; transform:scale(.94);}
+#screenKnead.kn-phase-2 .kn-paws i{opacity:.32;}
+#screenKnead.kn-phase-2 .kn-rhythm{color:#dfe4ff; opacity:.92; text-shadow:0 calc(var(--u)*3) 0 #1a1830, 0 0 calc(var(--u)*12) rgba(160,180,255,.5);}
+#screenKnead.kn-phase-2.kn-danger{background:radial-gradient(ellipse at 50% 48%, #3c1020 0%, #180812 50%, #06030a 100%);}
+#screenKnead.kn-phase-2.kn-danger .kn-glow{background:radial-gradient(circle, rgba(255,90,70,.5), rgba(255,60,40,.16) 48%, transparent 72%); opacity:.75;}
+#screenKnead.kn-phase-2.kn-danger .kn-rhythm{color:#ffb3a6; text-shadow:0 calc(var(--u)*3) 0 #3a0808, 0 0 calc(var(--u)*14) rgba(255,80,60,.8);}
+.kn-cracks{position:absolute; inset:0; pointer-events:none; z-index:4; display:none; overflow:hidden;}
+.kn-cracks i{position:absolute; left:50%; top:46%; width:calc(var(--u)*64); height:calc(var(--u)*10); background:linear-gradient(90deg, transparent, rgba(255,70,50,.95) 18%, #ffe0d4 48%, rgba(255,70,50,.95) 78%, transparent); clip-path:polygon(0 55%, 14% 0, 30% 64%, 47% 20%, 62% 74%, 80% 14%, 100% 58%, 92% 100%, 8% 100%); filter:drop-shadow(0 0 calc(var(--u)*10) rgba(255,70,50,.95)); opacity:0;}
+.kn-cracks i:nth-child(1){transform:translate(-50%,-50%) rotate(8deg);}
+.kn-cracks i:nth-child(2){transform:translate(-50%,-50%) rotate(58deg) scale(.8); left:42%; top:38%;}
+.kn-cracks i:nth-child(3){transform:translate(-50%,-50%) rotate(-52deg) scale(.86); left:58%; top:40%;}
+.kn-cracks i:nth-child(4){transform:translate(-50%,-50%) rotate(112deg) scale(.7); left:46%; top:58%;}
+.kn-cracks i:nth-child(5){transform:translate(-50%,-50%) rotate(-108deg) scale(.74); left:56%; top:58%;}
+.kn-cracks i:nth-child(6){transform:translate(-50%,-50%) rotate(30deg) scale(.55); left:36%; top:52%;}
+#screenKnead.kn-phase-2.kn-danger .kn-cracks{display:block;}
+#screenKnead.kn-phase-2.kn-danger .kn-cracks i{opacity:1; animation:knCrackBlink .18s steps(2,end) infinite;}
+#screenKnead.res-down .kn-cracks{display:block;}
+#screenKnead.res-down .kn-cracks i{opacity:.95; animation:knCrackBlink .22s steps(2,end) infinite;}
+@keyframes knCrackBlink{0%{opacity:1;}100%{opacity:.12;}}
+/* 3단 텐션 ③ 결과 폭발 — 황금 폭발(성공/대성공) / 연기 픽(실패) / 붉은 균열 하락 */
+.kn-burst, .kn-smoke{position:absolute; inset:0; pointer-events:none; z-index:5; overflow:hidden;}
+.kn-burst i{position:absolute; left:50%; top:48%; width:calc(var(--u)*8); height:calc(var(--u)*8); border-radius:50%; background:radial-gradient(circle, #fffbe0 0%, #ffd15c 42%, rgba(255,170,40,0) 72%); opacity:0; transform:translate(-50%,-50%);}
+#screenKnead.kn-burst-on .kn-burst i{animation:knSparkFly var(--spd, .8s) cubic-bezier(.15,.75,.3,1) var(--dl, 0s) both;}
+@keyframes knSparkFly{0%{opacity:0; transform:translate(-50%,-50%) scale(.4);}12%{opacity:1;}100%{opacity:0; transform:translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(var(--sc, .7)) rotate(var(--rot, 180deg));}}
+.kn-burst i.ray{left:50%; top:48%; width:calc(var(--u)*3.4); height:calc(var(--u)*52); border-radius:999px; background:linear-gradient(180deg, rgba(255,246,196,.95), rgba(255,190,70,0)); transform-origin:50% 0; opacity:0;}
+#screenKnead.kn-burst-on .kn-burst i.ray{animation:knRayOut .72s ease-out var(--dl, 0s) both;}
+@keyframes knRayOut{0%{opacity:0; transform:translate(-50%,0) rotate(var(--rot, 0deg)) scaleY(.12);}22%{opacity:1;}100%{opacity:0; transform:translate(-50%,0) rotate(var(--rot, 0deg)) scaleY(1.12);}}
+.kn-smoke i{position:absolute; left:50%; top:48%; width:calc(var(--u)*28); height:calc(var(--u)*28); border-radius:50%; background:radial-gradient(circle, rgba(188,194,220,.46), rgba(140,148,184,0) 70%); opacity:0; transform:translate(-50%,-50%);}
+#screenKnead.kn-burst-on.res-fail .kn-smoke i, #screenKnead.kn-burst-on.res-down .kn-smoke i{animation:knSmokePuff 1.05s ease-out var(--dl, 0s) both;}
+@keyframes knSmokePuff{0%{opacity:0; transform:translate(-50%,-50%) scale(.3);}18%{opacity:.85;}100%{opacity:0; transform:translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -40px))) scale(1.6);}}
+#screenKnead.res-great{background:radial-gradient(ellipse at 50% 45%, #845a10 0%, #3d2507 46%, #0d0702 100%);}
+#screenKnead.res-great .kn-res-title{color:#fff8d2; font-size:calc(var(--u)*46); text-shadow:0 calc(var(--u)*4) 0 #6b3c00, 0 0 calc(var(--u)*26) rgba(255,224,130,1), 0 0 calc(var(--u)*52) rgba(255,170,40,.85); animation:knResIn .4s cubic-bezier(.2,1.8,.4,1) both, knGreatPulse .7s ease-in-out .4s infinite alternate;}
+#screenKnead.res-great .kn-res-sub{color:#ffe9a6;}
+@keyframes knGreatPulse{0%{transform:scale(1); filter:brightness(1);}100%{transform:scale(1.05); filter:brightness(1.2);}}
+.kn-rays{position:absolute; left:50%; top:44%; width:calc(var(--u)*300); height:calc(var(--u)*300); transform:translate(-50%,-50%); border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(255,226,134,.5) 0 6deg, transparent 6deg 20deg); -webkit-mask-image:radial-gradient(circle, rgba(0,0,0,.95) 8%, transparent 62%); mask-image:radial-gradient(circle, rgba(0,0,0,.95) 8%, transparent 62%); opacity:0; pointer-events:none; z-index:0; animation:knSpin 9s linear infinite;}
+#screenKnead.res-success .kn-rays{opacity:.55;}
+#screenKnead.res-great .kn-rays{opacity:.95; animation:knSpin 5.5s linear infinite reverse;}
+@keyframes knSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+/* 꾹꾹이의 흔적 배지 */
+.kn-pity{font-family:'Jua',sans-serif; font-size:calc(var(--u)*12.5); color:#ffe9a6; padding:calc(var(--u)*2.5) calc(var(--u)*10); border-radius:999px; background:rgba(46,30,8,.78); border:1px solid rgba(255,214,110,.65); box-shadow:0 0 calc(var(--u)*10) rgba(255,190,70,.28); white-space:nowrap; line-height:1.15;}
+.kn-pity.hidden{display:none;}
+.gd-pity-line{display:flex; align-items:center; gap:calc(var(--u)*4);}
+.pity-badge{display:inline-flex; align-items:center; font-family:'Jua',sans-serif; font-size:calc(var(--u)*9.6); color:#ffe9a6; padding:calc(var(--u)*1) calc(var(--u)*6); border-radius:999px; background:rgba(46,30,8,.78); border:1px solid rgba(255,214,110,.6); white-space:nowrap; line-height:1.2;}
+.gitem .gi-pity{position:absolute; left:calc(var(--u)*2); bottom:calc(var(--u)*10); font-family:'Jua',sans-serif; font-size:calc(var(--u)*7.4); color:#ffe9a6; background:rgba(30,18,4,.86); border:1px solid rgba(255,214,110,.55); border-radius:99px; padding:0 calc(var(--u)*3.4); line-height:calc(var(--u)*10); white-space:nowrap; z-index:4;}
+.gs-info small .gs-pity{color:#ffe9a6; font-weight:800;}
+
+/* ---------- v4.5 고강화 테두리 오라 (+10~+14 파랑 · +15~+19 보라 번개 · +20 황금 불꽃) ---------- */
+@keyframes enhAuraBlue{0%,100%{box-shadow:0 0 calc(var(--u)*6) rgba(70,170,255,.85), 0 0 calc(var(--u)*14) rgba(50,130,255,.5), inset 0 0 calc(var(--u)*6) rgba(110,195,255,.4);}50%{box-shadow:0 0 calc(var(--u)*11) rgba(120,205,255,1), 0 0 calc(var(--u)*22) rgba(70,160,255,.75), inset 0 0 calc(var(--u)*10) rgba(150,220,255,.65);}}
+@keyframes enhAuraPurple{0%,100%{box-shadow:0 0 calc(var(--u)*6) rgba(190,120,255,.85), 0 0 calc(var(--u)*14) rgba(150,80,255,.55), inset 0 0 calc(var(--u)*6) rgba(215,170,255,.42);}50%{box-shadow:0 0 calc(var(--u)*12) rgba(215,150,255,1), 0 0 calc(var(--u)*24) rgba(170,100,255,.8), inset 0 0 calc(var(--u)*11) rgba(235,200,255,.7);}}
+@keyframes enhAuraGold{0%,100%{box-shadow:0 0 calc(var(--u)*7) rgba(255,200,70,.9), 0 0 calc(var(--u)*16) rgba(255,140,30,.55), inset 0 0 calc(var(--u)*7) rgba(255,225,140,.45);}50%{box-shadow:0 0 calc(var(--u)*14) rgba(255,225,130,1), 0 0 calc(var(--u)*28) rgba(255,150,40,.85), inset 0 0 calc(var(--u)*13) rgba(255,240,170,.75);}}
+.enh-aura-blue{position:relative; border-color:#6fc0ff !important; animation:enhAuraBlue 1.5s ease-in-out infinite;}
+.enh-aura-purple{position:relative; border-color:#c693ff !important; animation:enhAuraPurple 1.1s ease-in-out infinite;}
+.enh-aura-gold{position:relative; border-color:#ffd15c !important; animation:enhAuraGold .85s ease-in-out infinite;}
+.enh-aura-blue::after, .enh-aura-purple::after, .enh-aura-gold::after{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:1; mix-blend-mode:screen;}
+.gitem > *, .eq-slot > *, .gp-card > *, .eqp-card > *, .gs-row > *{position:relative; z-index:2;}
+.enh-aura-blue::after{background:radial-gradient(circle at 50% 0%, rgba(150,215,255,.42), transparent 58%), radial-gradient(circle at 50% 100%, rgba(90,170,255,.32), transparent 55%); animation:enhAuraSheen 1.5s ease-in-out infinite;}
+@keyframes enhAuraSheen{0%,100%{opacity:.55;}50%{opacity:1;}}
+.enh-aura-purple::after{background:linear-gradient(118deg, transparent 40%, rgba(240,215,255,.95) 45%, transparent 49%) center/100% 100% no-repeat, linear-gradient(62deg, transparent 52%, rgba(200,150,255,.9) 57%, transparent 62%) center/100% 100% no-repeat, radial-gradient(circle at 50% 0%, rgba(205,150,255,.4), transparent 60%); opacity:0; animation:enhBoltFlash 1.05s steps(1,end) infinite;}
+@keyframes enhBoltFlash{0%,54%{opacity:0;}56%,66%{opacity:.95;}68%,80%{opacity:.14;}82%,92%{opacity:.8;}94%,100%{opacity:0;}}
+.enh-aura-gold::after{background:radial-gradient(circle at 18% 92%, rgba(255,205,90,.72), transparent 46%), radial-gradient(circle at 82% 88%, rgba(255,140,40,.65), transparent 44%), radial-gradient(circle at 50% 108%, rgba(255,230,140,.55), transparent 52%), radial-gradient(circle at 50% 0%, rgba(255,220,120,.35), transparent 55%); opacity:.75; animation:enhFlame .8s ease-in-out infinite alternate;}
+@keyframes enhFlame{0%{opacity:.55; transform:scaleY(.96);}100%{opacity:1; transform:scaleY(1.04);}}
+
 /* ---------- 🎒 장비 관리 모달 ---------- */
 .gear-box{width:calc(var(--u)*780); height:calc(var(--u)*336); padding:calc(var(--u)*10) calc(var(--u)*12); display:flex; flex-direction:column; gap:calc(var(--u)*5);}
 .gear-head{display:flex; align-items:center; gap:calc(var(--u)*10); flex-shrink:0;}
@@ -3397,23 +3484,31 @@ small{font-weight:600;}
   <!-- ============ v4: 편성 드래그 고스트 ============ -->
   <div id="dragGhost" class="drag-ghost hidden"><span class="dg-port" id="dgPort"><img id="dgImg" alt=""></span><span class="dg-name" id="dgName"></span></div>
 
-  <!-- ============ v4: 🐾 꾹꾹이 제련 연출 ============ -->
+  <!-- ============ v4: 🐾 꾹꾹이 제련 연출 (v4.5: 3단 텐션 · 대성공 · 영상 슬롯) ============ -->
   <section id="screenKnead" class="overlay hidden" aria-label="꾹꾹이 제련">
     <div class="kn-vig"></div>
+    <img id="knVideo" class="kn-video hidden" alt="" aria-hidden="true">
+    <div class="kn-burst" id="knBurst" aria-hidden="true"></div>
+    <div class="kn-smoke" id="knSmoke" aria-hidden="true"></div>
+    <div class="kn-cracks" id="knCracks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="kn-stage">
       <div class="kn-item"><span class="kn-ico" id="knIco"></span><div class="kn-glow"></div></div>
       <div class="kn-paws"><i>🐾</i><i>🐾</i><i>🐾</i></div>
-      <div class="kn-rhythm" id="knRhythm">꾹… 꾹… 꾹…!</div>
+      <div class="kn-rhythm" id="knRhythm">꾹… 꾹…</div>
       <div class="kn-sub" id="knSub">+1 제련 중…</div>
+      <div class="kn-pity hidden" id="knPity"></div>
       <div class="kn-lightning" id="knLightning"><i></i><i></i><i></i><i></i></div>
       <div class="kn-shards" id="knShards"></div>
     </div>
     <div class="kn-result" id="knResult">
+      <div class="kn-rays" id="knRays" aria-hidden="true"></div>
       <div class="kn-res-title" id="knResTitle">제련 성공!</div>
       <div class="kn-res-sub" id="knResSub">+1</div>
+      <div class="kn-pity hidden" id="knResPity"></div>
       <button class="btn-gold kn-ok" id="knOk" type="button">확인</button>
     </div>
     <div class="kn-skip" id="knSkip">탭하면 결과 보기 ⏭</div>
+    <audio id="knAudio" preload="auto"></audio>
   </section>
 
   <!-- ============ v4: 🎒 장비 관리 모달 ============ -->
@@ -3634,7 +3729,7 @@ small{font-weight:600;}
   <div id="menuDrawer" class="hidden" role="dialog" aria-modal="true" aria-label="메뉴">
     <div class="drawer">
       <div class="drawer-head"><h3 class="title-jua">☰ 메뉴</h3><button class="x-btn" data-close="menuDrawer" aria-label="닫기">✕</button></div>
-      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.4</div>
+      <div class="drawer-sub">길냥이 원정대 <b>ATB</b> · v4.5</div>
       <button id="btnSound" class="drawer-row" type="button"><span class="dr-ic" id="btnSoundIco">🔊</span><span class="dr-tx"><b>소리 · BGM</b><small id="btnSoundLbl">켜짐 · 판타지 BGM 4곡</small></span><span class="dr-sw on" id="swSound"></span></button>
       <button id="btnCutin" class="drawer-row" type="button"><span class="dr-ic">🎬</span><span class="dr-tx"><b>스킬 컷인</b><small id="btnCutinLbl">켜짐 · 스킬 연출 재생</small></span><span class="dr-sw on" id="swCutin"></span></button>
       <div class="drawer-note">난이도(노말 · 하드 · 지옥)는 <b>원정 맵</b>과 <b>전투 화면</b> 하단에서 바꿀 수 있어요.</div>
@@ -5139,8 +5234,15 @@ const SET_BONUS_COUNT = 2;
 const ENH_MAX = 20;
 const ENH_RATES = [100,100,100, 70,65,60,55,50,50, 25,22,19,16,14,12, 20,16,14,12,10];   // v4.1 확정: +1~+3 100 / +4~+9 70,65,60,55,50,50 / +10~+15 25,22,19,16,14,12 / +16~+20 20,16,14,12,10
 const ENH_DOWN_FLOOR = 10;                         // v4.1: 전설 하락 시 최소 +10 보호 (그 아래로 내려가지 않음)
-// v4.1 전설 실패 시 -1강 '하락 확률'(%) — 목표 강화 수치별. 0이면 실패 시 그대로 유지 (파괴는 없다)
-const ENH_LEGEND_DROP = { 11:1, 12:1, 13:1, 14:1, 15:2, 16:3, 17:4, 18:5, 19:6, 20:7 };
+// v4.5 확정: 전설은 +20강 도전(현재 +19→+20) 실패 시에만 5% 확률로 -1강 하락. +11~+19 도전 실패는 하락 0%(유지) · 다른 등급은 하락 없음
+const ENH_LEGEND_DROP = { 20: 5 };
+// v4.5 꾹꾹이의 흔적 — 연속 실패 1회당 +1스택(최대 10) · 스택당 다음 성공률 +3%p(최대 +30%p)
+const ENH_PITY_MAX = 10;
+const ENH_PITY_BONUS_PER = 3;
+const ENH_PITY_BONUS_MAX = 30;
+// v4.5 +2강 대성공 — 성공 시 전설 +18강 이하(대장 +8강 이하) 목표에서 10% 확률로 +2강
+const ENH_GREAT_PCT = 10;
+const ENH_GREAT_MAX_BY_TIER = { epic: 8, legend: 18 };
 // 전설 황금 방울: +1~+10 없음 · +11~+14 1개 · +15~+20 2개 (그 외 등급은 사용하지 않음)
 function enhFangFor(it, tgt){
   if (!it || it.tier !== 'legend') return 0;
@@ -5364,6 +5466,17 @@ function gearBindLabel(it){
   return '장착 불가';
 }
 function enhCapOf(it){ const c = ENH_CAP_BY_TIER[it && it.tier]; return c === undefined ? 0 : c; }
+function itemPity(it){ const n = Number(it && it.pity); return Number.isFinite(n) ? clamp(Math.floor(n), 0, ENH_PITY_MAX) : 0; }
+function enhPityBonus(it){ return Math.min(ENH_PITY_BONUS_MAX, itemPity(it) * ENH_PITY_BONUS_PER); }
+function enhPityBadge(it){ const p = itemPity(it); return p > 0 ? `🐾 꾹꾹이의 흔적 +${p} (+${p * ENH_PITY_BONUS_PER}%)` : ''; }
+function enhAuraCls(it){
+  const lv = Number(it && it.lv) || 0;
+  if (lv >= 20) return 'enh-aura-gold';
+  if (lv >= 15) return 'enh-aura-purple';
+  if (lv >= 10) return 'enh-aura-blue';
+  return '';
+}
+function enhGreatEligible(it, tgt){ const m = ENH_GREAT_MAX_BY_TIER[it && it.tier]; return m !== undefined && Number(tgt) <= m; }
 function enhCapText(it){ const c = enhCapOf(it); return c > 0 ? `최대 +${c}강` : '강화 불가'; }
 function enhBadge(it){ const c = enhCapOf(it); return c > 0 ? `+${it.lv || 0}/+${c}` : '강화 불가'; }
 function equipFullName(it){ return `${equipName(it)} [${EQUIP_SETS[it.set].name}]${it.lv ? ' +' + it.lv : ''}`; }
@@ -5431,9 +5544,14 @@ function enhanceCostFor(it){
   const tgt = cur + 1;
   if (tgt > cap) return null;                    // 대장 +10 상한 · 전설 +20 상한
   const fang = enhFangFor(it, tgt);              // 전설 +11~+14 1개 · +15~+20 2개 (+1~+10·대장은 0개)
-  const dropPct = enhDropPctFor(it, tgt);        // 전설 실패 시 이 확률(%)로 -1강 하락, 나머지는 유지 — 파괴 0%
+  const dropPct = enhDropPctFor(it, tgt);        // v4.5: 전설 +20 도전 실패 시에만 5% -1강 하락, 나머지는 유지 — 파괴 없음
   const down = dropPct > 0 ? 1 : 0;
-  return { level: tgt, cap, gold: ENH_GOLD[tgt - 1], stone: ENH_STONE[tgt - 1], fang, rate: ENH_RATES[tgt - 1], dropPct, down, destroy: 0 };
+  const baseRate = ENH_RATES[tgt - 1];
+  const pity = itemPity(it);
+  const pityBonus = Math.min(ENH_PITY_BONUS_MAX, pity * ENH_PITY_BONUS_PER);
+  const rate = Math.min(100, baseRate + pityBonus);  // 최종 성공률 100% 상한 클램프
+  const greatPct = enhGreatEligible(it, tgt) ? ENH_GREAT_PCT : 0;
+  return { level: tgt, cap, gold: ENH_GOLD[tgt - 1], stone: ENH_STONE[tgt - 1], fang, rate, baseRate, pity, pityBonus, greatPct, dropPct, down, destroy: 0 };
 }
 function enhanceBlockReason(it){
   const cap = enhCapOf(it);
@@ -5451,7 +5569,7 @@ function addGearItem(d){
   let job = null, group = 'any';
   if (slot === 'weapon'){ job = (d.job && JOBS[d.job]) ? d.job : pick(JOB_ORDER); group = jobGroupOf(job); }
   else if (slot === 'armor'){ group = ['front','agi','magic'].includes(d.group) ? d.group : pick(['front','agi','magic']); }
-  const it = { uid, slot, tier: d.tier || 'common', job, group, set: d.set || pick(EQUIP_SET_IDS), lv: 0, by: null };
+  const it = { uid, slot, tier: d.tier || 'common', job, group, set: d.set || pick(EQUIP_SET_IDS), lv: 0, by: null, pity: 0 };
   state.gear.inv.push(it);
   return it;
 }
@@ -5498,9 +5616,89 @@ function pullEquip(boxId, n){
   return { ok:true, items: got, cost, n };
 }
 
-/* ---------- 꾹꾹이 제련 ---------- */
-const knead = { active:false, phase:'idle', timers:[], outcome:null, item:null, target:'' };
-function clearKneadTimers(){ knead.timers.forEach(t => clearTimeout(t)); knead.timers = []; }
+/* ---------- 꾹꾹이 제련 (v4.5: 3단 긴장감 · +2강 대성공 · 영상 슬롯 · 꾹꾹이의 흔적) ---------- */
+const knead = { active:false, phase:'idle', timers:[], beatTimer:null, videoTimer:null, outcome:null, item:null, target:'',
+  pulses:[], stageAt:{}, video:{ status:'idle', kind:null, fallback:true, blocked:false, audioError:false, webpOk:false, audioOk:false, skipped:false, src:null, audioSrc:null }, burst:null };
+function clearKneadTimers(){ knead.timers.forEach(t => clearTimeout(t)); knead.timers = []; if (knead.beatTimer){ clearTimeout(knead.beatTimer); knead.beatTimer = null; } if (knead.videoTimer){ clearTimeout(knead.videoTimer); knead.videoTimer = null; } }
+function kneadRoll(){ const q = window.__qaRng; if (Array.isArray(q) && q.length) return q.shift(); return Math.random(); }
+/* 영상 슬롯: assets/knead/knead_success.webp(+.m4a) / knead_fail.webp(+.m4a) — 없거나 실패하면 CSS/파티클 폴백
+   실제 WebP 재생 길이: 성공 3562ms(55프레임) · 실패 3187ms(49프레임) — 마지막 프레임 여운 후 결과 타이틀/수치 표시 */
+const KNEAD_VIDEO_SRC = {
+  success: { webp:'assets/knead/knead_success.webp', m4a:'assets/knead/knead_success.m4a' },
+  fail: { webp:'assets/knead/knead_fail.webp', m4a:'assets/knead/knead_fail.m4a' },
+};
+const KNEAD_VIDEO_DUR = { success: 3562, fail: 3187 };
+const KNEAD_VIDEO_CACHE = {};   // kind -> 'missing' (세션 내 1회만 확인 · 404 반복 방지)
+function kneadVideoKind(info){ if (!info) return null; return (info.outcome === 'success' || info.outcome === 'great') ? 'success' : ((info.outcome === 'fail' || info.outcome === 'down') ? 'fail' : null); }
+function resetKneadVideo(){
+  if (knead.videoTimer){ clearTimeout(knead.videoTimer); knead.videoTimer = null; }
+  const img = $('#knVideo'), au = $('#knAudio'), ov = $('#screenKnead');
+  if (ov) ov.classList.remove('kn-video-on', 'kn-phase-video');
+  if (img){ try { img.onload = null; img.onerror = null; } catch(e){} img.classList.add('hidden'); img.removeAttribute('src'); }
+  if (au){ try { au.onplaying = null; au.onerror = null; au.pause(); } catch(e){} au.removeAttribute('src'); try { au.load(); } catch(e){} }
+  knead.video = { status:'idle', kind:null, fallback:true, blocked:false, audioError:false, webpOk:false, audioOk:false, skipped:false, src:null, audioSrc:null };
+  knead.burst = null;
+}
+/* 반환: 'fallback'(즉시 폴백) | 'loading'(로드 후 onload→video 페이즈 또는 onerror→폴백) */
+function startKneadVideo(kind){
+  const st = knead.video = { status:'loading', kind:kind || null, fallback:true, blocked:false, audioError:false, webpOk:false, audioOk:false, skipped:false, src:null, audioSrc:null };
+  if (!kind) { st.status = 'none'; return 'fallback'; }
+  const src = KNEAD_VIDEO_SRC[kind]; if (!src) { st.status = 'none'; return 'fallback'; }
+  const img = $('#knVideo'), au = $('#knAudio'), ov = $('#screenKnead');
+  if (!img || !ov) { st.status = 'fallback'; return 'fallback'; }
+  if (KNEAD_VIDEO_CACHE[kind] === 'missing'){ st.status = 'fallback'; return 'fallback'; }
+  img.onload = () => {
+    if (knead.video !== st || !knead.active || knead.phase !== 'burst') return;
+    st.webpOk = true; st.src = src.webp; st.fallback = false; st.status = 'playing';
+    img.classList.remove('hidden'); ov.classList.add('kn-video-on');
+    // ③-a 영상 재생 페이즈: 풀스크린 배경으로 재생하고, 실제 재생 길이 동안 결과 타이틀은 숨김
+    knead.phase = 'video'; knead.stageAt.video = performance.now();
+    ov.classList.add('kn-phase-video');
+    const sk = $('#knSkip'); if (sk) sk.textContent = '탭하면 결과 보기 ⏭';
+    if (au && state.opt.sound){
+      try {
+        st.audioSrc = src.m4a; au.src = src.m4a; au.muted = false; au.volume = 0.9;
+        au.onplaying = () => { if (knead.video === st){ st.audioOk = true; st.blocked = false; } };
+        au.onerror = () => { if (knead.video === st){ st.audioError = true; st.audioOk = false; } };
+        const pr = au.play();
+        if (pr && pr.then) pr.then(() => { if (knead.video === st) st.audioOk = true; }).catch(() => { if (knead.video === st){ st.blocked = true; st.audioOk = false; } });
+        else st.audioOk = true;
+      } catch(e){ st.audioError = true; st.audioOk = false; }
+    }
+    // 마지막 프레임 여운 홀드까지 포함한 실제 재생 길이(성공 3562ms / 실패 3187ms) 후 결과 표시
+    const dur = KNEAD_VIDEO_DUR[kind] || 3500;
+    if (knead.videoTimer) clearTimeout(knead.videoTimer);
+    knead.videoTimer = setTimeout(() => { if (knead.active && knead.phase === 'video' && knead.video === st) revealKneadResult(false); }, dur);
+  };
+  img.onerror = () => {
+    if (knead.video !== st) return;
+    KNEAD_VIDEO_CACHE[kind] = 'missing';
+    st.status = 'fallback'; st.webpOk = false; st.fallback = true; st.src = src.webp;
+    img.onload = null; img.onerror = null;
+    img.classList.add('hidden'); ov.classList.remove('kn-video-on', 'kn-phase-video');
+    if (knead.active && knead.phase === 'burst') revealKneadResult(false);
+  };
+  img.classList.add('hidden'); ov.classList.remove('kn-video-on', 'kn-phase-video');
+  img.src = src.webp;
+  return 'loading';
+}
+function updateKneadPity(n){
+  const el = $('#knPity'); if (!el) return;
+  const p = clamp(Number(n) || 0, 0, ENH_PITY_MAX);
+  if (p > 0){ el.textContent = `🐾 꾹꾹이의 흔적 +${p} (+${p * ENH_PITY_BONUS_PER}%)`; el.classList.remove('hidden'); }
+  else { el.textContent = ''; el.classList.add('hidden'); }
+}
+function resolveEnhanceOutcome(it, c){
+  let outcome = 'success';
+  if (kneadRoll() * 100 >= c.rate){
+    // v4.5: 실패해도 파괴 없음 — 전설 +20 도전 실패 시에만 5% 확률로 -1강 하락, 나머지는 그대로 유지
+    if (c.dropPct > 0 && kneadRoll() * 100 < c.dropPct) outcome = 'down';
+    else outcome = 'fail';
+  } else if (enhGreatEligible(it, c.level) && kneadRoll() * 100 < ENH_GREAT_PCT){
+    outcome = 'great';   // v4.5: +2강 대성공 (전설 +18 이하 · 대장 +8 이하 목표에서 10%)
+  }
+  return outcome;
+}
 function enhanceItem(uid){
   const it = gearItem(uid); if (!it) return { ok:false, reason:'no_item' };
   const bad = enhanceBlockReason(it); if (bad) return { ok:false, reason:'blocked', msg: bad };
@@ -5508,24 +5706,26 @@ function enhanceItem(uid){
   state.cur.gold -= c.gold; state.cur.stone -= c.stone; state.cur.fang -= c.fang;
   bumpStat({ enhances: 1 });
   countDaily('enhances', 1);
-  let outcome = 'success';
-  const rolled = Math.random() * 100;
-  if (rolled >= c.rate){
-    // v4.1: 실패해도 파괴 없음 — 전설은 dropPct% 확률로만 -1강 하락, 나머지는 그대로 유지
-    if (c.dropPct > 0 && Math.random() * 100 < c.dropPct) outcome = 'down';
-    else outcome = 'fail';
-  }
-  const fromLv = it.lv || 0;
+  const fromLv = Number(it.lv) || 0;
+  const pityBefore = itemPity(it);
+  const outcome = resolveEnhanceOutcome(it, c);
   const info = { name: equipName(it), icon: gearIconStyle(it), key: equipKeyOf(it), tier: it.tier, slot: it.slot,
-    from: fromLv, to: c.level, after: fromLv, cap: c.cap, rate: c.rate, dropPct: c.dropPct, down: c.down, outcome, uid };
+    from: fromLv, to: c.level, after: fromLv, cap: c.cap, rate: c.rate, baseRate: c.baseRate, pityBefore, pityBonus: c.pityBonus,
+    dropPct: c.dropPct, down: c.down, outcome, great: outcome === 'great', uid };
   if (outcome === 'success'){
-    it.lv = c.level; info.after = it.lv;
-    state.stat.maxEnh = Math.max(state.stat.maxEnh || 0, it.lv);
-    saveStat();
+    it.lv = c.level; info.after = it.lv; it.pity = 0;
+    state.stat.maxEnh = Math.max(state.stat.maxEnh || 0, it.lv); saveStat();
+  } else if (outcome === 'great'){
+    it.lv = Math.min(c.cap, c.level + 1); info.after = it.lv; it.pity = 0;
+    state.stat.maxEnh = Math.max(state.stat.maxEnh || 0, it.lv); saveStat();
   } else if (outcome === 'down'){
-    it.lv = Math.max(ENH_DOWN_FLOOR, fromLv - 1);               // 최소 +10 보호 — 그 아래로는 내려가지 않음
+    it.lv = Math.max(ENH_DOWN_FLOOR, fromLv - 1);               // v4.5: +19→+20 도전 실패 시 5% -1강 (+19 → +18)
     info.after = it.lv;
+    it.pity = Math.min(ENH_PITY_MAX, pityBefore + 1);
+  } else {
+    it.pity = Math.min(ENH_PITY_MAX, pityBefore + 1);           // v4.5: 연속 실패 +1스택 (최대 10)
   }
+  info.pityAfter = itemPity(it);
   saveGear(); saveCur(); saveStat(); saveDaily(); saveEqPity();
   gearSelUid = uid;
   renderHUD(); renderGachaCounts();
@@ -5533,46 +5733,172 @@ function enhanceItem(uid){
   updateQuestBanner(); updateRewardBadge();
   return { ok:true, outcome, info };
 }
+function buildKneadBurst(info){
+  const burst = $('#knBurst'), smoke = $('#knSmoke');
+  if (burst) burst.innerHTML = '';
+  if (smoke) smoke.innerHTML = '';
+  const outcome = info && info.outcome;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  if (outcome === 'success' || outcome === 'great'){
+    const great = outcome === 'great';
+    if (burst){
+      const rays = great ? 16 : 10;
+      for (let i = 0; i < rays; i++){
+        const r = document.createElement('i'); r.className = 'ray';
+        r.style.setProperty('--rot', (i * (360 / rays) + rnd(-6, 6)).toFixed(1) + 'deg');
+        r.style.setProperty('--dl', rnd(0, 0.08).toFixed(2) + 's');
+        r.style.setProperty('--spd', great ? '0.9s' : '0.7s');
+        burst.appendChild(r);
+      }
+      const n = great ? 44 : 26;
+      for (let i = 0; i < n; i++){
+        const p = document.createElement('i');
+        const ang = rnd(0, Math.PI * 2), dist = rnd(90, great ? 420 : 300);
+        p.style.setProperty('--tx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+        p.style.setProperty('--ty', (Math.sin(ang) * dist - rnd(0, 40)).toFixed(0) + 'px');
+        p.style.setProperty('--rot', rnd(-200, 200).toFixed(0) + 'deg');
+        p.style.setProperty('--dl', rnd(0, 0.14).toFixed(2) + 's');
+        p.style.setProperty('--spd', rnd(0.65, 1.05).toFixed(2) + 's');
+        p.style.setProperty('--sc', rnd(0.5, great ? 1.5 : 1.1).toFixed(2));
+        const sz = rnd(5, great ? 13 : 10).toFixed(0);
+        p.style.width = `calc(var(--u)*${sz})`; p.style.height = `calc(var(--u)*${sz})`;
+        burst.appendChild(p);
+      }
+    }
+  } else if (outcome === 'fail' || outcome === 'down'){
+    if (smoke){
+      const n = outcome === 'down' ? 9 : 12;
+      for (let i = 0; i < n; i++){
+        const p = document.createElement('i');
+        p.style.setProperty('--tx', rnd(-110, 110).toFixed(0) + 'px');
+        p.style.setProperty('--ty', rnd(-100, -24).toFixed(0) + 'px');
+        p.style.setProperty('--dl', rnd(0, 0.12).toFixed(2) + 's');
+        p.style.left = rnd(34, 66).toFixed(0) + '%';
+        p.style.top = rnd(40, 54).toFixed(0) + '%';
+        smoke.appendChild(p);
+      }
+    }
+  }
+  knead.burst = { outcome, sparks: burst ? burst.children.length : 0, smoke: smoke ? smoke.children.length : 0 };
+}
 function playKnead(info){
   clearKneadTimers();
-  knead.active = true; knead.phase = 'anim'; knead.outcome = info; knead.item = info;
+  knead.active = true; knead.phase = 'phase1'; knead.outcome = info; knead.item = info;
+  knead.pulses = []; knead.stageAt = { phase1: performance.now(), phase2: null, burst: null, video: null, result: null };
   const ov = $('#screenKnead');
-  ov.classList.remove('hidden', 'kn-phase-result', 'res-success', 'res-fail', 'res-destroy', 'res-down', 'kn-strike', 'kn-suspense', 'kn-danger');
+  ov.classList.remove('hidden', 'kn-phase-result', 'kn-phase-video', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-strike', 'kn-suspense', 'kn-danger', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
+  resetKneadVideo();
   const ico = $('#knIco'); ico.setAttribute('style', info.icon || '');
-  $('#knRhythm').textContent = '꾹… 꾹… 꾹…!';
-  $('#knSub').textContent = `+${info.to} / +${info.cap || ENH_MAX} 제련 중… (성공 ${info.rate}%${info.dropPct ? ` · ⚠️ 실패 시 하락 ${info.dropPct}%` : ''})`;
+  $('#knRhythm').textContent = '꾹…';
+  const skEl = $('#knSkip'); if (skEl) skEl.textContent = '탭하면 연출 스킵 ⏭';
+  const rp0 = $('#knResPity'); if (rp0){ rp0.textContent = ''; rp0.classList.add('hidden'); }
+  const danger = Number(info.dropPct) > 0;   // v4.5: 붉은 균열·하락 경고는 +20강 도전(현재 +19→+20)에만
+  updateKneadPity(Number(info.pityBefore) || 0);
+  const resTitle = $('#knResTitle'); if (resTitle) resTitle.textContent = '제련 중…';
+  $('#knSub').textContent = `+${info.to} / +${info.cap || ENH_MAX} 제련 중… (성공 ${info.rate}%${danger ? ` · ⚠️ 실패 시 하락 ${info.dropPct}%` : ''})`;
   const shards = $('#knShards'); if (shards) shards.innerHTML = '';   // v4.1: 파괴·유리 파편 연출 삭제 (실패 시 -1강 하락 흔들림으로 대체)
-  const danger = info.to >= 16;
-  const suspense = info.to >= 10 && !danger;
-  if (danger){ ov.classList.add('kn-danger'); ov.classList.add('kn-suspense'); }
-  else if (suspense) ov.classList.add('kn-suspense');
-  const pre = danger ? 650 : suspense ? 800 : 520;
-  const post = danger ? 620 : suspense ? 520 : 420;
-  try { if (danger) SFX.kneadThunder(); else if (suspense) SFX.kneadHeart(); else SFX.kneadPaw(); } catch(e){}
-  knead.timers.push(setTimeout(() => { if (knead.active && knead.phase === 'anim'){ ov.classList.add('kn-strike'); try { SFX.kneadThunder(); } catch(e){} } }, pre));
-  knead.timers.push(setTimeout(() => { if (knead.active && knead.phase === 'anim') finishKnead(false); }, pre + post));
+  if (danger) ov.classList.add('kn-danger');
+  ov.classList.add('kn-phase-1');
+  // ① 꾹… 꾹… — 부드럽게 시작해 점점 느려지는 박동(300 → 360 → 420ms 간격) + 심장박동 SFX + 햅틱
+  const pulseDelays = [0, 300, 660, 1080];
+  const pulseTxt = ['꾹…', '꾹… 꾹…', '꾹… 꾹… 꾹…', '꾹…… 꾹……!'];
+  pulseDelays.forEach((d, i) => {
+    knead.timers.push(setTimeout(() => {
+      if (!knead.active || knead.phase !== 'phase1') return;
+      knead.pulses.push({ i, at: performance.now() });
+      const rh = $('#knRhythm'); if (rh) rh.textContent = pulseTxt[i] || '꾹… 꾹…';
+      ov.classList.add('kn-beat');
+      if (knead.beatTimer) clearTimeout(knead.beatTimer);
+      knead.beatTimer = setTimeout(() => { try { ov.classList.remove('kn-beat'); } catch(e){} }, Math.max(170, 250 - i * 18));
+      try { SFX.kneadBeat(i); } catch(e){}
+      try { vibe([10 + i * 4]); } catch(e){}
+    }, d));
+  });
+  const t1 = 1400;                         // ① 총 1.4초
+  const t2 = danger ? 520 : 460;            // ② 멈칫 정적 0.4~0.55초
+  knead.timers.push(setTimeout(() => {
+    if (!knead.active || knead.phase !== 'phase1') return;
+    knead.phase = 'phase2'; knead.stageAt.phase2 = performance.now();
+    ov.classList.remove('kn-phase-1', 'kn-beat');
+    ov.classList.add('kn-phase-2');
+    if (danger) ov.classList.add('kn-danger');
+    const rh = $('#knRhythm'); if (rh) rh.textContent = danger ? '…멈칫…' : '…';
+    try { if (danger) SFX.kneadCrack(); } catch(e){}
+  }, t1));
+  knead.timers.push(setTimeout(() => { if (knead.active && knead.phase === 'phase2') finishKnead(false); }, t1 + t2));
 }
-function finishKnead(skipped){
+function startKneadBurst(skipped){
   if (!knead.active || knead.phase === 'result') return;
   clearKneadTimers();
-  knead.phase = 'result';
   const info = knead.outcome; if (!info) return;
+  knead.phase = 'burst'; knead.stageAt.burst = performance.now();
   const ov = $('#screenKnead');
-  ov.classList.remove('kn-suspense', 'kn-danger', 'kn-strike');
+  ov.classList.remove('kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat');
+  ov.classList.add('kn-burst-on');
+  ov.classList.toggle('res-success', info.outcome === 'success');
+  ov.classList.toggle('res-great', info.outcome === 'great');
+  ov.classList.toggle('res-fail', info.outcome === 'fail');
+  ov.classList.toggle('res-down', info.outcome === 'down');
+  buildKneadBurst(info);
+  const st = startKneadVideo(kneadVideoKind(info));
+  if (st === 'fallback') revealKneadResult(skipped);   // 파일 미존재·로드 실패 → CSS/파티클 폴백 즉시 표시
+}
+function revealKneadResult(skipped){
+  if (!knead.active || knead.phase === 'result') return;
+  clearKneadTimers();
+  const info = knead.outcome; if (!info) return;
+  knead.phase = 'result'; knead.stageAt.result = performance.now();
+  const ov = $('#screenKnead');
+  ov.classList.remove('kn-phase-video', 'kn-phase-1', 'kn-phase-2', 'kn-beat');
   ov.classList.add('kn-phase-result');
   ov.classList.toggle('res-success', info.outcome === 'success');
+  ov.classList.toggle('res-great', info.outcome === 'great');
   ov.classList.toggle('res-fail', info.outcome === 'fail');
   ov.classList.toggle('res-down', info.outcome === 'down');
   const title = $('#knResTitle'), sub = $('#knResSub');
-  if (info.outcome === 'success'){ title.textContent = '제련 성공!'; sub.textContent = `+${info.from} → +${info.to} / +${info.cap || ENH_MAX}  ${info.name}`; try { SFX.kneadWin(); } catch(e){} vibe(HAPTIC.enhOk); }
-  else if (info.outcome === 'fail'){ title.textContent = '제련 실패… 유지'; sub.textContent = `+${info.from} 그대로 · 재료 소모` + (info.dropPct ? ` (하락 ${info.dropPct}% 미발생)` : ''); try { SFX.kneadFail(); } catch(e){} vibe(HAPTIC.enhFail); }
-  else { title.textContent = '강화 하락… -1강'; sub.textContent = `+${info.from} → ${info.after} (${info.dropPct}% 하락 발생 · 최소 +${ENH_DOWN_FLOOR} 보호) · ${info.name}`; try { SFX.kneadFail(); } catch(e){} vibe(HAPTIC.enhFail); }
+  if (info.outcome === 'great'){
+    title.textContent = '🎉 대성공! +2강!';
+    sub.textContent = `+${info.from} → +${info.after} / +${info.cap || ENH_MAX} · +2강 대성공! ${info.name}`;
+    try { SFX.kneadGreat(); } catch(e){} vibe(HAPTIC.enhGreat);
+  } else if (info.outcome === 'success'){
+    title.textContent = '제련 성공!';
+    sub.textContent = `+${info.from} → +${info.after} / +${info.cap || ENH_MAX}  ${info.name}`;
+    try { SFX.kneadWin(); } catch(e){} vibe(HAPTIC.enhOk);
+  } else if (info.outcome === 'fail'){
+    title.textContent = '제련 실패… 유지';
+    sub.textContent = `+${info.from} 그대로 · 재료 소모` + (info.dropPct ? ` (하락 ${info.dropPct}% 미발생)` : '');
+    try { SFX.kneadFail(); } catch(e){} vibe(HAPTIC.enhFail);
+  } else {
+    title.textContent = '강화 하락… -1강';
+    sub.textContent = `+${info.from} → ${info.after} (${info.dropPct}% 하락 발생 · 최소 +${ENH_DOWN_FLOOR} 보호) · ${info.name}`;
+    try { SFX.kneadFail(); } catch(e){} vibe(HAPTIC.enhFail);
+  }
+  // 꾹꾹이의 흔적 결과 배지 (성공/대성공은 0으로 리셋되어 숨김 · 실패/하락은 누적 스택 표시)
+  const resPity = $('#knResPity');
+  if (resPity){
+    const p = Number(info.pityAfter) || 0;
+    if (p > 0){ resPity.textContent = `🐾 꾹꾹이의 흔적 +${p} (+${p * ENH_PITY_BONUS_PER}%)`; resPity.classList.remove('hidden'); }
+    else { resPity.textContent = ''; resPity.classList.add('hidden'); }
+  }
+  // 영상이 떠 있는 상태에서 결과 표시: 마지막 프레임을 배경으로 유지, 탭 스킵이면 오디오 정지
+  if (knead.video && knead.video.status === 'playing'){
+    knead.video.skipped = !!skipped;
+    if (skipped){ const au = $('#knAudio'); if (au){ try { au.pause(); } catch(e){} } }
+  }
+  if (!$('#modalGear').classList.contains('hidden')) { try { renderGear(); } catch(e){} }
+}
+function finishKnead(skipped){
+  if (!knead.active || knead.phase === 'result') return;
+  if (knead.phase === 'video' || knead.phase === 'burst'){ revealKneadResult(skipped); return; }   // 영상 재생 중/로드 중 탭 → 즉시 결과
+  if (knead.phase !== 'phase1' && knead.phase !== 'phase2') return;
+  startKneadBurst(skipped);
 }
 function closeKnead(){
   clearKneadTimers();
   knead.active = false; knead.phase = 'idle';
   const ov = $('#screenKnead'); ov.classList.add('hidden');
-  ov.classList.remove('kn-phase-result', 'res-success', 'res-fail', 'res-destroy', 'res-down', 'kn-suspense', 'kn-danger', 'kn-strike');
+  ov.classList.remove('kn-phase-result', 'kn-phase-video', 'res-success', 'res-great', 'res-fail', 'res-destroy', 'res-down', 'kn-suspense', 'kn-danger', 'kn-strike', 'kn-phase-1', 'kn-phase-2', 'kn-beat', 'kn-burst-on', 'kn-video-on');
+  resetKneadVideo();
   if (knead.item && knead.item.outcome === 'destroy'){ knead.item = null; }   // (v4.1: destroy 결과 없음 — 안전 정리)
   knead.outcome = null;
   if (!$('#modalGear').classList.contains('hidden')) renderGear();
@@ -5922,6 +6248,10 @@ function migrateGearV41(){
     if (it.slot === 'armor' && !['front','agi','magic'].includes(it.group)){ it.group = 'front'; dirty = true; }
     const cap = ENH_CAP_BY_TIER[it.tier] === undefined ? 0 : ENH_CAP_BY_TIER[it.tier];
     if ((Number(it.lv) || 0) > cap){ it.lv = cap; dirty = true; }
+    // v4.5: 구세이브 호환 — it.pity 없으면 0, 정수가 아니거나 범위를 벗어나면 0~10으로 정규화
+    const pv = Number(it.pity);
+    const pn = Number.isFinite(pv) ? clamp(Math.floor(pv), 0, ENH_PITY_MAX) : 0;
+    if (it.pity !== pn){ it.pity = pn; dirty = true; }
     if (it.by && bindEquipReason(it, it.by)){ it.by = null; dirty = true; }
   });
   if (dirty) saveGear();
@@ -5934,6 +6264,9 @@ const SFX = (() => {
   let ctx = null, master = null, comp = null, noiseBuf = null;
   let lastFanfare = null;
   const log = [];
+  // v4.5: 꾹꾹이 제련 사운드 호출 기록 (QA 검증용 · 최대 80건)
+  const kneadLog = [];
+  function klog(fn, extra){ try { kneadLog.push(Object.assign({ fn, at: performance.now(), sound: !!(state && state.opt && state.opt.sound), ctx: ctx ? ctx.state : 'none' }, extra || {})); if (kneadLog.length > 80) kneadLog.shift(); } catch(e){} }
   const ok = () => (typeof window.AudioContext !== 'undefined' || typeof window.webkitAudioContext !== 'undefined');
   function ensure(){
     if (!ok()) return null;
@@ -6208,10 +6541,23 @@ const SFX = (() => {
     bgmSet, bgmDuck, bgmState, bgmPreload, bgmRefresh(){ const m = bgm.mode || bgm.want; bgm.mode = null; return bgmSet(m || 'cozy'); },
     kneadPaw(){ tone({ f:190, f2:90, type:'sine', dur:.15, gain:.24 }); noise({ dur:.08, f:760, f2:220, type:'lowpass', gain:.13 }); },
     kneadHeart(){ tone({ f:72, f2:40, type:'sine', dur:.22, gain:.36 }); tone({ f:112, type:'triangle', dur:.1, gain:.12, delay:.19 }); },
-    kneadThunder(){ noise({ dur:.3, f:5200, f2:600, q:.8, gain:.4 }); tone({ f:120, f2:40, type:'sawtooth', dur:.36, gain:.2 }); },
-    kneadWin(){ [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone({ f, type:'triangle', dur:.32, gain:.13, delay:i * .06 })); noise({ dur:.45, f:6000, q:1.2, gain:.07, delay:.05 }); },
-    kneadFail(){ tone({ f:330, f2:220, type:'triangle', dur:.26, gain:.13 }); tone({ f:220, f2:165, type:'triangle', dur:.32, gain:.11, delay:.13 }); },
+    // v4.5 3단 텐션 ①: 점점 느려지며 커지는 심장박동 (i = 0..3 · state.opt.sound 음소거 시 tone()가 자동 무음)
+    kneadBeat(i){ const k = Math.max(0, Math.min(3, Number(i) || 0)); klog('kneadBeat', { i: k }); tone({ f:80 - k * 4, f2:40, type:'sine', dur:.20 + k * .02, gain:Math.min(.5, .27 + k * .065) }); tone({ f:118 - k * 3, type:'triangle', dur:.09, gain:.10 + k * .012, delay:.15 + k * .012 }); },
+    kneadCrack(){ klog('kneadCrack'); noise({ dur:.24, f:4400, f2:700, q:.9, gain:.24 }); tone({ f:145, f2:48, type:'sawtooth', dur:.3, gain:.17 }); },
+    kneadThunder(){ klog('kneadThunder'); noise({ dur:.3, f:5200, f2:600, q:.8, gain:.4 }); tone({ f:120, f2:40, type:'sawtooth', dur:.36, gain:.2 }); },
+    kneadWin(){ klog('kneadWin'); [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone({ f, type:'triangle', dur:.32, gain:.13, delay:i * .06 })); noise({ dur:.45, f:6000, q:1.2, gain:.07, delay:.05 }); },
+    // v4.5 대성공 팡파르 — 기본 승리음보다 화려한 7음 아르페지오 + 브라스 화음 + 반짝임
+    kneadGreat(){
+      klog('kneadGreat');
+      [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => { tone({ f, type:'triangle', dur:.34, gain:.15, delay:i * .055 }); tone({ f: f * 0.5, type:'sawtooth', dur:.3, gain:.05, delay:i * .055 }); });
+      [261.63, 329.63, 392, 523.25].forEach(f => tone({ f, type:'sawtooth', dur:.62, gain:.075, a:.02, lpf:2600, lpf2:1100, shape:'sustain', delay:.33 }));
+      noise({ dur:.85, f:6800, q:1.1, gain:.09, delay:.02 }); noise({ dur:.42, f:260, f2:70, type:'lowpass', gain:.28, delay:.3 });
+      [1567.98, 2093, 2637.02, 3135.96].forEach((f, i) => tone({ f, type:'sine', dur:.3, gain:.055, delay:.62 + i * .09 }));
+    },
+    kneadFail(){ klog('kneadFail'); tone({ f:330, f2:220, type:'triangle', dur:.26, gain:.13 }); tone({ f:220, f2:165, type:'triangle', dur:.32, gain:.11, delay:.13 }); noise({ dur:.3, f:900, f2:240, type:'lowpass', gain:.1, delay:.02 }); },
     kneadBreak(){ noise({ dur:.65, f:5200, f2:300, q:.7, gain:.5 }); tone({ f:180, f2:40, type:'sawtooth', dur:.62, gain:.3 }); tone({ f:60, f2:24, type:'sine', dur:.75, gain:.45, delay:.05 }); },
+    kneadLog(){ return kneadLog.slice(); },
+    kneadLogClear(){ kneadLog.length = 0; return true; },
     ctx(){ return ctx; },
     state(){ return { ctxState: ctx ? ctx.state : 'none', sampleRate: ctx ? ctx.sampleRate : 0, masterGain: master ? master.gain.value : 0, compressor: !!comp, sound: state.opt.sound }; },
     lastFanfare(){ return lastFanfare; },
@@ -6348,7 +6694,7 @@ function vibe(p){
   try { if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') return navigator.vibrate(p); } catch(e){}
   return false;
 }
-const HAPTIC = { tap: 8, hit: 12, crit: 25, legend: [30, 40, 60], enhOk: [20, 30, 40], enhFail: 50 };
+const HAPTIC = { tap: 8, hit: 12, crit: 25, legend: [30, 40, 60], enhOk: [20, 30, 40], enhGreat: [24, 36, 40, 36, 90], enhFail: 50 };
 /* v4.3 상단 바 현재 화면 이름 (전투 중에는 populateHUD가 스테이지/층 이름으로 직접 갱신) */
 const TOP_TITLE = { lobby:'메인 로비', map:'원정 맵', tower:'무한의 캣타워', arena:'결투장', roster:'영웅', gacha:'뽑기', battle:'전투' };
 function updateTopTitle(){
@@ -6925,10 +7271,13 @@ function cardEquipHtml(job, gid){
   const slots = EQUIP_SLOTS.map(slot => {
     const it = gb.items[slot];
     if (it){
+      const aura = enhAuraCls(it);
+      const pn = itemPity(it);
+      const pityNote = pn > 0 ? ` · 🐾 흔적 +${pn} (+${pn * ENH_PITY_BONUS_PER}%)` : '';
       const forge = enhCapOf(it) > 0 ? `<span class="es-forge" data-eqforge="${it.uid}" title="🔨 꾹꾹이 제련으로 바로가기">🔨 제련</span>` : '';
-      return `<button type="button" class="eq-slot owned g-${it.tier}" data-eqslot="${slot}" data-uid="${it.uid}">
-        <span class="es-ico has spr-ico" style="${gearIconStyle(it)}"></span>
-        <span class="es-mid"><span class="es-slot">${SLOT_ICON[slot]} ${SLOT_KO[slot]}</span><b>${equipName(it)}${it.lv ? ' +' + it.lv : ''}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${equipStatText(it)}</small></span>${forge}
+      return `<button type="button" class="eq-slot owned g-${it.tier}${aura ? ' ' + aura : ''}" data-eqslot="${slot}" data-uid="${it.uid}" data-enh="${it.lv || 0}">
+        <span class="es-ico has spr-ico${aura ? ' ' + aura : ''}" style="${gearIconStyle(it)}"></span>
+        <span class="es-mid"><span class="es-slot">${SLOT_ICON[slot]} ${SLOT_KO[slot]}</span><b>${equipName(it)}${it.lv ? ' +' + it.lv : ''}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${equipStatText(it)}${pityNote}</small></span>${forge}
       </button>`;
     }
     const hint = slot === 'bell' ? '전 영웅 공용 방울' : slot === 'weapon' ? JOBS[job].name + ' 전용 무기' : groupLabel(jobGroupOf(job)) + ' 전용 방어구';
@@ -6984,11 +7333,12 @@ function openEquipPicker(job, gid, slot){
     else tag = `<span class="ec-tag same">= 전투력 동일</span>`;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `eqp-card g-${it.tier}${isCur ? ' on' : ''}`;
-    b.dataset.uid = it.uid; b.dataset.slot = it.slot;
+    const aura = enhAuraCls(it), pn = itemPity(it);
+    b.className = `eqp-card g-${it.tier}${isCur ? ' on' : ''}${aura ? ' ' + aura : ''}`;
+    b.dataset.uid = it.uid; b.dataset.slot = it.slot; b.dataset.enh = String(it.lv || 0);
     b.innerHTML = `<span class="ec-ico spr-ico" style="${gearIconStyle(it)}"></span>
       <span class="ec-info"><b>${equipName(it)}${it.lv ? ' +' + it.lv : ''}</b>
-      <small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${EQUIP_TIERS[it.tier].name} · ${ENH_MAX_BY_NAME[it.tier] || ''}</small>
+      <small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${EQUIP_TIERS[it.tier].name} · ${ENH_MAX_BY_NAME[it.tier] || ''}${pn > 0 ? ` · 🐾 흔적 +${pn}` : ''}</small>
       <em class="ec-stat">${equipStatText(it)}</em>${tag}</span>`;
     b.addEventListener('click', () => {
       if (isCur){
@@ -10623,8 +10973,10 @@ function showGearPullResult(box, items){
   $('#gpSub').textContent = EQUIP_TIER_IDS.slice().reverse().filter(t => cnt[t]).map(t => `${EQUIP_TIERS[t].name} ${cnt[t]}`).join(' · ');
   items.forEach(it => {
     const el = document.createElement('div');
-    el.className = `gp-card g-${it.tier}`;
-    el.innerHTML = `<span class="gp-new">NEW</span><span class="gp-ico spr-ico" style="${gearIconStyle(it)}"></span><b>${equipName(it)}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}</small>`;
+    const aura = enhAuraCls(it);
+    el.className = `gp-card g-${it.tier}${aura ? ' ' + aura : ''}`;
+    el.dataset.enh = String(it.lv || 0);
+    el.innerHTML = `<span class="gp-new">NEW</span><span class="gp-ico spr-ico" style="${gearIconStyle(it)}"></span><b>${equipName(it)}${it.lv ? ' +' + it.lv : ''}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}</small>`;
     grid.appendChild(el);
   });
   $('#modalGearPull').classList.remove('hidden');
@@ -10657,10 +11009,11 @@ function renderGear(){
   EQUIP_SLOTS.forEach(slot => {
     const it = gb.items[slot];
     const row = document.createElement('button'); row.type = 'button';
-    row.className = 'gs-row' + (it ? ` owned g-${it.tier}` : '') + (it && gearSelUid === it.uid ? ' sel' : '');
+    row.className = 'gs-row' + (it ? ` owned g-${it.tier}${enhAuraCls(it) ? ' ' + enhAuraCls(it) : ''}` : '') + (it && gearSelUid === it.uid ? ' sel' : '');
     row.dataset.slot = slot;
     if (it){
-      row.innerHTML = `<span class="gs-ico spr-ico" style="${gearIconStyle(it)}"></span><span class="gs-info"><b>${SLOT_ICON[slot]} ${equipName(it)}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${equipStatText(it)}</small></span><span class="gs-lv">${enhBadge(it)}</span>`;
+      const pn = itemPity(it);
+      row.innerHTML = `<span class="gs-ico spr-ico" style="${gearIconStyle(it)}"></span><span class="gs-info"><b>${SLOT_ICON[slot]} ${equipName(it)}</b><small>${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].name} · ${equipStatText(it)}${pn > 0 ? ` · <span class="gs-pity">🐾 흔적 +${pn} (+${pn * ENH_PITY_BONUS_PER}%)</span>` : ''}</small></span><span class="gs-lv">${enhBadge(it)}</span>`;
       row.addEventListener('click', () => { gearSelUid = it.uid; SFX.tick(); renderGear(); });
     } else {
       row.innerHTML = `<span class="gs-ico blank">${SLOT_ICON[slot]}</span><span class="gs-info"><b>${SLOT_ICON[slot]} ${SLOT_KO[slot]} — 미장착</b><small>${slot === 'bell' ? '🔔 전 영웅 공용' : slot === 'weapon' ? '⚔️ ' + JOBS[gearHeroJob].name + ' 전용 무기' : ROLE_GROUPS[jobGroupOf(gearHeroJob)].icon + ' ' + groupLabel(jobGroupOf(gearHeroJob)) + ' 전용 방어구'} · 인벤토리에서 선택해 장착</small></span>`;
@@ -10693,9 +11046,10 @@ function renderGear(){
   if (!list.length){ grid.innerHTML = `<div class="gear-empty-note">${inv.length ? '이 슬롯의 장비가 없어요.' : '장비가 없어요! 📦 장비 뽑기에서 상자를 열어 보세요.'}</div>`; }
   list.forEach(it => {
     const b = document.createElement('button'); b.type = 'button';
-    b.className = `gitem g-${it.tier}` + (it.uid === gearSelUid ? ' sel' : '') + (bindEquipReason(it, gearHeroJob) ? ' no-bind' : ''); b.dataset.uid = it.uid; b.dataset.slot = it.slot; b.dataset.tier = it.tier; b.dataset.job = it.job || ''; b.dataset.group = it.group || '';
-    b.title = `${equipFullName(it)} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}`;
-    b.innerHTML = `<span class="gi-set">${EQUIP_SETS[it.set].icon}</span><span class="gi-ico spr-ico" style="${gearIconStyle(it)}"></span>` + `<span class="gi-lv">${enhBadge(it)}</span>` + (it.by ? `<span class="gi-by">${JOBS[it.by].short} ${JOBS[it.by].name.slice(0, 4)}</span>` : `<span class="gi-job">${it.slot === 'weapon' ? (JOBS[it.job] ? JOBS[it.job].short + ' 전용' : '') : it.slot === 'armor' ? groupLabel(it.group) : '공용'}</span>`);
+    const aura = enhAuraCls(it), pn = itemPity(it);
+    b.className = `gitem g-${it.tier}` + (it.uid === gearSelUid ? ' sel' : '') + (bindEquipReason(it, gearHeroJob) ? ' no-bind' : '') + (aura ? ' ' + aura : ''); b.dataset.uid = it.uid; b.dataset.slot = it.slot; b.dataset.tier = it.tier; b.dataset.job = it.job || ''; b.dataset.group = it.group || ''; b.dataset.enh = String(it.lv || 0);
+    b.title = `${equipFullName(it)} · ${gearBindNote(it)} · ${ENH_MAX_BY_NAME[it.tier] || ''}` + (pn > 0 ? ` · ${enhPityBadge(it)}` : '');
+    b.innerHTML = `<span class="gi-set">${EQUIP_SETS[it.set].icon}</span><span class="gi-ico spr-ico" style="${gearIconStyle(it)}"></span>` + `<span class="gi-lv">${enhBadge(it)}</span>` + (pn > 0 ? `<span class="gi-pity">🐾 흔적 +${pn}</span>` : '') + (it.by ? `<span class="gi-by">${JOBS[it.by].short} ${JOBS[it.by].name.slice(0, 4)}</span>` : `<span class="gi-job">${it.slot === 'weapon' ? (JOBS[it.job] ? JOBS[it.job].short + ' 전용' : '') : it.slot === 'armor' ? groupLabel(it.group) : '공용'}</span>`);
     b.addEventListener('click', () => { gearSelUid = it.uid; SFX.tick(); renderGear(); });
     grid.appendChild(b);
   });
@@ -10715,21 +11069,28 @@ function renderGearDetail(){
   const block = enhanceBlockReason(it);
   const cap = enhCapOf(it);
   const lvNow = Number(it.lv) || 0;
+  const pityN = itemPity(it);
+  const pityBonus = Math.min(ENH_PITY_BONUS_MAX, pityN * ENH_PITY_BONUS_PER);
+  const auraCls = enhAuraCls(it);
   let line2 = '';
   if (cap <= 0){
     line2 = `<span class="warn">🚫 ${t.name} 등급은 강화 불가 (분해·장착 전용)</span>`;
   } else if (!c){
     line2 = cap >= ENH_MAX ? `<span class="ok">✨ +20 최고 강화 달성! (+${lvNow} / +${cap})</span>` : `<span class="ok">✨ ${t.name} 등급 최대 +${cap}강 달성! (+${lvNow} / +${cap} · 파괴 없음)</span>`;
   } else {
-    line2 = `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}+${lvNow} → +${c.level} / +${cap} (성공 ${c.rate}%)</span> · 재료 <span class="fic fic-anchovy"></span>${c.gold}멸치 · <span class="fic fic-catnip"></span>${c.stone}${c.fang ? ' · <span class="fic fic-bell"></span>' + c.fang : ''}` + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% 확률로 -1강 (최소 +${ENH_DOWN_FLOOR} 보호 · 파괴 없음)</span>` : '') + (block ? ` · <span class="warn">${block}</span>` : '');
+    line2 = `<span class="${c.dropPct ? 'warn' : 'ok'}">${c.dropPct ? '⚠️ 하락 ' + c.dropPct + '% · ' : ''}+${lvNow} → +${c.level} / +${cap} (성공 ${c.rate}%${c.pityBonus > 0 ? ` = ${c.baseRate}% + 🐾 +${c.pityBonus}%p` : ''})</span> · 재료 <span class="fic fic-anchovy"></span>${c.gold}멸치 · <span class="fic fic-catnip"></span>${c.stone}${c.fang ? ' · <span class="fic fic-bell"></span>' + c.fang : ''}` + (c.dropPct ? ` · <span class="warn">실패 시 ${c.dropPct}% 확률로 -1강 (최소 +${ENH_DOWN_FLOOR} 보호 · 파괴 없음)</span>` : '') + (block ? ` · <span class="warn">${block}</span>` : '');
   }
+  const pityLine = pityN > 0
+    ? `<div class="gd-line gd-pity-line"><span class="pity-badge">🐾 꾹꾹이의 흔적 +${pityN} (+${pityBonus}%)</span><span>다음 성공률 +${pityBonus}%p 반영</span></div>`
+    : `<div class="gd-line gd-pity-line"><span style="color:var(--muted)">🐾 꾹꾹이의 흔적 0 · 실패마다 +3%p (최대 10스택 +30%p)</span></div>`;
   const enhBtnTxt = cap <= 0 ? `🚫 강화 불가 (${t.name})` : (c ? `🐾 꾹꾹이 제련 +${c.level}${c.dropPct ? ` ⚠️ 하락 ${c.dropPct}%` : ''}` : `✨ 최대 강화 완료 (+${lvNow}/${cap})`);
   el.innerHTML = `
-    <span class="gd-ico spr-ico g-${it.tier}" style="${gearIconStyle(it)}"></span>
+    <span class="gd-ico spr-ico g-${it.tier}${auraCls ? ' ' + auraCls : ''}" style="${gearIconStyle(it)}" data-enh="${lvNow}"></span>
     <div class="gd-info">
       <div class="gd-name">${equipFullName(it)} <small style="font-size:calc(var(--u)*8.6);color:var(--muted)">${gearBindNote(it)} · ${t.name} · ${enhCapText(it)} · ${it.by ? '장착: ' + JOBS[it.by].name : '미장착'}</small></div>
       <div class="gd-line">${equipStatText(it)} · 세트 ${EQUIP_SETS[it.set].icon} ${EQUIP_SETS[it.set].desc}</div>
       <div class="gd-line">제련 ${line2}</div>
+      ${pityLine}
     </div>
     <div class="gd-btns">
       ${equippedHere ? `<button class="btn-ghost" data-gact="unequip">해제</button>` : `<button class="btn-gold2" data-gact="equip" ${bad ? 'disabled' : 'title="' + bad + '"'}>${bad ? gearBindLabel(it) : '장착'}</button>`}
@@ -12657,7 +13018,7 @@ window.__atb = {
     unequip(uid){ const r = unequipItem(uid); renderGear(); return r; },
     disassemble(uid){ const r = disassembleItem(uid); renderGear(); return r; },
     enhance(uid){ const r = enhanceItem(uid); return r; },
-    skipKnead(){ if (knead.active && knead.phase === 'anim') finishKnead(true); return { phase: knead.phase, outcome: knead.outcome }; },
+    skipKnead(){ if (knead.active && (knead.phase === 'phase1' || knead.phase === 'phase2')) finishKnead(true); return { phase: knead.phase, outcome: knead.outcome }; },
     closeKnead(){ closeKnead(); return true; },
     gearItem(uid){ return gearItem(uid); },
     gearDetail(){ return { text: ($('#gearDetail') || {}).textContent || '', html: ($('#gearDetail') || {}).innerHTML || '' }; },
@@ -12832,6 +13193,82 @@ const T4IDLE_QA = {
 };
 window.__atb.v44 = V44_QA;
 window.__atb.t4idle = T4IDLE_QA;
+/* ------------------------------------------------------------
+   v4.5 QA hooks — 꾹꾹이 제련 3단 긴장감 · +2강 대성공 · 꾹꾹이의 흔적 · 고강화 오라 · 영상 슬롯
+------------------------------------------------------------ */
+const V45_QA = {
+  setRng(arr){ window.__qaRng = Array.isArray(arr) ? arr.slice() : []; return window.__qaRng.length; },
+  rngLeft(){ return Array.isArray(window.__qaRng) ? window.__qaRng.length : 0; },
+  constants(){ return { ENH_LEGEND_DROP: Object.assign({}, ENH_LEGEND_DROP), ENH_PITY_MAX, ENH_PITY_BONUS_PER, ENH_PITY_BONUS_MAX, ENH_GREAT_PCT, ENH_GREAT_MAX_BY_TIER: Object.assign({}, ENH_GREAT_MAX_BY_TIER), ENH_DOWN_FLOOR }; },
+  cost(uid){ const it = gearItem(uid); return it ? enhanceCostFor(it) : null; },
+  setItem(uid, patch){
+    const it = gearItem(uid); if (!it) return null;
+    Object.assign(it, patch || {});
+    it.lv = clamp(Number(it.lv) || 0, 0, enhCapOf(it));
+    const pv = Number(it.pity); it.pity = Number.isFinite(pv) ? clamp(Math.floor(pv), 0, ENH_PITY_MAX) : 0;
+    saveGear();
+    if (!$('#modalGear').classList.contains('hidden')) { try { renderGear(); } catch(e){} }
+    if (!$('#modalCard').classList.contains('hidden') && detailCtx) { try { openCardDetail(detailCtx.job, detailCtx.gid); } catch(e){} }
+    return Object.assign({}, it);
+  },
+  setPity(uid, n){ return this.setItem(uid, { pity: n }); },
+  enhance(uid, rolls){ if (rolls !== undefined) this.setRng(rolls); return enhanceItem(uid); },
+  simulate(uid, n){
+    const it = gearItem(uid); if (!it) return null;
+    const c = enhanceCostFor(it); if (!c) return null;
+    const saved = window.__qaRng; window.__qaRng = null;
+    const cnt = { success: 0, great: 0, fail: 0, down: 0 };
+    const N = Math.max(1, Number(n) || 1);
+    for (let i = 0; i < N; i++){ const o = resolveEnhanceOutcome(it, c); cnt[o] = (cnt[o] || 0) + 1; }
+    window.__qaRng = saved;
+    return { n: N, counts: cnt, rate: c.rate, greatEligible: enhGreatEligible(it, c.level), dropPct: c.dropPct };
+  },
+  sfxLog(){ try { return SFX.kneadLog(); } catch(e){ return []; } },
+  sfxClear(){ try { return SFX.kneadLogClear(); } catch(e){ return false; } },
+  knead(){
+    const ov = $('#screenKnead');
+    const im = $('#knVideo'), au = $('#knAudio'), cr = $('#knCracks'), cri = $('#knCracks i');
+    const ir = im ? im.getBoundingClientRect() : null;
+    return { active: knead.active, phase: knead.phase, outcome: knead.outcome ? Object.assign({}, knead.outcome) : null, stageAt: Object.assign({}, knead.stageAt), pulses: knead.pulses.slice(), video: Object.assign({}, knead.video), burst: knead.burst ? Object.assign({}, knead.burst) : null,
+      classes: ov ? ov.className : null, rhythm: ($('#knRhythm') || {}).textContent, sub: ($('#knSub') || {}).textContent, title: ($('#knResTitle') || {}).textContent, resSub: ($('#knResSub') || {}).textContent,
+      resultVisible: $('#knResult') ? getComputedStyle($('#knResult')).display !== 'none' : null,
+      skipText: ($('#knSkip') || {}).textContent, skipDisplay: $('#knSkip') ? getComputedStyle($('#knSkip')).display : null,
+      stageOpacity: $('.kn-stage') ? getComputedStyle($('.kn-stage')).opacity : null,
+      pity: ($('#knPity') || {}).textContent, pityHidden: $('#knPity') ? $('#knPity').classList.contains('hidden') : null, resPity: ($('#knResPity') || {}).textContent, resPityHidden: $('#knResPity') ? $('#knResPity').classList.contains('hidden') : null,
+      cracksDisplay: cr ? getComputedStyle(cr).display : null, cracksAnim: cri ? getComputedStyle(cri).animationName : null, cracksOpacity: cri ? getComputedStyle(cri).opacity : null,
+      videoImg: im ? { hidden: im.classList.contains('hidden'), src: im.getAttribute('src'), opacity: getComputedStyle(im).opacity, nw: im.naturalWidth, nh: im.naturalHeight, rect: ir ? [Math.round(ir.left), Math.round(ir.top), Math.round(ir.right), Math.round(ir.bottom)] : null } : null,
+      audio: au ? { src: au.getAttribute('src'), paused: au.paused, currentTime: +(au.currentTime || 0).toFixed(2), muted: au.muted, error: !!au.error, volume: au.volume } : null };
+  },
+  skip(){ if (knead.active && knead.phase !== 'result') finishKnead(true); return knead.phase; },
+  close(){ closeKnead(); return true; },
+  playMock(info){
+    const base = { name:'테스트 장비', icon:'', key:'weapon_legend', tier:'legend', slot:'weapon', from:15, to:16, after:16, cap:20, rate:14, baseRate:14, pityBefore:0, pityBonus:0, dropPct:0, down:0, outcome:'success', great:false, uid:'mock', pityAfter:0 };
+    const it = Object.assign(base, info || {}); it.great = it.outcome === 'great';
+    playKnead(it); return true;
+  },
+  aura(sel){
+    return Array.from(document.querySelectorAll(sel)).map(el => {
+      const cs = getComputedStyle(el), af = getComputedStyle(el, '::after'); const r = el.getBoundingClientRect();
+      return { cls: el.className, enh: el.dataset.enh || null, borderColor: cs.borderColor, anim: cs.animationName, afterAnim: af.animationName, afterBg: af.backgroundImage.slice(0, 140), afterOpacity: af.opacity, rect: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], visible: r.width > 1 && r.height > 1 };
+    });
+  },
+  gearCardInfo(){
+    return { gitems: Array.from(document.querySelectorAll('#gearGrid .gitem')).map(b => ({ uid: b.dataset.uid, enh: b.dataset.enh, cls: b.className, text: b.textContent.replace(/\s+/g, ' ').trim(), title: b.title })),
+      gsRows: Array.from(document.querySelectorAll('#gearSlots .gs-row')).map(b => ({ cls: b.className, text: b.textContent.replace(/\s+/g, ' ').trim() })),
+      detail: (() => { const gd = $('#gearDetail'); if (!gd) return null; const ico = gd.querySelector('.gd-ico'); const pb = gd.querySelector('.pity-badge'); return { text: gd.textContent.replace(/\s+/g, ' ').trim(), icoCls: ico ? ico.className : null, icoAnim: ico ? getComputedStyle(ico).animationName : null, icoBorder: ico ? getComputedStyle(ico).borderColor : null, pityText: pb ? pb.textContent.trim() : null }; })() };
+  },
+  equipSlots(){ return Array.from(document.querySelectorAll('#cdEquip .eq-slot')).map(b => { const ico = b.querySelector('.es-ico'); return { slot: b.dataset.eqslot, uid: b.dataset.uid, enh: b.dataset.enh, cls: b.className, icoCls: ico ? ico.className : null, icoAnim: ico ? getComputedStyle(ico).animationName : null, text: b.textContent.replace(/\s+/g, ' ').trim() }; }); },
+  pullCards(){ return Array.from(document.querySelectorAll('#gpGrid .gp-card')).map(b => ({ cls: b.className, enh: b.dataset.enh, anim: getComputedStyle(b).animationName, borderColor: getComputedStyle(b).borderColor, text: b.textContent.replace(/\s+/g, ' ').trim() })); },
+  showPull(items){ try { showGearPullResult({ name:'QA 테스트 상자' }, items || []); return this.pullCards(); } catch(e){ return { error: String(e && e.message || e) }; } },
+  storagePity(){ try { const raw = JSON.parse(localStorage.getItem(LS.gear) || '{}'); return (raw.inv || []).map(x => ({ uid: x.uid, tier: x.tier, lv: x.lv, pity: x.pity })); } catch(e){ return null; } },
+  reloadGearFromStorage(){ try { state.gear = readKey(LS.gear, DEF_GEAR()); sanitizeSavedState(); if (!$('#modalGear').classList.contains('hidden')) renderGear(); return { items: state.gear.inv.map(x => ({ uid: x.uid, lv: x.lv, pity: x.pity })) }; } catch(e){ return { error: String(e && e.message || e) }; } },
+  videoCache(){ return Object.assign({}, KNEAD_VIDEO_CACHE); },
+  videoReset(){ delete KNEAD_VIDEO_CACHE.success; delete KNEAD_VIDEO_CACHE.fail; return true; },
+  sfxState(){ try { return SFX.state(); } catch(e){ return null; } },
+  mute(v){ state.opt.sound = !v; saveOpt(); return state.opt.sound; },
+  economy(){ return { cur: JSON.parse(JSON.stringify(state.cur)), cheese: JSON.parse(JSON.stringify(EQ_GACHA.chest_gold)), normal: JSON.parse(JSON.stringify(EQ_GACHA.chest_normal)), eqpity: state.eqpity.n, invCount: state.gear.inv.length }; },
+};
+window.__atb.v45 = V45_QA;
 init();
 })();
 
