@@ -2750,21 +2750,29 @@ small{font-weight:600;}
 .rw-btn.gopass{ color:#2a1a05; background:linear-gradient(180deg,#ffe6ff,#d08cff); border:1px solid #ffe6ff; }
 
 /* ---------- 영웅 상세: 무기·갑옷·방울 슬롯 3개 + ⚡ 추천 자동 장착 ---------- */
-.card-box{ width:calc(var(--u)*620); padding:calc(var(--u)*12) calc(var(--u)*14); }
-.card-box.has-equip{ width:calc(var(--u)*824); }
-.card-detail{ gap:calc(var(--u)*11); align-items:stretch; }
-.card-box.has-equip .cd-art{ width:calc(var(--u)*126); height:calc(var(--u)*212); }
-.card-box.has-equip .cd-info{ gap:calc(var(--u)*4); }
-.card-box.has-equip .cd-name{ font-size:calc(var(--u)*19); }
-.card-box.has-equip .cd-desc{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:calc(var(--u)*9.8); line-height:1.42; }
-.card-box.has-equip .cd-stats div{ padding:calc(var(--u)*4) calc(var(--u)*6); }
-.card-box.has-equip .cd-stats b{ font-size:calc(var(--u)*14); }
-.card-box.has-equip .cd-own{ font-size:calc(var(--u)*9.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card-box.has-equip .cd-btns{ margin-top:0; gap:calc(var(--u)*5); }
-.card-box.has-equip .cd-btns .btn-gold, .card-box.has-equip .cd-btns .btn-ghost, .card-box.has-equip .cd-btns .btn-gold2{ height:calc(var(--u)*30); font-size:calc(var(--u)*11.4); padding:0 calc(var(--u)*10); }
-.cd-equip{ width:calc(var(--u)*268); flex-shrink:0; display:flex; flex-direction:column; gap:calc(var(--u)*5); padding:calc(var(--u)*7); border-radius:calc(var(--u)*15);
+.card-box{ width:calc(var(--u)*620); max-height:calc(var(--u)*366); overflow-y:auto; -webkit-overflow-scrolling:touch; padding:calc(var(--u)*10) calc(var(--u)*13); }
+.card-box.has-equip{ width:calc(var(--u)*822); max-height:calc(var(--u)*366); overflow-y:auto; padding:calc(var(--u)*8) calc(var(--u)*11); }
+.card-detail{ gap:calc(var(--u)*9); align-items:stretch; }
+.card-box.has-equip .cd-art{ width:calc(var(--u)*112); height:calc(var(--u)*184); align-self:center; }
+.card-box.has-equip .cd-info{ gap:calc(var(--u)*2.5); min-width:0; }
+.card-box.has-equip .cd-name{ font-size:calc(var(--u)*17); line-height:1.1; }
+.card-box.has-equip .cd-desc{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:calc(var(--u)*8.8); line-height:1.3; }
+.card-box.has-equip .cd-stats{ gap:calc(var(--u)*3); }
+.card-box.has-equip .cd-stats div{ padding:calc(var(--u)*2.5) calc(var(--u)*4); }
+.card-box.has-equip .cd-stats b{ font-size:calc(var(--u)*12.2); }
+.card-box.has-equip .cd-stats span{ font-size:calc(var(--u)*7.8); }
+.card-box.has-equip .cd-own{ font-size:calc(var(--u)*8.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-box.has-equip .cd-paw-row{ gap:calc(var(--u)*2.5); }
+.card-box.has-equip .paw-chip{ padding:calc(var(--u)*0.5) calc(var(--u)*4); font-size:calc(var(--u)*8); }
+.card-box.has-equip .tier-skill-badge{ padding:calc(var(--u)*2.5) calc(var(--u)*6); font-size:calc(var(--u)*8.4); line-height:1.25; }
+.card-box.has-equip .cd-awaken{ padding:calc(var(--u)*2.5) calc(var(--u)*6); gap:calc(var(--u)*5); font-size:calc(var(--u)*8.2); line-height:1.22; }
+.card-box.has-equip .cd-awaken .awaken-btn{ height:calc(var(--u)*21); font-size:calc(var(--u)*9.2); padding:0 calc(var(--u)*7); }
+.card-box.has-equip .cd-btns{ margin-top:calc(var(--u)*1); gap:calc(var(--u)*4); flex-wrap:nowrap; }
+.card-box.has-equip .cd-btns .btn-gold, .card-box.has-equip .cd-btns .btn-ghost, .card-box.has-equip .cd-btns .btn-gold2{ height:calc(var(--u)*26); font-size:calc(var(--u)*10.2); padding:0 calc(var(--u)*8); white-space:nowrap; }
+.card-box.has-equip .cd-hint, .card-box.has-equip .cd-tip{ font-size:calc(var(--u)*8); line-height:1.2; margin:0; }
+.cd-equip{ width:calc(var(--u)*258); flex-shrink:0; display:flex; flex-direction:column; gap:calc(var(--u)*4); padding:calc(var(--u)*6); border-radius:calc(var(--u)*14);
   background:rgba(9,7,22,.78); border:1px solid rgba(245,196,92,.3); box-shadow:inset 0 0 calc(var(--u)*14) rgba(245,196,92,.05); }
-.cd-autoequip{ height:calc(var(--u)*33); border-radius:calc(var(--u)*11); font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*14.4); color:#2b1a04;
+.cd-autoequip{ height:calc(var(--u)*30); border-radius:calc(var(--u)*10); font-family:'Jua',sans-serif; font-weight:400; font-size:calc(var(--u)*13.2); color:#2b1a04;
   background:linear-gradient(180deg,#fff0bd,#f0b545 60%,#d9952c); border:1.5px solid #fff3c8; box-shadow:0 calc(var(--u)*2) 0 #8a5a17, 0 0 calc(var(--u)*12) rgba(245,196,92,.45); touch-action:manipulation; }
 .cd-autoequip:active{ transform:translateY(calc(var(--u)*1.5)) scale(.985); }
 .eq-slot{ position:relative; display:flex; align-items:center; gap:calc(var(--u)*7); height:calc(var(--u)*53); padding:0 calc(var(--u)*7); border-radius:calc(var(--u)*13);
@@ -7584,16 +7592,18 @@ function swapSlots(i, j){
   return true;
 }
 
-/* v4.4 — 자동 최강 편성 · 영웅 상세 ◀▶ 순회 (영웅 그리드 순서: 직업별 전설→골목) */
+/* v4.6.4 — 영웅 상세 ◀▶ 순회: 같은 등급(gid)의 다른 영웅(JOB_ORDER)끼리만 순환 */
 const AUTO_TEAM_FRONT_JOBS = ['cheese', 'paladin', 'lancer', 'ninja', 'cow'];
-function detailOrder(){
+function detailOrder(gid){
+  const g = gid || (detailCtx && detailCtx.gid);
+  if (g) return JOB_ORDER.map(j => ({ job: j, gid: g }));
   const out = [];
   for (const j of JOB_ORDER){ for (let k = GRADE_LIST.length - 1; k >= 0; k--) out.push({ job: j, gid: GRADE_LIST[k].id }); }
   return out;
 }
 function detailStep(dir){
   if (!detailCtx) return null;
-  const order = detailOrder();
+  const order = detailOrder(detailCtx.gid);
   let i = order.findIndex(x => x.job === detailCtx.job && x.gid === detailCtx.gid);
   if (i < 0) i = 0;
   const n = (i + (dir < 0 ? -1 : 1) + order.length) % order.length;
@@ -7959,10 +7969,10 @@ function openEquipPicker(job, gid, slot){
 function openCardDetail(job, gid){
   SFX.click();
   detailCtx = { job, gid };
-  const order = detailOrder();
+  const order = detailOrder(gid);
   let oi = order.findIndex(x => x.job === job && x.gid === gid); if (oi < 0) oi = 0;
-  const posEl = $('#cdPos'); if (posEl) posEl.textContent = `${oi + 1} / ${order.length}`;
   const g = gradeOf(gid), j = JOBS[job], c = ownedCard(job, gid);
+  const posEl = $('#cdPos'); if (posEl) posEl.textContent = `${oi + 1} / ${order.length} · ${g.name}`;
   const matN = c ? sanitizeCardMat(c.mat) : 0;
   const pawN = pawCount(gid);
   const pinfo = pawInfoOfGid(gid);
